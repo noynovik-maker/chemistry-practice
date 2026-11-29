@@ -830,6 +830,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .gq-fig .gq-tbl th,.gq-fig .gq-tbl td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center;}
 .gq-fig .gq-tbl th{background:#e2e8f0;font-weight:800;}
 .gq-fig table:not(.gq-tbl){direction:rtl;margin:0 auto;color:#111;}
+.gq-fig .gq-tbl[dir="ltr"],.gq-fig table[dir="ltr"],.gq-fig [dir="ltr"]{direction:ltr;} /* נוסחאות מבנה וטבלאות משמאל לימין – לא להפוך */
 .gq-fig svg{max-width:100%;height:auto;}
 .gq-fig .cf{font-family:'Space Mono',monospace;font-size:clamp(15px,4vw,20px);color:#111;letter-spacing:.5px;line-height:1.7;}
 .gq-fig .cf sub{font-size:.7em;}
@@ -3035,7 +3036,8 @@ function goHub(){
 // ════════════════════════════════════════════════
 // SHARED UTILS
 // ════════════════════════════════════════════════
-function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+// ערבוב אחיד (Fisher–Yates). sort(()=>Math.random()-.5) מוטה: התשובה הנכונה נשארה לרוב במקום 1 או 4
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 // ── ערבוב סדר התשובות בשאלה, כולל עדכון הפניות לאותיות (א–ה) בהסבר ובמלכודות ──
 // מחזיר עותק של השאלה; השאלה המקורית אינה משתנה. noShuffle:true בשאלה מבטל ערבוב.
 const Q_LET=/(^|[^֐-׿'"׳״])((?:[ולבמשכה]-)?)([אבגדה])(['׳]?)(?![֐-׿\-'"׳״])/g;
@@ -5423,7 +5425,8 @@ function gqOpen(bankId){
 function gqStartQuiz(){
   const b = gqBank;
   atomResetTrack();
-  gqQs = b.order==='fixed' ? [...b.questions] : shuffle([...b.questions]);
+  const pool=b.questions.filter(q=>!q.out); // q.out – נושא שלא נלמד השנה (נשמר בקוד, לא מוצג)
+  gqQs = b.order==='fixed' ? [...pool] : shuffle(pool);
   if(b.perSession && gqQs.length>b.perSession && b.order!=='fixed'){ // draw a balanced subset per run
     const want={easy:Math.round(b.perSession*0.35),medium:Math.round(b.perSession*0.4)};
     want.hard=b.perSession-want.easy-want.medium;
@@ -5552,7 +5555,7 @@ function fbTrapInfo(title){
   for(const b of [gqBank,...Object.values(GQ_BANKS)]){ const t=(b&&b.traps||[]).find(x=>x.title.trim()===title); if(t) return t; }
   return null;
 }
-function fbTagged(title){ return gqBank.questions.filter(q=>Object.values(q.traps||{}).some(v=>fbTrapTitle(v)===title)); }
+function fbTagged(title){ return gqBank.questions.filter(q=>!q.out&&Object.values(q.traps||{}).some(v=>fbTrapTitle(v)===title)); }
 function fbStrip(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim(); }
 function fbHistKey(){ return 'fb_'+gqBankId; }
 function fbHistLoad(){ try{ return JSON.parse(localStorage.getItem(fbHistKey())||'[]'); }catch(e){ return []; } }
@@ -5961,7 +5964,7 @@ function diagShuffleItem(it){
 }
 function diagStart(){
   const d=DIAG[diagCh];
-  diagItems=d.items.map(diagShuffleItem); diagCur=0; diagTier=1; diagAns=[]; diagSel=null;
+  diagItems=d.items.filter(it=>!it.out).map(diagShuffleItem); diagCur=0; diagTier=1; diagAns=[]; diagSel=null;
   atomResetTrack();
   hide('diag-start');hide('diag-result');show('diag-quiz'); diagRender();
 }
@@ -7763,7 +7766,7 @@ const FOCUS = {
       {topic:'מושגי יסוד', concepts:[{t:'חומר מחמצן, חומר מחזר; תהליך חמצון, תהליך חיזור'}]},
       {topic:'פעילות יחסית של מתכות', concepts:[{tag:'out',t:'ניסוח תגובות חמצון-חיזור בין יוני מתכת לבין מתכת; שורה אלקטרוכימית'}], notes:[{t:'לבצע חישובים סטוכיומטריים על תגובת חמצון-חיזור נתונה'},{tag:'note',t:'באפליקציה: הנושא נשאר לתרגול עם תווית "לא בבגרות תשפ"ז"'}]},
       {topic:'קורוזיה', concepts:[{tag:'out',t:'גורמים משפיעים; שיטות הגנה (בידוד, טיפול בסביבה, הגנה קתודית)'}]},
-      {topic:'דרגות חמצון', concepts:[{t:'כללים לקביעת דרגות חמצון; דרגת חמצון מרבית ומזערית'},{tag:'back',t:'דרגות חמצון של תרכובות פחמן – קביעה על פי נוסחת מבנה'}]},
+      {topic:'דרגות חמצון', concepts:[{t:'כללים לקביעת דרגות חמצון; דרגת חמצון מרבית ומזערית'},{tag:'out',t:'דרגות חמצון של תרכובות פחמן – קביעה על פי נוסחת מבנה'}]},
       {topic:'איזון תגובות חמצון-חיזור', concepts:[{t:'קביעת מחמצן ומחזר על פי שינוי בדרגות חמצון'},{tag:'back',t:'קביעת היחס בין מספר מולים של המגיב/התוצר למספר מולי האלקטרונים'},{tag:'add',t:'חישוב מספר מול אלקטרונים שעוברים בתגובה'}], notes:[{t:'לנסח ולאזן תגובות פשוטות בלבד'},{tag:'back',t:'תגובה שבה נדרש שימוש בסכום מטענים לצורך האיזון – תהיה נתונה'},{t:'לא יידרשו לחשב דרגת חמצון על פי מולי אלקטרונים'}]},
       {topic:'אנטיאוקסידנטים', concepts:[{tag:'out',t:'אנטיאוקסידנט כחומר מחזר; רדיקלים חופשיים'}]}
     ]},
@@ -7976,7 +7979,7 @@ function openExam(){
 function examExit(){ if(EX.timer&&!EX.done){ if(!confirm('לצאת מהמבחן? ההתקדמות תאבד.')) return; clearInterval(EX.timer); EX.timer=null; } hide('exam-screen'); goHubRoot(); }
 function examBankQuestions(chId){
   const ch=CHAPTERS.find(c=>c.id===chId); const out=[];
-  ch.topics.forEach(t=>{const b=t.game&&GQ_BANKS[t.game]; if(!b||b.note) return; b.questions.forEach(q=>{ if(q.note||q.multi) return; out.push({...qShuffle(q),bank:t.game,topicTitle:t.title,ch:chId}); });});
+  ch.topics.forEach(t=>{const b=t.game&&GQ_BANKS[t.game]; if(!b||b.note) return; b.questions.forEach(q=>{ if(q.note||q.multi||q.out) return; out.push({...qShuffle(q),bank:t.game,topicTitle:t.title,ch:chId}); });});
   return out;
 }
 function examCompose(){
@@ -8553,7 +8556,7 @@ GQ_BANKS['solutions'] = {
 
 GQ_BANKS['oxnum'] = {
   title: 'דרגות חמצון',
-  desc: 'קביעת דרגות חמצון בתרכובות, ביונים מורכבים ובאטומי פחמן לפי נוסחת מבנה; דרגת חמצון מרבית ומזערית – בסגנון שאלון 37381',
+  desc: 'קביעת דרגות חמצון בתרכובות וביונים מורכבים; דרגת חמצון מרבית ומזערית – בסגנון שאלון 37381',
   color: '#ef4444', color2: '#fca5a5',
   dav: '06/1e-redox_basic_concepts.pdf', davTitle: 'מצגת השיעור – חמצון-חיזור: מושגי יסוד ודרגות חמצון',
   icon: `<svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="oxnum-gr" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fecaca"/><stop offset="100%" stop-color="#991b1b"/></radialGradient><radialGradient id="oxnum-gb" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient><radialGradient id="oxnum-gg" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></radialGradient><filter id="oxnum-sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#ef4444" flood-opacity=".5"/></filter></defs><line x1="22" y1="40" x2="50" y2="40" stroke="#475569" stroke-width="4" stroke-linecap="round"/><line x1="36" y1="40" x2="36" y2="18" stroke="#475569" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="40" r="12" fill="url(#oxnum-gg)" filter="url(#oxnum-sh)"/><circle cx="16" cy="44" r="10" fill="url(#oxnum-gr)" filter="url(#oxnum-sh)"/><circle cx="56" cy="44" r="10" fill="url(#oxnum-gr)" filter="url(#oxnum-sh)"/><circle cx="36" cy="14" r="9" fill="url(#oxnum-gb)" filter="url(#oxnum-sh)"/><text x="36" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">+4</text><text x="16" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">−2</text><text x="56" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">−2</text><text x="36" y="18" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">0</text></svg>`,
@@ -8564,26 +8567,19 @@ GQ_BANKS['oxnum'] = {
       <tr><th>הכלל</th><th>דוגמה</th></tr>
       <tr><td>יסוד במצבו החופשי – 0</td><td><span class="ex">O₂, S₈, Fe, Cl₂ → 0</span></td></tr>
       <tr><td>יון חד-אטומי – שווה למטען היון</td><td><span class="ex">Na⁺ +1, Fe³⁺ +3, Cl⁻ −1, S²⁻ −2</span></td></tr>
-      <tr><td>F בתרכובות – תמיד −1</td><td><span class="ex">ב-OF₂: F −1 ולכן O +2</span></td></tr>
+      <tr><td>F בתרכובות – תמיד −1</td><td><span class="ex">OF₂: F −1, O +2</span></td></tr>
       <tr><td>H בתרכובות – בדרך כלל +1 (במימנים של מתכות −1)</td><td><span class="ex">H₂O +1; MgH₂ −1</span></td></tr>
-      <tr><td>O בתרכובות – בדרך כלל −2 (ב-H₂O₂: −1)</td><td><span class="ex">SO₂ −2; H₂O₂ −1</span></td></tr>
+      <tr><td>O בתרכובות – בדרך כלל −2 (חריגים: במי חמצן, ובתרכובות עם פלואור)</td><td><span class="ex">SO₂ −2; H₂O₂ −1; OF₂ +2</span></td></tr>
       <tr><td>סכום דרגות החמצון = מטען החלקיק</td><td><span class="ex">SO₄²⁻: x + 4(−2) = −2 → S = +6</span></td></tr>
-    </table>
-    <div class="gq-leg-title" style="margin-top:8px">🧪 אטומי פחמן לפי נוסחת מבנה (לכל אטום C בנפרד)</div>
-    <table>
-      <tr><th>הקשר</th><th>תרומה ל-C</th></tr>
-      <tr><td>C–H</td><td>−1 (H פחות אלקטרושלילי)</td></tr>
-      <tr><td>C–C (יחיד, כפול או משולש)</td><td>0</td></tr>
-      <tr><td>C–O, C–N, C–Cl (יחיד)</td><td>+1 לכל קשר; קשר כפול C=O: +2; משולש C≡N: +3</td></tr>
     </table>
     <div class="note">דרגת חמצון מרבית של אל-מתכת = מספר אלקטרוני הערכיות (מספר הטור); מזערית = מספר הטור − 8. למתכות המזערית היא 0 (ביסוד). למשל N: +5 עד −3; S: +6 עד −2; Cl: +7 עד −1.</div>
   </div>`,
   easyFirst: true,
   perSession: 20,
   aiName: 'ד"ר דרגות',
-  ai: `אתה ד"ר דרגות – מורה כימיה לכיתה יא בישראל (5 יח"ל), מומחה לדרגות חמצון. נושאים מותרים: כללי דרגות חמצון (יסוד 0; יון חד-אטומי = מטענו; H בדרך כלל +1 ובמימנים של מתכות −1; O בדרך כלל −2 וב-H₂O₂ −1; F תמיד −1; סכום דרגות החמצון = מטען החלקיק), דרגות חמצון ביונים מורכבים (SO₄²⁻, NO₃⁻, MnO₄⁻, Cr₂O₇²⁻, ClO₃⁻, NH₄⁺), דרגת חמצון של כל אטום פחמן בנפרד לפי נוסחת מבנה (C–H תורם −1, C–C תורם 0, קשר לאטום אלקטרושלילי יותר כמו O, N, Cl תורם +1 לכל קשר), דרגת חמצון מרבית ומזערית לפי הטור בטבלה המחזורית. ענה בעברית פשוטה וקצרה. הדרך: כתוב את הידועים, סמן את הלא-ידוע ב-x, ופתור משוואה שסכומה הוא מטען החלקיק. אל תחשוף תשובות – כוון בשאלות. אל תשתמש במונחים: אורביטל, היברידיזציה, VSEPR, מטען פורמלי, חצאי תגובות.`,
+  ai: `אתה ד"ר דרגות – מורה כימיה לכיתה יא בישראל (5 יח"ל), מומחה לדרגות חמצון. נושאים מותרים: כללי דרגות חמצון (יסוד 0; יון חד-אטומי = מטענו; H בדרך כלל +1 ובמימנים של מתכות −1; O בדרך כלל −2, ב-H₂O₂ −1 ובתרכובות עם פלואור חיובי (OF₂: +2); F תמיד −1; סכום דרגות החמצון = מטען החלקיק), דרגות חמצון ביונים מורכבים (SO₄²⁻, NO₃⁻, MnO₄⁻, Cr₂O₇²⁻, ClO₃⁻, NH₄⁺), דרגת חמצון מרבית ומזערית לפי הטור בטבלה המחזורית. ענה בעברית פשוטה וקצרה. הדרך: כתוב את הידועים, סמן את הלא-ידוע ב-x, ופתור משוואה שסכומה הוא מטען החלקיק. אל תחשוף תשובות – כוון בשאלות. אל תשתמש במונחים: אורביטל, היברידיזציה, VSEPR, מטען פורמלי, חצאי תגובות. קביעת דרגות חמצון של אטומי פחמן לפי נוסחת מבנה אינה בתוכנית תשפ"ז – אל תלמד אותה; לתרכובת עם אטום פחמן אחד השתמש בכללים הרגילים.`,
   aiGreet: 'היי, אני ד"ר דרגות. הטיפ: תמיד התחילו מהאטומים שדרגת החמצון שלהם ידועה (O בדרך כלל −2, H בדרך כלל +1) והשוו את הסכום למטען החלקיק. תקוע? כתוב "לא הבנתי".',
-  aiQuick: ['לא הבנתי את השאלה','תן לי רמז','איך קובעים דרגת חמצון ביון מורכב?','איך מחשבים דרגת חמצון של פחמן בנוסחת מבנה?'],
+  aiQuick: ['לא הבנתי את השאלה','תן לי רמז','איך קובעים דרגת חמצון ביון מורכב?','מהי דרגת חמצון מרבית ומזערית?'],
 
   questions: [
 
@@ -8600,7 +8596,7 @@ GQ_BANKS['oxnum'] = {
      text:'מתאן, CH₄(g), היה אחד הגזים בניסוי מילר-יורי. מהי דרגת החמצון של אטום הפחמן במולקולת CH₄?',
      fig:'<div class="cf">H–CH<sub>2</sub>–H &nbsp;&nbsp;(CH<sub>4</sub>)</div>',
      options:['+4','−1','0','−4'],correct:[3],
-     explain:'לפחמן ארבעה קשרי C–H. הפחמן אלקטרושלילי יותר ממימן, ולכן כל קשר C–H תורם −1 לפחמן: 4 × (−1) = −4. בדיקה: −4 + 4(+1) = 0.'},
+     explain:'לפי הכללים: לכל אטום H דרגת חמצון +1, וסכום דרגות החמצון במולקולה הוא 0: x + 4(+1) = 0 → x = −4. זו דרגת החמצון המזערית של פחמן (טור 4: 4 − 8 = −4).'},
     {id:4,difficulty:'easy',
      text:'מהי דרגת החמצון של אטום הפחמן במולקולת פחמן דו-חמצני, CO₂?',
      options:['+2','+4','−4','0'],correct:[1],
@@ -8617,7 +8613,7 @@ GQ_BANKS['oxnum'] = {
      text:'מהי דרגת החמצון של אטום הפחמן במולקולת מתאנול, CH₃OH?',
      fig:'<div class="cf">CH<sub>3</sub>–OH</div>',
      options:['−2','−4','+2','0'],correct:[0],
-     explain:'לפחמן שלושה קשרי C–H (−3) וקשר אחד C–O (+1, כי החמצן אלקטרושלילי יותר): −3 + 1 = −2. בדיקה לפי הכלל הרגיל: x + 4(+1) + (−2) = 0 → x = −2.'},
+     explain:'לפי הכללים: H +1, O −2, וסכום דרגות החמצון במולקולה 0: x + 4(+1) + (−2) = 0 → x = −2.'},
     {id:8,difficulty:'easy',src:'בגרות קיץ תשפ"ד 2024, שאלון 37381, שאלה 7 (מותאם לרב-ברירה)',
      text:'נתונות נוסחאות של ארבע מולקולות המכילות אטומי חנקן: HNO₃, N₂O, NO₂, NO. באיזו מהן דרגת החמצון של אטומי החנקן היא הגבוהה ביותר?',
      options:['NO₂','HNO₃','N₂O','NO'],correct:[1],
@@ -8666,24 +8662,24 @@ GQ_BANKS['oxnum'] = {
      text:'גופרית, S, נמצאת בטור 6 (16) בטבלה המחזורית. מהן דרגות החמצון המרבית והמזערית של אטום גופרית, ובאילו חלקיקים הן מופיעות?',
      options:['+6 (SO₄²⁻) ו-−2 (H₂S)','+6 (SO₂) ו-−6 (S²⁻)','+4 (SO₂) ו-−2 (H₂S)','+8 (SO₄²⁻) ו-−2 (S₈)'],correct:[0],
      explain:'6 אלקטרוני ערכיות → מרבית +6 (ב-SO₄²⁻, H₂SO₄, SO₃). מזערית: 6 − 8 = −2 (ב-H₂S, S²⁻). ב-SO₂ הגופרית היא +4 – דרגת ביניים. ב-S₈ הגופרית היא 0, לא −2.'},
-    {id:19,difficulty:'medium',
+    {id:19,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'medium',
      text:'לפניכם נוסחת המבנה של אתאנול. מהי דרגת החמצון של אטום הפחמן המסומן בקו תחתי?',
      fig:'<div class="cf">CH<sub>3</sub>–<u>CH<sub>2</sub></u>–OH</div>',
      options:['−3','+1','−1','−2'],correct:[2],
      explain:'הפחמן המסומן קשור ל-C (0), לשני H (2 × −1 = −2) ול-O (+1): סה"כ −1. המסיח −3 הוא דרגת החמצון של פחמן ה-CH₃. בנוסחת מבנה קובעים דרגת חמצון לכל אטום פחמן בנפרד.'},
-    {id:20,difficulty:'medium',
+    {id:20,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'medium',
      text:'לפניכם נוסחת המבנה של חומצה אצטית. מהי דרגת החמצון של אטום הפחמן המסומן בקו תחתי (פחמן קבוצת הקרבוקסיל)?',
      fig:'<div class="cf">CH<sub>3</sub>–<u>C</u>OOH</div>',
      options:['+4','+2','−3','+3'],correct:[3],
      explain:'פחמן הקרבוקסיל קשור ל-C (0), בקשר כפול ל-O (+2) ובקשר יחיד ל-OH (+1): סה"כ +3. +4 היא דרגת החמצון של פחמן ב-CO₂, ו-−3 היא של פחמן ה-CH₃.'},
-    {id:21,difficulty:'medium',
+    {id:21,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'medium',
      text:'לפניכם נוסחת המבנה של אצטון. מהי דרגת החמצון של אטום הפחמן המסומן בקו תחתי (פחמן הקרבוניל)?',
      fig:'<div class="cf">CH<sub>3</sub>–<u>C</u>O–CH<sub>3</sub></div>',
      options:['0','+2','+4','−2'],correct:[1],
      explain:'פחמן הקרבוניל קשור לשני אטומי פחמן (0 + 0) ובקשר כפול לחמצן (+2): סה"כ +2. שני פחמני ה-CH₃ הם −3 כל אחד.'},
 
     // ── קשה ──
-    {id:22,difficulty:'hard',src:'בגרות קיץ תשע"ח 2018, שאלון 37381, שאלה 5',
+    {id:22,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'hard',src:'בגרות קיץ תשע"ח 2018, שאלון 37381, שאלה 5',
      text:'חומצה מאלית היא חומצה המעניקה לפירות טעם חמצמץ. לפניכם ייצוג מקוצר לנוסחת המבנה של מולקולה של חומצה מאלית, שבו אטומי הפחמן ממוספרים 1–4. לפניכם ארבעה היגדים הנוגעים לדרגות החמצון של אטומי הפחמן במולקולה. מהו ההיגד הנכון?',
      fig:'<table class="gq-tbl" dir="ltr"><tr><td>HOOC</td><td>–</td><td>CH₂</td><td>–</td><td>CH(OH)</td><td>–</td><td>COOH</td></tr><tr><td>C4</td><td></td><td>C3</td><td></td><td>C2</td><td></td><td>C1</td></tr></table>',
      options:['דרגת החמצון של אטום פחמן 1 שונה מדרגת החמצון של אטום פחמן 4.','דרגת החמצון של אטום פחמן 2 שווה לדרגת החמצון של אטום פחמן 3.','דרגת החמצון של אטום פחמן 3 היא (−2).','דרגת החמצון של אטום פחמן 4 היא (−2).'],correct:[2],
@@ -8692,8 +8688,8 @@ GQ_BANKS['oxnum'] = {
      text:'למולקולה של מתאנאל, CH₂O, צורה מישורית משולשת. לפניכם שלושה היגדים, I–III:<br>I. דרגת החמצון של אטום הפחמן במולקולה CH₂O היא אפס.<br>II. במולקולה CH₂O יש דו-קוטב קבוע.<br>III. בחומר CH₂O(l) יש קשרי מימן בין המולקולות.<br>מה הם ההיגדים הנכונים?',
      fig:'<div class="cf">H–C(=O)–H</div>',
      options:['I ו-II בלבד.','I ו-III בלבד.','II ו-III בלבד.','I, II ו-III.'],correct:[0],
-     explain:'I נכון: הפחמן קשור לשני H (−2) ובקשר כפול ל-O (+2) → 0. II נכון: הקשר C=O קוטבי והמולקולה אינה סימטרית סביב הפחמן, ולכן יש לה דו-קוטב קבוע. III לא נכון: אטומי המימן קשורים לפחמן ולא ל-O, N או F, ולכן אין קשרי מימן בין המולקולות.'},
-    {id:24,difficulty:'hard',src:'בגרות 2021 (מועד קורונה 1), שאלון 37381, שאלה 3',
+     explain:'I נכון: לפי הכללים H +1 ו-O −2, וסכום דרגות החמצון 0: x + 2(+1) + (−2) = 0 → x = 0. II נכון: הקשר C=O קוטבי והמולקולה אינה סימטרית סביב הפחמן, ולכן יש לה דו-קוטב קבוע. III לא נכון: אטומי המימן קשורים לפחמן ולא ל-O, N או F, ולכן אין קשרי מימן בין המולקולות.'},
+    {id:24,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'hard',src:'בגרות 2021 (מועד קורונה 1), שאלון 37381, שאלה 3',
      text:'מימן ציאני, HCN(g), הוא אחד מן הגזים הרעילים המצויים בעשן של סיגריה בוערת. למולקולה HCN צורה קווית. בטבלה שלפניכם נתונים ערכי האלקטרושליליות של אטומי חנקן, פחמן ומימן. מהי הקביעה הנכונה?',
      fig:'<table class="gq-tbl" dir="ltr"><tr><th>אטום</th><th>N</th><th>C</th><th>H</th></tr><tr><td>אלקטרושליליות</td><td>3.0</td><td>2.5</td><td>2.1</td></tr></table><div class="cf">H–C≡N</div>',
      options:['דרגת החמצון של אטום הפחמן במולקולה HCN היא (0).','דרגת החמצון של אטום הפחמן במולקולה HCN היא (+2).','במולקולה HCN אין דו-קוטב קבוע.','במצב נוזל, בין המולקולות של HCN(l) יש קשרי מימן.'],correct:[1],
@@ -8703,7 +8699,7 @@ GQ_BANKS['oxnum'] = {
      fig:'<div class="cf">8SO<sub>3</sub><sup>2−</sup><sub>(aq)</sub> + S<sub>8(s)</sub> → 8S<sub>2</sub>O<sub>3</sub><sup>2−</sup><sub>(aq)</sub></div>',
      options:['+6, 0, +2','+4, 0, +4','+4, −2, +1','+4, 0, +2'],correct:[3],
      explain:'SO₃²⁻: x + 3(−2) = −2 → x = +4. S₈ – יסוד, 0. S₂O₃²⁻: 2x + 3(−2) = −2 → 2x = +4 → x = +2 לכל אטום גופרית. בתגובה גופרית מ-+4 ומ-0 הופכת ל-+2 – יוני SO₃²⁻ הם המחמצן ו-S₈ הוא המחזר.'},
-    {id:26,difficulty:'hard',src:'בגרות 2020 (מועד קורונה 2), שאלון 37381, שאלה 9 סעיף א ii (מותאם לרב-ברירה)',
+    {id:26,out:'דרגות חמצון של אטומים בתרכובות פחמן לפי נוסחת מבנה – לא נלמד בתשפ"ז',difficulty:'hard',src:'בגרות 2020 (מועד קורונה 2), שאלון 37381, שאלה 9 סעיף א ii (מותאם לרב-ברירה)',
      text:'בחיטוי בריכות, HClO(aq) מגיב עם חומצה אורית ונוצר ציאנוגן כלורי, CNCl(g), שמבנהו Cl–C≡N. נתון: אלקטרושליליות Cl 3.0, C 2.5, N 3.0, O 3.5. מהן דרגות החמצון של אטום הכלור ב-HClO וב-CNCl, בהתאמה?',
      fig:'<div class="cf">H–O–Cl &nbsp;&nbsp;&nbsp;&nbsp; Cl–C≡N</div>',
      options:['−1 ו-−1','+1 ו-−1','+1 ו-+1','−1 ו-+1'],correct:[1],
@@ -8714,10 +8710,9 @@ GQ_BANKS['oxnum'] = {
      options:['−2','+2','−1','0'],correct:[1],
      explain:'פלואור הוא האטום האלקטרושלילי ביותר, ולכן בתרכובות הוא תמיד −1. ב-OF₂: x + 2(−1) = 0 → O = +2. זהו חריג לכלל "O = −2": כאשר חמצן קשור לפלואור דרגת החמצון שלו חיובית. בתגובה אטומי החמצן של OF₂ יורדים מ-+2 ל-0 – הם המחמצן.'},
     {id:28,difficulty:'hard',
-     text:'לפניכם נוסחת המבנה של חומצה מתאנואית (חומצה פורמית). מהי דרגת החמצון של אטום הפחמן במולקולה?',
-     fig:'<div class="cf">H–<u>C</u>OOH</div>',
+     text:'מהי דרגת החמצון של אטום הפחמן במולקולה של חומצה מתאנואית (חומצה פורמית), HCOOH?',
      options:['0','+4','+2','−2'],correct:[2],
-     explain:'הפחמן קשור ל-H (−1), בקשר כפול ל-O (+2) ובקשר יחיד ל-OH (+1): −1 + 2 + 1 = +2. בדיקה לפי הכלל הכללי: x + 2(+1) + 2(−2) = 0 → x = +2. ההבדל מחומצה אצטית (+3): כאן במקום קשר C–C (0) יש קשר C–H (−1).'},
+     explain:'לפי הכללים: H +1 (שני אטומים), O −2 (שני אטומים), וסכום דרגות החמצון 0: x + 2(+1) + 2(−2) = 0 → x = +2.'},
   ]
 };
 
@@ -12523,10 +12518,6 @@ gqBankTraps('oxnum',[
    wrong:'"ב-Cl₂O דרגת החמצון של Cl היא +2" / "ב-Cr₂O₇²⁻ הכרום ב-+12"',
    right:'דרגת חמצון מתייחסת לאטום בודד. כשיש כמה אטומים מאותו יסוד, מחשבים את הסכום שלהם ומחלקים במספרם: ב-Cl₂O שני אטומי Cl מאזנים −2, ולכן כל אחד +1.',
    src:'ספרות מחקר בהוראת הכימיה'},
-  {title:'דרגת חמצון אחידה לכל אטומי הפחמן',
-   wrong:'"באתאנול לכל אטומי C דרגת חמצון −2" / "בחומצה אצטית שני אטומי הפחמן באותה דרגה"',
-   right:'במולקולה אורגנית קובעים דרגת חמצון לכל אטום פחמן לפי הקשרים שלו: C–H נותן −1, C–O (או C=O, לכל קשר) נותן +1, C–C – אפס. החישוב מהנוסחה המולקולרית נותן רק ממוצע.',
-   src:'ספרות מחקר בהוראת הכימיה'},
   {title:'דרגת חמצון קבועה לכל יסוד',
    wrong:'"לחמצן תמיד −2 – גם ב-O₂, ב-H₂O₂ וב-OF₂" / "לכלור תמיד −1" / "במתכת Mg(s) דרגת החמצון +2"',
    right:'ביסוד (O₂, S₈, Mg) דרגת החמצון היא 0. הערכים "האופייניים" (O −2, H +1, Cl −1) נכונים רק כשהאטום קשור לאטום פחות אלקטרושלילי: ב-H₂O₂ O = −1, ב-OF₂ O = +2, ב-HClO Cl = +1, ב-MgH₂ H = −1.',
@@ -12812,7 +12803,7 @@ gqTrap('metals',19,{
 
 DIAG['e'] = {
   title: 'אבחון – חמצון-חיזור',
-  desc: 'בודק את התפיסות השגויות הנפוצות בפרק: דרגות חמצון ביונים, באטומים מרובים, ביסודות ובפחמן, מחמצן ומחזר, זיהוי תגובת חמצון-חיזור, מולי אלקטרונים ושימור מטען. בכל שאלה – תשובה ואז נימוק.',
+  desc: 'בודק את התפיסות השגויות הנפוצות בפרק: דרגות חמצון ביונים, באטומים מרובים, וביסודות, מחמצן ומחזר, זיהוי תגובת חמצון-חיזור, מולי אלקטרונים ושימור מטען. בכל שאלה – תשובה ואז נימוק.',
   items: [
 
     {id:1, topic:'oxnum', trap:'בלבול בין מטען היון לדרגת החמצון',
@@ -12840,7 +12831,7 @@ DIAG['e'] = {
                2:'דרגת חמצון קבועה לכל יסוד: +7 היא הדרגה המרבית של כלור, לא דרגה קבועה – ב-HClO למשל היא +1.'},
      explain:'במולקולה ניטרלית סכום דרגות החמצון 0. לשבעת אטומי O: 7 × (−2) = −14. לכן שני אטומי Cl יחד: +14, וכל אחד: +7. הטעות הנפוצה היא לרשום את הסכום (+14) כדרגת החמצון של אטום בודד.'},
 
-    {id:3, topic:'oxnum', trap:'דרגת חמצון אחידה לכל אטומי הפחמן',
+    {id:3, out:'לא נלמד בתשפ"ז', topic:'oxnum', trap:'דרגת חמצון אחידה לכל אטומי הפחמן',
      text:'מהן דרגות החמצון של שני אטומי הפחמן באתאנול, CH₃–CH₂–OH (פחמן ה-CH₃ ופחמן ה-CH₂, בהתאמה)?',
      options:['−2 ו-−2','−3 ו-−1','−3 ו-+1','−1 ו-−3'], correct:1,
      traps:{0:'דרגת חמצון אחידה לכל אטומי הפחמן: −2 הוא הממוצע שמתקבל מהנוסחה C₂H₆O. לכל פחמן דרגה לפי הקשרים שלו: CH₃ = −3, CH₂OH = −1.',
