@@ -98,7 +98,7 @@ async function feedback(body, env, origin){
     const k = 'fb:' + String(body.id || ''); const v = await env.LIMITS.get(k);
     if (!v) return err('לא נמצא', 404, origin);
     const rec = JSON.parse(v);
-    if (['open', 'doing', 'fixed', 'needs_noy', 'rejected'].includes(body.status)) rec.status = body.status;
+    if (['open', 'doing', 'fixed', 'rejected'].includes(body.status)) rec.status = body.status;
     if (typeof body.lesson === 'string') rec.lesson = body.lesson.slice(0, 400);
     await env.LIMITS.put(k, JSON.stringify(rec));
     return json({ ok: true }, 200, origin);

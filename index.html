@@ -1106,7 +1106,7 @@ body.dy-on #dy-fab{display:flex}
 .dya-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dya-top button{background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer}
 .dya-copy{width:100%;margin-bottom:10px;border-radius:10px;border:1px solid #0891b2;background:rgba(8,145,178,.15);color:inherit;padding:8px;font-family:inherit;font-weight:700;cursor:pointer}
 .dya-item{border:1px solid var(--border,#333);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.88rem}
-.dya-item.s-fixed{border-color:rgba(34,197,94,.5)}.dya-item.s-needs_noy{border-color:rgba(250,204,21,.6)}
+.dya-item.s-fixed{border-color:rgba(34,197,94,.5)}.dya-item.s-rejected{border-color:rgba(250,204,21,.6)}
 .dya-meta{font-size:.76rem;opacity:.75;margin-bottom:4px}.dya-d{margin:4px 0}.dya-p{font-size:.82rem;opacity:.9}.dya-fix{color:#86efac;margin:4px 0}
 .dya-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.dya-row select,.dya-row input{border-radius:8px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:6px;font-family:inherit}.dya-row input{flex:1;min-width:180px}
 @media(max-width:719px){#dy-fab{bottom:auto;top:120px}}
@@ -14173,7 +14173,7 @@ async function dySave(){
   catch(e){ dyMsg('⚠️ השמירה נכשלה: '+dyEsc(e.message)+'. אפשר לנסות שוב.','bot'); b.disabled=false; b.textContent='💾 שמור כתיקון'; }
 }
 
-const DY_ST={'open':'ממתין לתיקון','doing':'בטיפול','fixed':'תוקן','needs_noy':'ממתין להחלטה של נוי','rejected':'לא שונה'};
+const DY_ST={'open':'ממתין לסבב התיקונים','doing':'בטיפול','fixed':'תוקן','rejected':'לא שונה – ההסבר כאן'};
 async function dyMine(){
   const w=dyMsg('טוענת את התיקונים שלך…','bot dy-wait');
   try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code}); w.classList.remove('dy-wait');
@@ -14216,7 +14216,7 @@ async function dyAdminSet(i,st){ const it=dyAdminItems[i]; it.status=st; await d
 async function dyAdminLesson(i,v){ const it=dyAdminItems[i]; it.lesson=v.trim(); await dyAdminSave(it); }
 async function dyAdminSave(it){ try{ await dyApi({action:'fb_update',adminCode:localStorage.getItem('chem_admin_code'),id:it.id,status:it.status,lesson:it.lesson||''}); dyAdminRender(); dyLoadLessons(); }catch(e){ alert('שמירה נכשלה: '+e.message); } }
 function dyAdminCopy(){
-  const open=dyAdminItems.filter(it=>it.status==='open'||it.status==='doing'||it.status==='needs_noy');
+  const open=dyAdminItems.filter(it=>it.status==='open'||it.status==='doing');
   const md=open.map((it,k)=>`## ${k+1}. ${it.type||''} – ${it.ctx?it.ctx.where+(it.ctx.id!==''?' #'+it.ctx.id:''):'כללי'}\n${it.ctx?dyCtxText(it.ctx)+'\n':''}${(it.chat||[]).map(m=>(m.r==='user'?'דפנה':'דפנה ים')+': '+m.t.split('דפנה: ').pop()).join('\n')}\n${it.lesson?'לקח: '+it.lesson:''}`).join('\n\n');
   const txt='תיקוני תוכן מדפנה (סוקרת) לאפליקציה "תירגול אינטרקטיבי בכימיה" – לבדוק כל אחד ולתקן ב-index.html:\n\n'+md;
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('הועתק ('+open.length+' תיקונים)'),()=>prompt('העתק:',txt));
