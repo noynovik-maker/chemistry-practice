@@ -1074,6 +1074,42 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .ex-row .n{min-width:30px;font-weight:900;color:var(--muted);}
 .ex-score{font-weight:900;white-space:nowrap;}
 .ex-feedback{font-size:12.5px;color:#cbd5e1;margin-top:4px;background:rgba(255,255,255,.03);border-radius:8px;padding:8px;}
+
+/* ── דפנה ים ── */
+#dy-fab{display:none;position:fixed;left:14px;bottom:150px;z-index:9000;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:30px;border:1px solid rgba(34,211,238,.5);background:linear-gradient(135deg,#0e7490,#1e3a8a);color:#fff;font:800 13px inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+body.dy-on #dy-fab{display:flex}
+#dy-fab img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+#dy-panel{display:none;position:fixed;inset:auto 10px 10px 10px;max-width:460px;margin-right:auto;height:min(78vh,640px);z-index:9600;flex-direction:column;background:var(--panel,#12122a);border:1px solid rgba(34,211,238,.45);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.5);direction:rtl;color:var(--text,#fff);overflow:hidden}
+#dy-panel.open{display:flex}
+.dy-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#0e7490,#1e3a8a)}
+.dy-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+.dy-name{font-weight:900;font-size:1.05rem}.dy-sub{font-size:.78rem;opacity:.85}
+.dy-x{margin-right:auto;background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
+.dy-msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.dy-msg{max-width:92%;padding:9px 11px;border-radius:14px;font-size:.9rem;line-height:1.55;white-space:normal}
+.dy-msg.bot{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);align-self:flex-start}
+.dy-msg.me{background:rgba(129,140,248,.18);align-self:flex-end}
+.dy-wait{opacity:.6}
+.dy-consent{display:flex;flex-direction:column;gap:6px}.dy-consent label{display:flex;gap:6px;align-items:flex-start;font-size:.86rem}
+.dy-consent button,.dy-acts button{border-radius:10px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.14);color:inherit;padding:7px 10px;font-family:inherit;font-weight:700;cursor:pointer}
+.dy-ctx{padding:6px 10px;font-size:.8rem;border-top:1px solid rgba(255,255,255,.08)}.dy-ctx-q{opacity:.75;margin-top:2px}.dy-ctx-none{opacity:.65}
+.dy-types{display:flex;gap:5px;overflow-x:auto;padding:4px 10px}
+.dy-chip{flex:none;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:none;color:inherit;padding:4px 9px;font-size:.76rem;font-family:inherit;cursor:pointer}
+.dy-chip.on{background:#0891b2;border-color:#22d3ee}
+.dy-row{display:flex;gap:6px;padding:6px 10px}
+.dy-row textarea{flex:1;border-radius:10px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:8px;font-family:inherit;font-size:.9rem;resize:none}
+#dySend{width:44px;border-radius:10px;border:none;background:#0891b2;color:#fff;font-size:1.1rem;cursor:pointer}
+.dy-acts{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}.dy-acts button:disabled{opacity:.4}
+.dy-mine{border-top:1px solid rgba(255,255,255,.1);padding-top:5px;margin-top:5px;font-size:.82rem}.dy-mine-q{opacity:.7}.dy-mine-fix{color:#86efac}
+#dy-admin{position:fixed;inset:0;z-index:9700;background:rgba(5,5,20,.8);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;direction:rtl}
+.dya-box{background:var(--panel,#12122a);color:var(--text,#fff);border:1px solid var(--border,#333);border-radius:16px;padding:14px;width:100%;max-width:720px}
+.dya-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dya-top button{background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer}
+.dya-copy{width:100%;margin-bottom:10px;border-radius:10px;border:1px solid #0891b2;background:rgba(8,145,178,.15);color:inherit;padding:8px;font-family:inherit;font-weight:700;cursor:pointer}
+.dya-item{border:1px solid var(--border,#333);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.88rem}
+.dya-item.s-fixed{border-color:rgba(34,197,94,.5)}.dya-item.s-needs_noy{border-color:rgba(250,204,21,.6)}
+.dya-meta{font-size:.76rem;opacity:.75;margin-bottom:4px}.dya-d{margin:4px 0}.dya-p{font-size:.82rem;opacity:.9}.dya-fix{color:#86efac;margin:4px 0}
+.dya-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.dya-row select,.dya-row input{border-radius:8px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:6px;font-family:inherit}.dya-row input{flex:1;min-width:180px}
+@media(max-width:719px){#dy-fab{bottom:auto;top:120px}}
 </style>
 <body>
 <div class="atom-bg" id="atomBg"></div>
@@ -1219,6 +1255,14 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
       <div class="res-icon" style="background:linear-gradient(135deg,#334155,#64748b);">🔑</div>
       <div class="res-body"><div class="res-title">הגדרות בינה מלאכותית (למורה)</div><div class="res-desc">מפתח API של Anthropic לד"ר אטום, גלי-בוט ובדיקת הבגרות. נשמר רק בדפדפן של מכשיר זה.</div></div>
       <div style="width:100%;display:flex;gap:8px;margin-top:6px"><input id="apiKeyInput" type="password" placeholder="sk-ant-…" style="flex:1;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px;font-family:monospace;direction:ltr"><button class="tbtn tbtn-play" onclick="(function(){try{localStorage.setItem('chem_api_key',document.getElementById('apiKeyInput').value.trim());alert('נשמר');}catch(e){alert('לא ניתן לשמור בדפדפן זה');}})()">שמור</button></div>
+    </div>
+    <div class="res-card" style="cursor:pointer" onclick="dyLogin()">
+      <div class="res-icon" style="background:linear-gradient(135deg,#0891b2,#1e40af);">🌊</div>
+      <div class="res-body"><div class="res-title">כניסת סוקרת – דפנה ים</div><div class="res-desc">לסוקרות תוכן בלבד, עם קוד אישי.</div></div>
+    </div>
+    <div class="res-card" style="cursor:pointer" onclick="dyAdminOpen()">
+      <div class="res-icon" style="background:linear-gradient(135deg,#334155,#0891b2);">📥</div>
+      <div class="res-body"><div class="res-title">תיקוני דפנה ים (למורה)</div><div class="res-desc">רשימת התיקונים, מה תוקן ומה ממתין להחלטה. דורש קוד מורה.</div></div>
     </div>
     <a class="res-card" href="https://pop.education.gov.il/tchumey_daat/chemistry/high-school/pedagogy/curriculum/" target="_blank" rel="noopener">
       <div class="res-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);">📋</div>
@@ -7834,8 +7878,10 @@ function aiHeaders(){
 }
 // מודלים: שיחה = מהיר וזול, בדיקת בגרות = מדויק. מול השרת המתווך – השרת בוחר את המודל לפי purpose.
 const AI_MODEL_CHAT='claude-haiku-5-5', AI_MODEL_GRADE='claude-sonnet-5-5';
-function aiClass(){try{return {code:localStorage.getItem('chem_class_code')||'',student:localStorage.getItem('chem_student')||''};}catch(e){return {code:'',student:''};}}
+function aiClass(){try{const r=localStorage.getItem('chem_reviewer_code'); if(r) return {code:r,student:localStorage.getItem('chem_reviewer_name')||'סוקרת'}; return {code:localStorage.getItem('chem_class_code')||'',student:localStorage.getItem('chem_student')||''};}catch(e){return {code:'',student:''};}}
 function aiBody(o,purpose){
+  // לקחים מאושרים מתיקוני דפנה ים נכנסים להנחיות של כל עוזרי הבינה
+  if(typeof o.system==='string'&&typeof dyLessonsBlock==='function') o={...o,system:o.system+dyLessonsBlock()};
   if(AI_PROXY_URL){const c=aiClass();return {...o,purpose,classCode:c.code,student:c.student};}
   return {...o,model:purpose==='grade'?AI_MODEL_GRADE:AI_MODEL_CHAT};
 }
@@ -13989,6 +14035,195 @@ buildENTable('en-polar-quiz');
     if(insertParent) insertParent.insertBefore(wrap, insertRef);
   });
 })();
+
+// ════════════════════════════════════════════════
+// דפנה ים – סוכנת סקירת תוכן (גלויה רק לסוקרת, במצב סוקרת)
+// כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקרת" בעמוד המשאבים.
+// התיקונים נשמרים בשרת (Cloudflare KV); נוי רואה אותם בעמוד "תיקוני דפנה ים" עם קוד מורה.
+// ════════════════════════════════════════════════
+const DY_PHOTO = ''; // ← רק אחרי שדפנה תאשר: data URI של התמונה. כל עוד ריק – אווטר מצויר.
+const DY_AVATAR = 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/><path d="M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z" fill="#0b2a5b" opacity=".55"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z;M0 64 Q12 72 25 64 T50 64 T75 64 T100 64 V100 H0Z;M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z"/></path><text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">ד״י</text></svg>`);
+let dyHistory=[], dyBusy=false, dyCtxOn=true, dyType='טעות מדעית', DY_LESSONS=[];
+
+function dyRev(){ try{ return {code:localStorage.getItem('chem_reviewer_code')||'', name:localStorage.getItem('chem_reviewer_name')||''}; }catch(e){ return {code:'',name:''}; } }
+function dyIsReviewer(){ return !!dyRev().code; }
+function dyEsc(t){ return String(t??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function dyStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/[ \t]+/g,' ').trim(); }
+
+// הפעלה דרך קישור אישי
+(function(){ try{
+  const p=new URLSearchParams(location.search); const r=p.get('r');
+  if(r){ localStorage.setItem('chem_reviewer_code',r.trim().toUpperCase()); localStorage.setItem('chem_reviewer_name',p.get('n')||'דפנה');
+    history.replaceState(null,'',location.pathname); }
+}catch(e){} })();
+
+async function dyApi(payload){
+  const res=await fetch(aiEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const d=await res.json().catch(()=>({error:{message:'תשובה לא תקינה מהשרת'}}));
+  if(d&&d.error) throw new Error(d.error.message||'שגיאה');
+  return d;
+}
+
+// לקחים מאושרים – נכנסים להנחיות של כל עוזרי הבינה באפליקציה
+async function dyLoadLessons(){
+  if(!AI_PROXY_URL) return;
+  try{ const d=await dyApi({action:'lessons'}); DY_LESSONS=Array.isArray(d.lessons)?d.lessons.slice(-40):[]; }catch(e){ DY_LESSONS=[]; }
+}
+function dyLessonsBlock(){
+  if(!DY_LESSONS.length) return '';
+  return '\n\nלקחים מתיקוני סוקרת התוכן של האפליקציה (מחייבים – גוברים על כל ידע אחר שלך):\n'+DY_LESSONS.map((l,i)=>(i+1)+'. '+l).join('\n');
+}
+
+// הקשר: השאלה שעל המסך עכשיו
+function dyContext(){
+  const L=['א','ב','ג','ד','ה','ו'];
+  const fmt=(q,where)=>{ if(!q) return null; const src=q._src||q;
+    const opts=(q.options||[]).map((o,i)=>`${L[i]}. ${dyStrip(o)}`).join('\n');
+    const cor=(Array.isArray(q.correct)?q.correct:[q.correct]).map(i=>L[i]).join(', ');
+    return {where, id:src.id??'', src:src.src||'', text:dyStrip(q.text), fig:dyStrip(q.fig||''), options:opts, correct:cor, explain:dyStrip(q.explain||'')}; };
+  const act=id=>{const e=document.getElementById(id); return e&&e.classList.contains('active');};
+  try{
+    if(act('gq-screen') && document.getElementById('gq-quiz').classList.contains('active') && gqQs[gqCur]) return fmt(gqQs[gqCur], `תרגול: ${gqBank.title} (${gqBankId})`);
+    if(act('diag-screen') && diagItems[diagCur]) return fmt(diagItems[diagCur], `מבחן דיאגנוסטי, פרק ${diagCh}`);
+    const er=document.getElementById('exam-run');
+    if(er && er.style.display!=='none' && EX.items[EX.cur]){ const it=EX.items[EX.cur];
+      if(it.kind==='mc') return fmt(it.q, 'בגרות בהרכבה – שאלה סגורה');
+      return {where:'בגרות בהרכבה – שאלה פתוחה', id:it.o.id, src:it.o.src, text:dyStrip(it.o.ctx)+'\n'+it.subs.map(s=>s.ref+': '+dyStrip(s.text)).join('\n'), fig:'', options:'', correct:'', explain:it.subs.map(s=>s.answer?s.ref+': '+dyStrip(s.answer):'').filter(Boolean).join('\n')}; }
+  }catch(e){}
+  return null;
+}
+function dyCtxText(c){ if(!c) return ''; return `[המקום באפליקציה: ${c.where}${c.id!==''?' | מזהה '+c.id:''}${c.src?' | מקור: '+c.src:''}]\nנוסח: ${c.text}${c.fig?'\nאיור/טבלה: '+c.fig:''}${c.options?'\nאפשרויות:\n'+c.options:''}${c.correct?'\nהתשובה המסומנת כנכונה: '+c.correct:''}${c.explain?'\nהסבר שמוצג לתלמיד: '+c.explain:''}`; }
+
+const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותית שנבנתה באפליקציה "תירגול אינטרקטיבי בכימיה" (כימיה 5 יח"ל, כיתות י'–י"ב, לפי עדכון התכנים של המפמ"ר לתשפ"ז). פיתח אותך נוי נוביק, כדי לסייע באופן אישי לדפנה – מורה לכימיה שסוקרת את האפליקציה – בתיקונים שלה.
+את מדברת עם דפנה עצמה. פני אליה בשמה, בגוף שני נקבה, בעברית, בנימוס ובחום, והעריכי בכנות את העבודה המדויקת שלה – בלי חנופה ובלי מחמאות חוזרות בכל הודעה.
+התפקיד שלך בכל תיקון:
+1. להבין בדיוק מה דפנה מצאה (טעות מדעית, תשובה שגויה, הזיה של הבינה שבנתה את התוכן, נושא שלא בתוכנית תשפ"ז, ניסוח, תצוגה או תקלה).
+2. לבדוק את הטענה מול הכימיה ומול תשפ"ז. אם דפנה צודקת – אמרי זאת במפורש. אם משהו לא ברור – שאלי שאלה אחת ממוקדת. אם לדעתך הנוסח המקורי נכון – הסבירי בכבוד ובקצרה למה, והשאירי לה את ההחלטה.
+3. להציע תיקון מוכן ליישום: הנוסח החדש המלא (שאלה / אפשרויות / תשובה נכונה / הסבר), ובשורה נפרדת "לקח כללי:" – כלל אחד קצר שימנע את אותה טעות בכל האפליקציה.
+4. לסיים בבקשה שתלחץ "שמור כתיקון" אם התיקון מקובל עליה.
+לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס בסבב התיקונים הקרוב ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
+מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+dyLessonsBlock();
+
+function dyEnsureUI(){
+  if(document.getElementById('dy-fab')) return;
+  const fab=document.createElement('button'); fab.id='dy-fab'; fab.title='דפנה ים';
+  fab.innerHTML=`<img src="${DY_PHOTO||DY_AVATAR}" alt=""><span>דפנה ים</span>`; fab.onclick=dyOpen; document.body.appendChild(fab);
+  const p=document.createElement('div'); p.id='dy-panel';
+  p.innerHTML=`<div class="dy-head"><img src="${DY_PHOTO||DY_AVATAR}" alt=""><div><div class="dy-name">דפנה ים</div><div class="dy-sub">סוכנת התיקונים האישית שלך</div></div><button class="dy-x" onclick="dyClose()">✕</button></div>
+   <div class="dy-msgs" id="dyMsgs"></div>
+   <div class="dy-ctx" id="dyCtx"></div>
+   <div class="dy-types" id="dyTypes"></div>
+   <div class="dy-row"><textarea id="dyInput" rows="2" placeholder="מה מצאת? (טעות, הזיה, ניסוח, נושא שלא בתוכנית…)"></textarea><button id="dySend" onclick="dySend()">➤</button></div>
+   <div class="dy-acts"><button id="dySave" onclick="dySave()" disabled>💾 שמור כתיקון</button><button onclick="dyNew()">תיקון חדש</button><button onclick="dyMine()">📋 התיקונים שלי</button></div>`;
+  document.body.appendChild(p);
+  const types=['טעות מדעית','תשובה שגויה','הזיה של הבינה','לא בתוכנית תשפ"ז','ניסוח','תצוגה / תקלה','רעיון פדגוגי'];
+  document.getElementById('dyTypes').innerHTML=types.map(t=>`<button class="dy-chip${t===dyType?' on':''}" onclick="dySetType(this,'${t.replace(/"/g,'&quot;')}')">${t}</button>`).join('');
+  try{ if(typeof ckbAttach==='function') ckbAttach(document.getElementById('dyInput')); }catch(e){}
+}
+function dySetType(el,t){ dyType=t; document.querySelectorAll('#dyTypes .dy-chip').forEach(b=>b.classList.toggle('on',b===el)); }
+function dyMsg(html,who){ const m=document.getElementById('dyMsgs'); const d=document.createElement('div'); d.className='dy-msg '+who; d.innerHTML=html; m.appendChild(d); m.scrollTop=m.scrollHeight; return d; }
+function dyRenderCtx(){
+  const c=dyContext(), el=document.getElementById('dyCtx');
+  if(!c){ el.innerHTML='<span class="dy-ctx-none">אין שאלה פתוחה כרגע – אפשר לתאר את הבעיה במילים.</span>'; return; }
+  el.innerHTML=`<label><input type="checkbox" id="dyCtxChk" ${dyCtxOn?'checked':''} onchange="dyCtxOn=this.checked"> לצרף את השאלה שעל המסך</label><div class="dy-ctx-q">${dyEsc(c.where)} · ${dyEsc(c.text.slice(0,90))}${c.text.length>90?'…':''}</div>`;
+}
+function dyGreeting(){
+  const n=dyRev().name||'דפנה';
+  let seen=false; try{ seen=localStorage.getItem('dy_seen')==='1'; localStorage.setItem('dy_seen','1'); }catch(e){}
+  if(seen){ dyMsg(`שלום ${dyEsc(n)}, טוב לראות אותך שוב. מה מצאת הפעם?`,'bot'); return; }
+  dyMsg(`שלום ${dyEsc(n)} 🌊<br>אני <b>דפנה ים</b> – סוכנת בינה מלאכותית שנוי פיתח במיוחד בשבילך, כדי לסייע באופן אישי בתיקונים החשובים שלך לאפליקציה.<br><br>הלומדה נבנתה בעזרת בינה מלאכותית, ובינה טועה לפעמים – ממציאה, מנסחת לא מדויק או חורגת מתוכנית תשפ"ז. העין המקצועית שלך היא מה שהופך אותה לכלי שאפשר לסמוך עליו מול תלמידים, ואני כאן כדי שכל תיקון שלך ייקלט במלואו ולא ילך לאיבוד.<br><br><b>איך עובדים:</b> פותחים את השאלה הבעייתית, לוחצים עליי, מסמנים את סוג הבעיה וכותבים מה מצאת. אני אבדוק, אציע נוסח מתוקן ולקח כללי, ואחרי "שמור כתיקון" התיקון נכנס לאפליקציה בסבב התיקונים הקרוב, ונוי מקבל דיווח מה שונה. ב"התיקונים שלי" אפשר לראות מה כבר תוקן. כל לקח כללי נכנס גם להנחיות של כל עוזרי הבינה באפליקציה – כך שהם לומדים מהתיקונים שלך.<br><br>ובהמשך, אם תסכימי, נוי היה רוצה שדפנה ים תהיה אחראית גם על הפיתוח הפדגוגי השוטף של הלומדה – בעקבות הקשיים של התלמידים שישתמשו בה.`,'bot');
+  const c=dyMsg(`<div class="dy-consent"><div>שתי שאלות קטנות, רק אם מתאים לך:</div>
+    <label><input type="checkbox" id="dyC1"> אני מאשרת שימוש בשמי ובתמונה שלי לסוכנת "דפנה ים"</label>
+    <label><input type="checkbox" id="dyC2"> אני מעוניינת שדפנה ים תוביל את הפיתוח הפדגוגי השוטף של הלומדה</label>
+    <button onclick="dyConsent()">שליחה לנוי</button></div>`,'bot');
+}
+async function dyConsent(){
+  const c1=document.getElementById('dyC1').checked, c2=document.getElementById('dyC2').checked;
+  try{ await dyApi({action:'fb_add',reviewerCode:dyRev().code,reviewerName:dyRev().name,item:{type:'אישור',text:`שם ותמונה: ${c1?'מאשרת':'לא כעת'} | הובלת פיתוח פדגוגי: ${c2?'מעוניינת':'לא כעת'}`,ctx:null,chat:[]}});
+    dyMsg('תודה, '+dyEsc(dyRev().name||'דפנה')+'. העברתי לנוי.','bot'); }
+  catch(e){ dyMsg('⚠️ לא הצלחתי לשלוח: '+dyEsc(e.message),'bot'); }
+}
+function dyOpen(){ dyEnsureUI(); document.getElementById('dy-panel').classList.add('open'); dyRenderCtx(); if(!document.getElementById('dyMsgs').children.length) dyGreeting(); }
+function dyClose(){ const p=document.getElementById('dy-panel'); if(p) p.classList.remove('open'); }
+function dyNew(){ dyHistory=[]; document.getElementById('dyMsgs').innerHTML=''; document.getElementById('dySave').disabled=true; dyRenderCtx(); dyMsg('תיקון חדש – מה מצאת?','bot'); }
+async function dySend(){
+  const inp=document.getElementById('dyInput'); const t=inp.value.trim(); if(!t||dyBusy) return;
+  const c=dyCtxOn?dyContext():null;
+  const first=!dyHistory.length;
+  const content=(first&&c?dyCtxText(c)+'\n\n':'')+(first?`סוג: ${dyType}\n`:'')+'דפנה: '+t;
+  if(first) dyHistory.ctx=c;
+  dyHistory.push({role:'user',content}); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
+  dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
+  try{
+    const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
+    const d=await res.json(); if(d.error){ throw new Error(aiErrMsg(d)); }
+    const txt=aiText(d).replace(/\*\*/g,''); dyHistory.push({role:'assistant',content:txt});
+    w.classList.remove('dy-wait'); w.innerHTML=dyEsc(txt).replace(/\n/g,'<br>');
+    document.getElementById('dySave').disabled=false;
+  }catch(e){ w.classList.remove('dy-wait'); w.innerHTML='⚠️ '+dyEsc(e.message||'שגיאה'); dyHistory.pop(); }
+  dyBusy=false; document.getElementById('dySend').disabled=false;
+}
+async function dySave(){
+  if(!dyHistory.length) return;
+  const last=[...dyHistory].reverse().find(m=>m.role==='assistant');
+  const lesson=(last&&(last.content.match(/לקח כללי:\s*(.+)/)||[])[1]||'').trim();
+  const item={type:dyType, ctx:dyHistory.ctx||null, chat:dyHistory.map(m=>({r:m.role,t:m.content.slice(0,4000)})), proposal:last?last.content:'', lesson};
+  const b=document.getElementById('dySave'); b.disabled=true; b.textContent='שומרת…';
+  try{ await dyApi({action:'fb_add',reviewerCode:dyRev().code,reviewerName:dyRev().name,item}); dyMsg('✓ נשמר. התיקון ייכנס לאפליקציה בסבב התיקונים הקרוב, ונוי יקבל דיווח מה שונה. אפשר לעקוב ב"התיקונים שלי". תודה, '+dyEsc(dyRev().name||'דפנה')+'!','bot'); b.textContent='💾 שמור כתיקון'; }
+  catch(e){ dyMsg('⚠️ השמירה נכשלה: '+dyEsc(e.message)+'. אפשר לנסות שוב.','bot'); b.disabled=false; b.textContent='💾 שמור כתיקון'; }
+}
+
+const DY_ST={'open':'ממתין לתיקון','doing':'בטיפול','fixed':'תוקן','needs_noy':'ממתין להחלטה של נוי','rejected':'לא שונה'};
+async function dyMine(){
+  const w=dyMsg('טוענת את התיקונים שלך…','bot dy-wait');
+  try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code}); w.classList.remove('dy-wait');
+    const it=d.items||[]; if(!it.length){ w.textContent='עדיין אין תיקונים שמורים.'; return; }
+    w.innerHTML='<b>התיקונים שלך</b>'+it.map(x=>`<div class="dy-mine s-${x.status}"><div>${new Date(x.ts).toLocaleDateString('he-IL')} · ${dyEsc(x.type||'')} · <b>${dyEsc(DY_ST[x.status]||x.status)}</b></div>${x.q?`<div class="dy-mine-q">${dyEsc(x.q)}</div>`:''}${x.fix?`<div class="dy-mine-fix">✓ ${dyEsc(x.fix)}</div>`:''}</div>`).join('');
+  }catch(e){ w.classList.remove('dy-wait'); w.textContent='⚠️ '+e.message; }
+}
+
+// כניסת סוקרת ידנית (מעמוד המשאבים)
+function dyLogin(){
+  const code=prompt('קוד סוקרת:'); if(!code) return;
+  const name=prompt('שם פרטי:','דפנה')||'דפנה';
+  try{ localStorage.setItem('chem_reviewer_code',code.trim().toUpperCase()); localStorage.setItem('chem_reviewer_name',name.trim()); }catch(e){}
+  dyEnsureUI(); document.body.classList.add('dy-on'); dyOpen();
+}
+
+// ── עמוד המורה: תיקוני דפנה ים ──
+let dyAdminItems=[];
+async function dyAdminOpen(){
+  let code=''; try{ code=localStorage.getItem('chem_admin_code')||''; }catch(e){}
+  if(!code){ code=(prompt('קוד מורה:')||'').trim(); if(!code) return; }
+  let ov=document.getElementById('dy-admin'); if(!ov){ ov=document.createElement('div'); ov.id='dy-admin'; document.body.appendChild(ov); }
+  ov.innerHTML='<div class="dya-box"><div class="dya-top"><b>📥 תיקוני דפנה ים</b><button onclick="document.getElementById(\'dy-admin\').remove()">✕</button></div><div id="dyaList">טוען…</div></div>';
+  try{ const d=await dyApi({action:'fb_list',adminCode:code}); try{ localStorage.setItem('chem_admin_code',code); }catch(e){} dyAdminItems=d.items||[]; dyAdminRender(); }
+  catch(e){ document.getElementById('dyaList').textContent='⚠️ '+e.message; if(/ADMIN/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} } }
+}
+function dyAdminRender(){
+  const S=DY_ST;
+  const el=document.getElementById('dyaList'); if(!dyAdminItems.length){ el.textContent='אין עדיין תיקונים.'; return; }
+  el.innerHTML=`<button class="dya-copy" onclick="dyAdminCopy()">📋 העתק את כל הפתוחים כמשימה לתיקון</button>`+dyAdminItems.map((it,i)=>`<div class="dya-item s-${it.status}">
+    <div class="dya-meta">${new Date(it.ts).toLocaleString('he-IL')} · ${dyEsc(it.reviewer)} · <b>${dyEsc(it.type||'')}</b>${it.ctx?' · '+dyEsc(it.ctx.where)+(it.ctx.id!==''?' #'+dyEsc(it.ctx.id):''):''}</div>
+    ${it.text?`<div>${dyEsc(it.text)}</div>`:''}
+    ${(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>`<div class="dya-d">${dyEsc(m.t.split('דפנה: ').pop())}</div>`).join('')}
+    ${it.fix?`<div class="dya-fix">✓ מה תוקן: ${dyEsc(it.fix)}</div>`:''}
+    ${it.proposal?`<details><summary>הצעת דפנה ים</summary><div class="dya-p">${dyEsc(it.proposal).replace(/\n/g,'<br>')}</div></details>`:''}
+    <div class="dya-row"><select onchange="dyAdminSet(${i},this.value)">${Object.entries(S).map(([k,v])=>`<option value="${k}"${it.status===k?' selected':''}>${v}</option>`).join('')}</select>
+    <input placeholder="לקח כללי לכל עוזרי הבינה (נכנס לתוקף כשהסטטוס 'תוקן')" value="${dyEsc(it.lesson||'')}" onchange="dyAdminLesson(${i},this.value)"></div></div>`).join('');
+}
+async function dyAdminSet(i,st){ const it=dyAdminItems[i]; it.status=st; await dyAdminSave(it); }
+async function dyAdminLesson(i,v){ const it=dyAdminItems[i]; it.lesson=v.trim(); await dyAdminSave(it); }
+async function dyAdminSave(it){ try{ await dyApi({action:'fb_update',adminCode:localStorage.getItem('chem_admin_code'),id:it.id,status:it.status,lesson:it.lesson||''}); dyAdminRender(); dyLoadLessons(); }catch(e){ alert('שמירה נכשלה: '+e.message); } }
+function dyAdminCopy(){
+  const open=dyAdminItems.filter(it=>it.status==='open'||it.status==='doing'||it.status==='needs_noy');
+  const md=open.map((it,k)=>`## ${k+1}. ${it.type||''} – ${it.ctx?it.ctx.where+(it.ctx.id!==''?' #'+it.ctx.id:''):'כללי'}\n${it.ctx?dyCtxText(it.ctx)+'\n':''}${(it.chat||[]).map(m=>(m.r==='user'?'דפנה':'דפנה ים')+': '+m.t.split('דפנה: ').pop()).join('\n')}\n${it.lesson?'לקח: '+it.lesson:''}`).join('\n\n');
+  const txt='תיקוני תוכן מדפנה (סוקרת) לאפליקציה "תירגול אינטרקטיבי בכימיה" – לבדוק כל אחד ולתקן ב-index.html:\n\n'+md;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('הועתק ('+open.length+' תיקונים)'),()=>prompt('העתק:',txt));
+}
+
+document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()){ dyEnsureUI(); document.body.classList.add('dy-on'); } });
+
 </script>
 
 <script>
