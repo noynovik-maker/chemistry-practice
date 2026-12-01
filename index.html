@@ -1247,7 +1247,7 @@ body.dy-on #dy-fab{display:flex}
       <div class="res-body"><div class="res-title">PubChem – מאגר המולקולות הגדול בעולם</div><div class="res-desc">נוסחה מולקולרית, מסה מולרית, נקודת רתיחה ומבנה לכל חומר. שימושי לחישובים ולמבנה וקישור.</div></div>
       <div class="res-arrow">↗</div>
     </a>
-    <div class="res-card" style="cursor:default" id="classCodeCard" onclick="try{localStorage.removeItem('chem_class_code')}catch(e){};ensureClassId()">
+    <div class="res-card" style="cursor:default;display:none" id="classCodeCard" onclick="try{localStorage.removeItem('chem_class_code')}catch(e){};ensureClassId()">
       <div class="res-icon" style="background:linear-gradient(135deg,#0e7490,#22d3ee);">🔐</div>
       <div class="res-body"><div class="res-title">קוד כיתה לעוזרי ה-AI</div><div class="res-desc">להחלפת קוד הכיתה או הכינוי.</div></div>
     </div>
@@ -5419,7 +5419,7 @@ function goHubRoot(){
   setBottomNav('home');
 }
 function openResources(){
-  {const a=document.getElementById('apiKeyCard'),b=document.getElementById('classCodeCard');if(a)a.style.display=AI_PROXY_URL?'none':'';if(b)b.style.display=AI_PROXY_URL?'':'none';}
+  {const a=document.getElementById('apiKeyCard'),b=document.getElementById('classCodeCard');if(a)a.style.display=AI_PROXY_URL?'none':'';if(b)b.style.display='none'; /* כרטיס קוד כיתה מוסתר עד שתלמידים ישתמשו – להחזיר: AI_PROXY_URL?'':'none' */}
   try{const k=localStorage.getItem('chem_api_key');const el=document.getElementById('apiKeyInput');if(el&&k)el.value=k;}catch(e){}
   ['radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen'].forEach(hide);
   ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
