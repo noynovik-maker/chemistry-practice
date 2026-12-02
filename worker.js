@@ -2,6 +2,7 @@
 // ─ המפתח נשמר כ-Secret בשם ANTHROPIC_API_KEY (לא בקוד!)
 // ─ קודי כיתה מורשים: משתנה סביבה CLASS_CODES, מופרדים בפסיק (למשל: KIMIA10A,KIMIA11B)
 // ─ מכסות (דורש KV בשם LIMITS): לכל תלמיד ביום, ולכל כיתה ביום
+// ─ ניתוח ציור (purpose: 'drawing'): תמונה אחת בכל פנייה, מוקטנת בטלפון, לא נשמרת בשרת. מכסה נפרדת לתלמיד ביום.
 // ─ דפנה ים: REVIEWER_CODES (קודי סוקרים), ADMIN_CODE (קוד מורה לעמוד התיקונים),
 //   GITHUB_TOKEN (Secret, לא חובה) – כל תיקון נשמר גם כקובץ במאגר הפרטי FEEDBACK_REPO, ומשם הוא מתוקן אוטומטית
 const ALLOWED_ORIGINS = ['https://noynovik-maker.github.io'];
@@ -10,6 +11,9 @@ const MODEL_GRADE = 'claude-sonnet-5-5';   // בדיקת שאלות פתוחות
 const MAX_TOKENS = 1500;
 const DAILY_PER_STUDENT = 25;
 const DAILY_PER_CLASS = 600;
+const DAILY_DRAWINGS_PER_STUDENT = 10;   // ניתוחי ציור לתלמיד ביום (בנוסף, נספרים גם במכסה הרגילה)
+const MAX_IMAGE_B64 = 1600000;           // כ־1.2MB – הטלפון שולח בדרך כלל פחות מ־400KB
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const DEFAULT_FEEDBACK_REPO = 'noynovik-maker/chemistry-feedback';
 
 function cors(origin){
@@ -133,13 +137,32 @@ export default {
       if (!await bump(env, `c:${code}:${day}`, DAILY_PER_CLASS)) return err('הכיתה הגיעה למכסה היומית של שאלות ל-AI. נסו שוב מחר.', 429, origin);
       // הערכה מעצבת וסוקרים לא נספרים במכסה של התלמיד – רק במכסה של הכיתה
       if (!isReviewer && body.purpose !== 'feedback' && !await bump(env, `s:${code}:${student}:${day}`, DAILY_PER_STUDENT)) return err(`הגעת למכסה היומית (${DAILY_PER_STUDENT} שאלות). נסה שוב מחר.`, 429, origin);
+      if (!isReviewer && body.purpose === 'drawing' && !await bump(env, `d:${code}:${student}:${day}`, DAILY_DRAWINGS_PER_STUDENT)) return err(`הגעת למכסה היומית של ניתוחי ציור (${DAILY_DRAWINGS_PER_STUDENT}). נסה שוב מחר.`, 429, origin);
     }
 
     let messages = Array.isArray(body.messages) ? body.messages.slice(-16) : [];
     while (messages.length && messages[0].role !== 'user') messages.shift();   // ה-API דורש שהראשונה תהיה של המשתמש
     if (!messages.length) return err('empty', 400, origin);
 
-    const precise = body.purpose === 'grade' || (body.purpose === 'review' && isReviewer);
+    // תמונות: רק בניתוח ציור, רק בהודעה האחרונה, אחת בלבד ובגודל סביר. בהודעות קודמות התמונה מוחלפת בטקסט.
+    let images = 0;
+    try { for (let i = 0; i < messages.length; i++) {
+      const m = messages[i];
+      if (!Array.isArray(m.content)) continue;
+      const last = i === messages.length - 1;
+      m.content = m.content.map(b => {
+        if (!b || b.type !== 'image') return b;
+        if (!last || body.purpose !== 'drawing') return { type: 'text', text: '[תמונה]' };
+        images++;
+        const src = b.source || {};
+        if (src.type !== 'base64' || !IMAGE_TYPES.includes(src.media_type) || typeof src.data !== 'string') throw new Error('IMAGE_BAD');
+        if (src.data.length > MAX_IMAGE_B64) throw new Error('IMAGE_BIG');
+        return { type: 'image', source: { type: 'base64', media_type: src.media_type, data: src.data } };
+      });
+    } } catch (e) { return err(e.message === 'IMAGE_BIG' ? 'התמונה גדולה מדי. צלם שוב.' : 'התמונה לא תקינה. צלם שוב.', 400, origin); }
+    if (images > 1) return err('אפשר לשלוח תמונה אחת בכל פעם.', 400, origin);
+
+    const precise = body.purpose === 'grade' || body.purpose === 'drawing' || (body.purpose === 'review' && isReviewer);
     // prompt caching: ההנחיות הקבועות נשמרות אצל Anthropic לכמה דקות, וקריאה חוזרת שלהן זולה בהרבה
     const system = [{ type: 'text', text: String(body.system || '').slice(0, 30000), cache_control: { type: 'ephemeral' } }];
     const payload = {
