@@ -932,6 +932,9 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .avatar-btn:hover img{box-shadow:0 0 20px rgba(0,229,255,.6)!important;}
 
 /* ── misconceptions & diagnostics ── */
+.draw-tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(56,189,248,.08);border:1px dashed rgba(56,189,248,.55);font-size:13px;line-height:1.55;text-align:right}
+.draw-tip:empty{display:none}
+.start-card .draw-tip{margin:0 0 14px}
 .trap-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.55);font-size:13px;line-height:1.5}
 .trap-box b{color:#fbbf24}
 .traps-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);cursor:pointer;font-size:13px;font-weight:700}
@@ -1368,6 +1371,7 @@ body.dy-on #dy-fab{display:flex}
       <div id="gqStartIcon" style="margin:0 auto 10px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;"></div>
       <h2 id="gqStartTitle"></h2>
       <p id="gqStartDesc"></p>
+      <div id="gqDrawTip" class="draw-tip"></div>
       <a id="gqPresLink" href="#" target="_blank" rel="noopener" class="pres-link">
         <span style="font-size:26px;">📄</span>
         <div style="text-align:right;flex:1;">
@@ -1723,6 +1727,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>מבנה מולקולות</h2>
       <p>זהה מבנה מרחבי וקוטביות על פי עיקרון דחיית זוגות האלקטרונים</p>
+      <div class="draw-tip" data-draw="mol"></div>
 
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/4c-molecule_geometry.pdf"
          target="_blank" rel="noopener" class="pres-link">
@@ -2601,6 +2606,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>הקשר הקוולנטי</h2>
       <p>נוסחאות לואיס, קשרים ואלקטרוני ערכיות</p>
+      <div class="draw-tip" data-draw="coval"></div>
 
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/2c-covalent_lewis.pdf"
          target="_blank" rel="noopener" class="pres-link">
@@ -2883,6 +2889,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>קוטביות וחוזק הקשר</h2>
       <p>אלקטרושליליות, קשר קוטבי ולא-קוטבי, חוזק ואורך קשר</p>
+      <div class="draw-tip" data-draw="polar"></div>
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/3c-covalent_strength_length_electronegativity.pdf" target="_blank" rel="noopener" class="pres-link">
         <span style="font-size:26px;flex-shrink:0;">📄</span>
         <span style="flex:1;">
@@ -3487,6 +3494,7 @@ function mStartGame(){
 }
 function mRender(){
   const mol=mQueue[mIdx],total=mQueue.length;
+  if(mIdx===0) drawTipShown=0;
   document.getElementById('mProgress').style.width=(mIdx/total*100)+'%';
   document.getElementById('mProgressLbl').textContent=(mIdx+1)+'/'+total;
   document.getElementById('mQNum').textContent='מולקולה '+(mIdx+1)+' מתוך '+total;
@@ -3551,7 +3559,7 @@ function mAnswerShape(chosen,mol){
   });
   const fb=document.getElementById('mShapeFb');
   if(mShapeOk){fb.textContent='✅ נכון! מבנה '+mol.s;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';}
+  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
   document.getElementById('mStep1Title').className='mol-step-title done';
   // unlock step 2
   const step2=document.getElementById('mStep2');
@@ -3569,7 +3577,7 @@ function mAnswerPolar(chosen){
   else{no.classList.add('selected-ok');if(!mPolarOk)yes.classList.add('selected-bad');}
   const fb=document.getElementById('mPolarFb');
   if(mPolarOk){fb.textContent='✅ נכון! '+(mol.p?'קוטבי':'לא קוטבי')+'. '+mol.r;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';}
+  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';if(mShapeOk)fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
   document.getElementById('mStep2Title').className='mol-step-title done';
   // scoring: 2 pts for shape + 1 for polar
   const pts=(mShapeOk?2:0)+(mPolarOk?1:0);
@@ -4511,6 +4519,7 @@ function covalStartQuiz(){
 }
 function covalRender(){
   const q=covalQs[covalCur],total=covalQs.length;
+  if(covalCur===0) drawTipShown=0;
   document.getElementById('covalProgress').style.width=(covalCur/total*100)+'%';
   document.getElementById('covalProgressLbl').textContent=(covalCur+1)+'/'+total;
   document.getElementById('covalQNum').textContent='שאלה '+(covalCur+1)+' מתוך '+total;
@@ -4584,7 +4593,7 @@ function covalCheck(){
   covalAnswers.push({q,sel,ok});
   const fb=document.getElementById('covalFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('coval',q);}
   document.getElementById('covalScore').textContent=covalScoreVal;
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
@@ -4677,6 +4686,7 @@ function polarStartQuiz(){
 }
 function polarRender(){
   const q=polarQs[polarCur],total=polarQs.length;
+  if(polarCur===0) drawTipShown=0;
   document.getElementById('polarProgress').style.width=(polarCur/total*100)+'%';
   document.getElementById('polarProgressLbl').textContent=(polarCur+1)+'/'+total;
   document.getElementById('polarQNum').textContent='שאלה '+(polarCur+1)+' מתוך '+total;
@@ -4726,7 +4736,7 @@ function polarCheck(){
   polarAnswers.push({q,sel,ok});
   const fb=document.getElementById('polarFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('polar',q);}
   document.getElementById('polarScore').textContent=polarScoreVal;
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
@@ -4783,6 +4793,51 @@ function ltab(groupId, tabId){
 // ════════════════════════════════════════════════
 // FORMATIVE ASSESSMENT
 // ════════════════════════════════════════════════
+// ════════════════════════════════════════════════
+// ✏️ "קח עיפרון וצייר" – המלצה פדגוגית בנושאים שבהם ציור עוזר לחשוב
+// t: מה לצייר. re: באילו שאלות להזכיר אחרי טעות (בלי re – בכל השאלות).
+// מופיע במסך הפתיחה, אחרי תשובה שגויה (עד פעמיים בסבב) ובהערכה המעצבת.
+// ════════════════════════════════════════════════
+const DRAW_TIPS={
+  mol:{t:'צייר נוסחת ייצוג אלקטרונים, וספור סביב האטום המרכזי אטומים קשורים וזוגות לא קושרים. זה מה שקובע את המבנה. אחר כך סמן \u2066δ⁺\u2069 ו־\u2066δ⁻\u2069 על הקשרים ובדוק אם הם מתקזזים.',cmp:1},
+  coval:{t:'צייר את אלקטרוני הערכיות של כל אטום כנקודות, חבר אותם לזוגות קושרים, ובדוק שלכל אטום יש אוקטט (למימן – זוג אחד).',re:/לואיס|ייצוג|זוג|אוקטט|ערכיות|קשר (כפול|משולש|יחיד)|נקודות/},
+  polar:{t:'צייר את המולקולה במבנה המרחבי שלה וסמן \u2066δ⁺\u2069 ו־\u2066δ⁻\u2069 על כל קשר. אם המבנה סימטרי והקטבים מתקזזים, המולקולה לא קוטבית.',re:/מולקול|סימטר|δ/},
+  hbond:{t:'צייר שתי מולקולות זו ליד זו. חפש אטום מימן שקשור לפלואור, לחמצן או לחנקן, ומולו זוג אלקטרונים לא קושר של פלואור, חמצן או חנקן במולקולה השכנה.'},
+  vdw:{t:'צייר את נוסחאות המבנה של החומרים זה ליד זה. השווה את גודל ענן האלקטרונים ואת שטח המגע, ובדוק איזו מולקולה קוטבית.',re:/מסועף|שרשר|איזומר|שטח|צורת|נוסחת|מולקול/},
+  func:{t:'צייר את נוסחת המבנה המלאה, עם כל האטומים והקשרים, והקף בעיגול את הקבוצה הפונקציונלית.'},
+  ionic:{t:'צייר את ייצוג האלקטרונים של כל יון, וקטע קטן מהסריג: כל יון חיובי מוקף ביונים שליליים, וכל יון שלילי ביונים חיוביים.',re:/ייצוג|סריג|מודל|אלקטרונ|מוקף|שכנ/},
+  ptable:{t:'צייר את האטום כגרעין עם רמות אנרגיה, ומלא אלקטרונים רמה אחרי רמה. האלקטרונים ברמה החיצונית הם אלקטרוני הערכיות.',re:/היערכ|רמ(ה|ות|ת) אנרגיה|ערכיות|אלקטרונ/},
+  ions:{t:'צייר את היערכות האלקטרונים של האטום, ולידה את היון: כמה אלקטרונים נוספו או ירדו, ואיזו רמה נשארה חיצונית.',re:/היערכ|אלקטרונ|רמ(ה|ות|ת)/},
+  states:{t:'צייר כמה חלקיקים כעיגולים בכל מצב צבירה: במוצק צפופים ומסודרים, בנוזל צפופים ולא מסודרים, בגז רחוקים זה מזה.',re:/חלקיק|מיקרו|ציור|מרחק|סידור|מסודר|צפיפ/},
+  materials:{t:'צייר כל חומר בעיגולים: ביסוד כל האטומים מסוג אחד, בתרכובת חלקיקים זהים שבנויים מכמה סוגי אטומים, ובתערובת כמה סוגי חלקיקים.'},
+  balance:{t:'צייר את המגיבים ואת התוצרים בעיגולים, עיגול לכל אטום, וספור כמה אטומים מכל סוג יש בכל צד.',re:/איזון|מאוזן|מקדם|אטומ|חלקיק|ציור|עיגול/},
+  enthalpy:{t:'צייר דיאגרמת אנתלפיה: קו למגיבים, קו לתוצרים וחץ ΔH ביניהם. אם התוצרים נמוכים מהמגיבים, התגובה אקסותרמית.',re:/דיאגרמ|אקסותרמ|אנדותרמ|רמ(ת|ות)|גבוה|נמוכ/},
+  hess:{t:'צייר דיאגרמת רמות אנתלפיה: כל תגובה נתונה היא חץ בין שתי רמות. שרשר את החצים מהמגיבים אל התוצרים וחבר את ערכי ΔH שלהם.',re:/דיאגרמ|רמ(ת|ות)/},
+  rate:{t:'צייר דיאגרמת אנרגיה לאורך התגובה: סמן את המגיבים, את התוצרים, את התצמיד המשופעל בראש העקומה ואת אנרגיית השפעול.',re:/שפעול|תצמיד|זרז|דיאגרמ/}
+};
+let drawTipShown=0;   // כמה תזכורות הוצגו בסבב הנוכחי
+const DRAW_MAX=2;
+function drawTipStartHTML(key){ const d=DRAW_TIPS[key]; return d?'✏️ <b>הכן דף ועיפרון.</b> '+d.t:''; }
+function drawTipMatch(key,q){ const d=DRAW_TIPS[key]; if(!d) return false; if(!d.re||!q) return true;
+  return d.re.test(String((q.text||'')+' '+(q.explain||'')).replace(/<[^>]+>/g,' ')); }
+// תזכורת אחרי תשובה שגויה – רק בשאלות שבהן ציור עוזר, ועד DRAW_MAX פעמים בסבב
+function drawTipWrongHTML(key,q){
+  if(drawTipShown>=DRAW_MAX||!drawTipMatch(key,q)) return '';
+  drawTipShown++; const d=DRAW_TIPS[key];
+  return '<div class="draw-tip">✏️ <b>קח עיפרון:</b> '+d.t+(d.cmp?' ואז השווה את הציור שלך למודל שעל המסך.':'')+'</div>';
+}
+// פסקה להערכה המעצבת בסוף התרגול
+function drawTipEndHTML(key,answers){
+  const d=DRAW_TIPS[key]; if(!d) return '';
+  const missed=(answers||[]).filter(a=>!a.ok&&drawTipMatch(key,a.q)).length;
+  return '<div class="fb-sec draw-tip-end"><div class="fb-h">✏️ קח עיפרון</div><div class="draw-tip">'
+    +(missed?(missed===1?'בשאלה שטעית בה ציור היה עוזר. ':`ב־${missed} שאלות שטעית בהן ציור היה עוזר. `):'')
+    +'בתרגול הבא, לפני שאתה בוחר תשובה: '+d.t
+    +'<div class="fb-why" style="margin-top:6px">ציור מוציא את החשיבה מהראש אל הדף, ושם רואים טעויות שלא רואים בדמיון.</div></div></div>';
+}
+function drawTipFillStatic(){ document.querySelectorAll('[data-draw]').forEach(el=>{ el.innerHTML=drawTipStartHTML(el.dataset.draw); }); }
+drawTipFillStatic();
+
 async function generateFormative(prefix, gameName, answers){
   const panel = document.getElementById(prefix+'-formative');
   const loading = document.getElementById(prefix+'-formative-loading');
@@ -4791,6 +4846,9 @@ async function generateFormative(prefix, gameName, answers){
   panel.style.display='block';
   loading.style.display='flex';
   content.style.display='none';
+  { const old=panel.querySelector('.draw-tip-end'); if(old) old.remove();
+    const tip=drawTipEndHTML(prefix==='m'?'mol':prefix, answers);
+    if(tip) content.insertAdjacentHTML('afterend', tip); }
 
   // Build summary of wrong answers for AI
   const total = answers.length;
@@ -5499,6 +5557,7 @@ function gqOpen(bankId){
   document.getElementById('gqNavTitle').textContent = b.title;
   document.getElementById('gqStartIcon').innerHTML = b.icon || '';
   document.getElementById('gqStartTitle').textContent = b.title;
+  document.getElementById('gqDrawTip').innerHTML=drawTipStartHTML(bankId);
   document.getElementById('gqStartDesc').innerHTML=(b.desc||'')+(b.note?'<br><span class="q-src" style="margin-top:6px">⚠️ '+b.note+'</span>':'');
   const pl = document.getElementById('gqPresLink');
   if(b.dav){ pl.style.display='flex'; pl.href = DAV_BASE + b.dav; document.getElementById('gqPresTitle').textContent = b.davTitle || 'מצגת השיעור'; }
@@ -5546,6 +5605,7 @@ function gqToggleLegend(){
 }
 function gqRender(){
   const q=gqQs[gqCur], total=gqQs.length;
+  if(gqCur===0) drawTipShown=0;
   document.getElementById('gqProgress').style.width=(gqCur/total*100)+'%';
   document.getElementById('gqProgressLbl').textContent=(gqCur+1)+'/'+total;
   document.getElementById('gqQNum').textContent='שאלה '+(gqCur+1)+' מתוך '+total;
@@ -5608,7 +5668,7 @@ function gqCheck(conf){
   atomNoteAnswer(ok,q,sel[0]);
   const fb=document.getElementById('gqFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'');}
+  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
   gqStats();
   document.getElementById('gqBtnCheck').style.display='none';
   document.getElementById('gqConfRow').style.display='none';
@@ -5763,6 +5823,7 @@ function fbRender(r){
    </div>
    ${traps?`<div class="fb-sec"><div class="fb-h">🔍 מה מכשיל אותך</div>${traps}</div>`:''}
    ${proc.length?`<div class="fb-sec"><div class="fb-h">🛠️ איך עבדת</div>${proc.map(p=>`<div class="fb-line">${p}</div>`).join('')}</div>`:''}
+   ${drawTipEndHTML(gqBankId,gqAnswers)}
    ${fbProgressHTML(r)}
    <button class="fb-share" id="fbShareBtn" onclick="fbShare()">📤 שלח סיכום למורה</button>`;
 }
