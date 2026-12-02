@@ -796,9 +796,9 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .gali-intro .gali-desc{max-width:520px;margin:0 auto 16px;font-size:14px;}
 .gali-intro .gali-btn{width:auto;min-width:180px;}
 .bn-item.active{color:var(--accent);}
-@media(min-width:720px){.bottom-nav{width:min(560px,100%);left:50%;right:auto;transform:translateX(-50%);border-radius:18px 18px 0 0;border:1px solid var(--border);border-bottom:none;} #app{padding-bottom:96px;}}
+@media(min-width:720px){.bottom-nav{width:min(560px,100%);left:50%;right:auto;transform:translateX(-50%);border-radius:18px 18px 0 0;border:1px solid var(--border);border-bottom:none;} #app{padding-bottom:calc(110px + env(safe-area-inset-bottom));}}
 @media(max-width:719px){
-  #app{padding:12px 14px 96px;}
+  #app{padding:12px 14px calc(140px + env(safe-area-inset-bottom));}   /* מקום לסרגל התחתון + כפתור ד"ר אטום, כדי שהכפתור האחרון לא יוסתר */
   header{padding:22px 0 16px;}
   header h1{font-size:26px!important;}
   #ai-fab{bottom:84px;left:12px;height:50px;padding:0 10px 0 8px;}
@@ -6729,7 +6729,7 @@ GQ_BANKS['ionic'] = {
     // ── מקוריות – השלמת דרישות התוכנית ──
     {id:23,difficulty:'easy',text:'סידן חנקתי הוא חומר יוני שנוסחתו Ca(NO₃)₂. מהו ההיגד הנכון בנוגע ליונים המרכיבים אותו?',
      options:['על כל יון Ca²⁺ יש שני יוני NO₃⁻','על כל יון Ca²⁺ יש יון NO₃⁻ אחד','החומר מורכב מיוני Ca²⁺, יוני N³⁻ ויוני O²⁻','על כל יון NO₃⁻ יש שני יוני Ca²⁺'],correct:[0],
-     explain:'הסוגריים בנוסחה מציינים שהיון הרב-אטומי NO₃⁻ מופיע פעמיים: יחס היונים Ca²⁺ : NO₃⁻ הוא 1:2. סך המטענים: (2+) + 2×(1−) = 0. יון הניטרט הוא יחידה שלמה, ואינו מתפרק ליוני N ו-O נפרדים.'},
+     explain:'הסוגריים בנוסחה מציינים שהיון הרב-אטומי NO₃⁻ מופיע פעמיים: יחס היונים Ca²⁺ : NO₃⁻ הוא 1:2. סך המטענים: (+2) + 2×(−1) = 0. יון הניטרט הוא יחידה שלמה, ואינו מתפרק ליוני N ו-O נפרדים.'},
     {id:24,difficulty:'easy',text:'מהו הקשר היוני בסריג של נתרן כלורי, NaCl(s)?',
      options:['זוג אלקטרונים משותף בין אטום Na לאטום Cl','משיכה חשמלית בין יוני Na⁺ ליוני Cl⁻ בעלי מטענים מנוגדים','משיכה בין יוני Na⁺ ל"ים של אלקטרונים" חופשיים','אינטראקציות ון-דר-ולס בין מולקולות NaCl'],correct:[1],
      explain:'קשר יוני הוא משיכה חשמלית בין יונים חיוביים ושליליים. בסריג NaCl כל יון Na⁺ מוקף ביוני Cl⁻ וכל יון Cl⁻ מוקף ביוני Na⁺. זוג אלקטרונים משותף מתאר קשר קוולנטי; ים אלקטרונים מתאר קשר מתכתי; אין מולקולות NaCl במוצק.'},
@@ -14595,11 +14595,49 @@ function b3dClose(){ if(B3.view){B3.view.dispose();B3.view=null;} hide('b3d-scre
     if(!core) return t;
     return m[1]+LRI+core+PDI+m[3];
   }
+  // חישוב בתוך משפט עברי ("= 18 + 22 = 40", "1+2+2+1=6", "6.02×10²³", "(87 − 37 = 50)"):
+  // כשהקטע מתחיל במספר ולא באות לטינית, הדפדפן מסדר אותו מימין לשמאל ומתקבל "40 = 22 + 18".
+  // הפתרון: לעטוף כל חישוב כיחידה אחת משמאל לימין, כמו שכותבים חשבון.
+  // קטע לא־עברי שמתחיל באות לטינית ("Al 1 = 1", "M(HCl) = 36.5") כבר מוצג נכון ולא נוגעים בו.
+  const OPCH='=+−×÷·/<>≤≥≈';
+  const CALC=new RegExp('\\d\\)?\\s?['+OPCH+':]\\s?[(−+]{0,2}\\d');   // כולל יחס "4 : 3"
+  const LAT=/[A-Za-zΑ-ω]/;
+  function wrapCalc(run){
+    let a=run.search(/[0-9A-Za-zΑ-ω\u2070-\u2079\u2080-\u2089\[(]/);
+    if(a<0) return null;
+    if(a>0&&/[+−×÷]/.test(run[a-1])&&/\d/.test(run[a])&&(a===1||/[\s(:\-]/.test(run[a-2]))) a--;   // סימן צמוד: "+3 − 2 = +1", "×3 = 0.6"
+    let e=run.length; while(e>a&&/[\s.,;:!?–—"'“”=+−×÷·\/<>≈≤≥]/.test(run[e-1])) e--;
+    const core=run.slice(a,e), fd=core.search(/\d/);
+    if(fd<0||LAT.test(core.slice(0,fd))) return null;
+    // חישוב, או מספר ואחריו יחידה לטינית ("0.05 M", "246 K", "4 mol") – אחרת היחידה קופצת לפני המספר
+    if(!CALC.test(core)&&!/^[+−]?\d[\d.,]*\s[A-Za-zΑ-ω]/.test(core)) return null;
+    const bal=(o,c)=>(core.split(o).length===core.split(c).length);
+    if(!bal('(',')')||!bal('[',']')) return null;
+    return fixBasic(run.slice(0,a))+LRI+core+PDI+fixBasic(run.slice(e));
+  }
   function fixPlain(seg){
+    return seg.split(/([^\u0590-\u05FF]+)/).map((part,i)=>{
+      if(i%2===0) return part;                                       // עברית
+      // חלוקה לפי פסיק / נקודה־פסיק / נקודתיים / נקודה שאחריהם רווח – כל חישוב נעטף בנפרד
+      // (רק סימן שצמוד למילה שלפניו: "10 : 5" הוא יחס, לא הפרדה)
+      const bits=[]; let p=0; const re=/([,;:.])\s+/g; let m;
+      while((m=re.exec(part))){ if(m.index>0&&!/\s/.test(part[m.index-1])){ bits.push(part.slice(p,m.index),m[0]); p=m.index+m[0].length; } }
+      bits.push(part.slice(p));
+      let latin=false;
+      return bits.map((ch,j)=>{
+        if(j%2===1) return ch;
+        const w=latin?null:wrapCalc(ch);
+        if(w===null&&LAT.test(ch)) latin=true;                       // אות לטינית גלויה קובעת כיוון למה שאחריה
+        return w!==null?w:fixBasic(ch);
+      }).join('');
+    }).join('');
+  }
+  function fixBasic(seg){
     // מספרים שליליים ומטענים – מחוץ לניסוחים כימיים
     seg=seg.replace(/−\d[\d.,]*\d(?:\s?°C)?|−\d(?:\s?°C)?/g, m=>LRI+m+PDI);
     // מספרים עם סימן פלוס (דרגות חמצון, מטענים: "+3 ו-+1") – אחרת ה-+ קופץ לצד הלא נכון
-    seg=seg.replace(/(^|[\s(\-–:,;\/])(\+\d[\d.,]*)/g, (m,p1,n)=>p1+LRI+n+PDI);
+    // (לא אחרי אות לטינית: ב-"x = +6" הקטע כולו כבר משמאל לימין, ועטיפה הייתה מפרקת אותו ל-"+6 = x")
+    seg=seg.replace(/(^|[\s(\-–:,;\/])(\+\d+(?:[.,]\d+)*)/g, (m,p1,n,off)=>/[A-Za-z]/.test(seg.slice(0,off))?m:p1+LRI+n+PDI);
     seg=seg.replace(/([⁺⁻])(?![A-Za-z(⁺⁻])/g, '$1'+LRM);
     return seg;
   }
@@ -14710,6 +14748,58 @@ function b3dClose(){ if(B3.view){B3.view.dispose();B3.view=null;} hide('b3d-scre
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 
+</script>
+
+<script>
+// ═══════════ כפתור "הבא" לא נעלם מתחת לסרגל התחתון ═══════════
+// אחרי בדיקת תשובה הכפתור "שאלה הבאה" מופיע מתחת להסבר, ולרוב מחוץ למסך או מאחורי הסרגל התחתון.
+// כשכפתור כזה מופיע, גוללים בעדינות עד שהוא נראה מעל הסרגל, אבל לא יותר מדי:
+// ראש ההסבר (המשוב) נשאר גלוי מתחת לכותרת, כדי שהתלמיד יקרא אותו קודם.
+(function(){
+  const SEL='.btn-next';
+  const seen=new WeakMap();
+  const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';   // (offsetParent לא עובד לרכיב קבוע)
+  function bottomLimit(btn){
+    let lim=innerHeight;
+    const nav=document.querySelector('.bottom-nav');
+    if(nav&&visible(nav)) lim=Math.min(lim,nav.getBoundingClientRect().top);
+    // כפתור ד"ר אטום הצף – אם הוא יושב מעל קצה הכפתור, לעלות גם מעליו
+    const fab=document.getElementById('ai-fab'), b=btn.getBoundingClientRect();
+    if(fab&&visible(fab)){ const f=fab.getBoundingClientRect(); if(f.right>b.left&&f.left<b.right) lim=Math.min(lim,f.top); }
+    return lim-10;
+  }
+  function topLimit(){
+    let t=8;
+    // כותרת דביקה (חזרה / שעון המבחן) תיצמד למעלה אחרי הגלילה – לחשב לפי המקום שבו תיצמד
+    document.querySelectorAll('.back-nav,.ex-timer').forEach(n=>{ const cs=getComputedStyle(n); if(visible(n)&&cs.position==='sticky') t=Math.max(t,(parseFloat(cs.top)||0)+n.offsetHeight+8); });
+    return t;
+  }
+  function reveal(btn){
+    const r=btn.getBoundingClientRect(), lim=bottomLimit(btn);
+    if(r.bottom<=lim) return;
+    let d=r.bottom-lim;
+    // המשוב שמעל הכפתור – לא לגלול אותו אל מעבר לכותרת
+    let box=btn.parentElement; while(box&&box!==document.body&&!box.querySelector('.feedback')) box=box.parentElement;
+    const fb=box&&box!==document.body?[...box.querySelectorAll('.feedback')].find(visible):null;
+    if(fb){ const room=fb.getBoundingClientRect().top-topLimit(); if(room<d) d=Math.max(0,room); }
+    if(d>2) window.scrollBy({top:d,behavior:'smooth'});
+  }
+  function check(btn){
+    const v=visible(btn), was=seen.get(btn);
+    seen.set(btn,v);
+    if(v&&!was) requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(btn)));
+  }
+  function start(){
+    document.querySelectorAll(SEL).forEach(b=>seen.set(b,visible(b)));
+    new MutationObserver(muts=>{
+      const set=new Set();
+      muts.forEach(m=>{ if(m.target.nodeType===1&&m.target.matches&&m.target.matches(SEL)) set.add(m.target); });
+      set.forEach(check);
+    }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['style','class']});
+  }
+  window.__revealNext=reveal;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
 </script>
 
 <!-- Formula Sheet Modal -->
