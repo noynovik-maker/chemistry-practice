@@ -1126,6 +1126,11 @@ body.dy-on #dy-fab{display:flex}
 .b3d-cap{min-height:4.6em;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:10px 12px;font-size:.95rem;line-height:1.6;color:#e2e8f0}
 .b3d-cap.in{animation:b3dIn .45s ease both}@keyframes b3dIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .b3d-ctrl{display:flex;align-items:center;gap:8px;margin-top:8px}.b3d-ctrl button{border-radius:10px;border:1px solid rgba(103,232,249,.4);background:rgba(8,145,178,.15);color:inherit;padding:6px 12px;font-family:inherit;font-weight:700;cursor:pointer}
+.m3-box{display:none;margin:12px 0 4px;border-radius:16px;overflow:hidden;border:1px solid rgba(103,232,249,.3);background:radial-gradient(ellipse at 50% 40%,#13254a 0%,#070b1a 80%)}
+.m3-stage{position:relative;width:100%;height:220px}.m3-stage canvas{display:block;width:100%!important;height:100%!important}
+.m3-cap{font-size:.78rem;line-height:1.55;color:#cbd5e1;padding:6px 10px 9px;text-align:center;direction:rtl}
+.m3-img{width:100%;max-width:96px;height:auto;display:block}
+.m3-snap{width:100%;max-width:150px;height:auto;display:block;margin:4px auto 2px;border-radius:10px;background:radial-gradient(ellipse at 50% 45%,#13254a 0%,rgba(7,11,26,0) 75%)}
 .b3d-dots{display:flex;gap:5px;margin-left:auto}.b3d-dots i{width:8px;height:8px;border-radius:50%;background:#334155}.b3d-dots i.on{background:#22d3ee}
 .tbtn-3d{background:linear-gradient(135deg,rgba(8,145,178,.25),rgba(99,102,241,.25));border:1px solid rgba(103,232,249,.5);color:#a5f3fc}
 </style>
@@ -1947,6 +1952,7 @@ body.dy-on #dy-fab{display:flex}
           <div class="mol-feedback" id="mPolarFb"></div>
         </div>
       </div>
+      <div class="m3-box" id="mMol3D"><div class="m3-stage"></div><div class="m3-cap"></div></div>
       <button class="mol-next" id="mBtnNext" onclick="mNext()">מולקולה הבאה ←</button>
       <button onclick="mEndEarly()" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Heebo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;" onmouseover="this.style.borderColor='var(--hard)';this.style.color='var(--hard)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">סיום משחק וקבלת משוב ⏹</button>
     </div>
@@ -2641,18 +2647,21 @@ body.dy-on #dy-fab{display:flex}
           <div class="trend-item">
             <div class="ti-label" style="color:#6ee7b7;">קשר יחיד</div>
             <div style="font-size:22px;font-weight:700;margin:6px 0;letter-spacing:2px;direction:ltr;">— </div>
+            <img class="m3-snap" data-m3snap="mol|F₂|all" alt="F₂ בתלת־ממד" style="display:none">
             <div style="font-size:20px;font-weight:900;color:#6ee7b7;">סדר 1</div>
             <div class="ti-desc">זוג 1 e⁻ משותף<br>F₂, H₂O, HCl</div>
           </div>
           <div class="trend-item">
             <div class="ti-label" style="color:#fde68a;">קשר כפול</div>
             <div style="font-size:22px;font-weight:700;margin:6px 0;letter-spacing:2px;direction:ltr;">= </div>
+            <img class="m3-snap" data-m3snap="mol|O₂|all" alt="O₂ בתלת־ממד" style="display:none">
             <div style="font-size:20px;font-weight:900;color:#fde68a;">סדר 2</div>
             <div class="ti-desc">2 זוגות e⁻ משותפים<br>O₂, CO₂</div>
           </div>
           <div class="trend-item">
             <div class="ti-label" style="color:#fca5a5;">קשר משולש</div>
             <div style="font-size:22px;font-weight:700;margin:6px 0;letter-spacing:2px;direction:ltr;">≡ </div>
+            <img class="m3-snap" data-m3snap="mol|N₂|all" alt="N₂ בתלת־ממד" style="display:none">
             <div style="font-size:20px;font-weight:900;color:#fca5a5;">סדר 3</div>
             <div class="ti-desc">3 זוגות e⁻ משותפים<br>N₂, HCN</div>
           </div>
@@ -2740,6 +2749,7 @@ body.dy-on #dy-fab{display:flex}
       <div class="multi-hint" id="covalMultiHint" style="display:none">⚠️ ייתכן יותר מתשובה אחת נכונה</div>
       <div class="options" id="covalOptions"></div>
       <div class="feedback" id="covalFeedback"></div>
+      <div class="m3-box" id="covalM3"><div class="m3-stage"></div><div class="m3-cap"></div></div>
       <div class="actions">
         <button class="btn btn-check" id="covalBtnCheck" onclick="covalCheck()" disabled>בדוק תשובה</button>
         <button class="btn btn-next" id="covalBtnNext" onclick="covalNext()" style="display:none">שאלה הבאה ←</button>
@@ -2891,11 +2901,13 @@ body.dy-on #dy-fab{display:flex}
           <div class="trend-item">
             <div class="ti-label">קשר <strong>לא קוטבי</strong></div>
             <div style="font-size:14px;font-weight:700;color:#94a3b8;margin:6px 0;direction:ltr;">A — A</div>
+            <img class="m3-snap" data-m3snap="bond|F-F" alt="F₂ בתלת־ממד" style="display:none">
             <div class="ti-desc">שני אטומים <strong>זהים</strong> – ΔEN = 0. האלקטרונים מתחלקים שווה בשווה. דוגמה: F₂, Cl₂</div>
           </div>
           <div class="trend-item">
             <div class="ti-label">קשר <strong>קוטבי</strong></div>
             <div style="font-size:14px;font-weight:700;margin:6px 0;direction:ltr;"><span style="color:#60a5fa;">δ⁺</span>H — Br<span style="color:#fca5a5;">δ⁻</span></div>
+            <img class="m3-snap" data-m3snap="bond|H-Br" alt="HBr בתלת־ממד" style="display:none">
             <div class="ti-desc">אטומים <strong>שונים</strong> – ΔEN > 0. הקוטב השלילי (δ⁻) ליד האטום האלקטרושלילי יותר. דוגמה: HBr, HF</div>
           </div>
         </div>
@@ -2980,6 +2992,7 @@ body.dy-on #dy-fab{display:flex}
       <div class="multi-hint" id="polarMultiHint" style="display:none">⚠️ ייתכן יותר מתשובה אחת נכונה</div>
       <div class="options" id="polarOptions"></div>
       <div class="feedback" id="polarFeedback"></div>
+      <div class="m3-box" id="polarM3"><div class="m3-stage"></div><div class="m3-cap"></div></div>
       <div class="actions">
         <button class="btn btn-check" id="polarBtnCheck" onclick="polarCheck()" disabled>בדוק תשובה</button>
         <button class="btn btn-next" id="polarBtnNext" onclick="polarNext()" style="display:none">שאלה הבאה ←</button>
@@ -3090,6 +3103,7 @@ function enterGame(g){
   if(!map[g] && GQ_BANKS[g]){ show('gq-screen'); document.getElementById('gqNav').classList.add('show'); gqOpen(g); return; }
   const [scr,nav]=map[g];
   show(scr);document.getElementById(nav).classList.add('show');
+  if(g==='mol'||g==='coval'||g==='polar') m3Prep();
   if(g==='radius'){initAI('radius');buildPT('pt-rad-start');}
   else if(g==='ion'){initAI('ion');buildPT('pt-ion-start');}
   else if(g==='coval'){initAI('coval');buildPT('pt-coval-start');}
@@ -3499,7 +3513,8 @@ function mRender(){
     b.className='shape-btn';
     b.dataset.shape=s;
     const shapeColors={'קווי':'#a5b4fc','זוויתי':'#fda4af','משולש מישורי':'#86efac','פירמידה משולשת':'#fde68a','טטראדר':'#67e8f9'};
-    b.innerHTML=`<div class="shape-svg-wrap">${SHAPE_SVGS[s]}</div><span style="color:${shapeColors[s]};font-size:13px;font-weight:800;letter-spacing:.3px;">${s}</span>`;
+    const im=m3ShapeImg(s);
+    b.innerHTML=`<div class="shape-svg-wrap">${im?`<img class="m3-img" src="${im}" alt="">`:SHAPE_SVGS[s]}</div><span style="color:${shapeColors[s]};font-size:13px;font-weight:800;letter-spacing:.3px;">${s}</span>`;
     b.onclick=()=>mAnswerShape(s,mol);
     grid.appendChild(b);
   });
@@ -3514,6 +3529,7 @@ function mRender(){
   document.getElementById('mPolarNo').className='polar-btn polar-no';
 
   document.getElementById('mBtnNext').classList.remove('show');
+  m3Hide(document.getElementById('mMol3D'));
 
   // update stat bar
   document.getElementById('mScore').textContent=mScoreVal;
@@ -3541,6 +3557,7 @@ function mAnswerShape(chosen,mol){
   const step2=document.getElementById('mStep2');
   step2.style.opacity='1';step2.style.pointerEvents='auto';
   document.getElementById('mStep2Title').className='mol-step-title active';
+  m3MolReveal(mol,false);
 }
 function mAnswerPolar(chosen){
   if(mPolarDone)return;mPolarDone=true;
@@ -3559,6 +3576,7 @@ function mAnswerPolar(chosen){
   mScoreVal+=pts;
   if(mShapeOk&&mPolarOk){mRight++;mStreak++;mMaxStreak=Math.max(mMaxStreak,mStreak);spawnParticles(true);}
   else{mWrong++;mStreak=0;mErrors.push(mol);}
+  m3MolReveal(mol,true);
   document.getElementById('mBtnNext').classList.add('show');
 }
 function mNext(){
@@ -4529,6 +4547,7 @@ function covalRender(){
   }
 
   document.getElementById('covalFeedback').className='feedback';
+  m3Hide(document.getElementById('covalM3'));
   document.getElementById('covalBtnCheck').disabled=true;
   document.getElementById('covalBtnCheck').style.display='block';
   document.getElementById('covalBtnNext').style.display='none';
@@ -4573,6 +4592,7 @@ function covalCheck(){
   document.getElementById('covalHard').textContent=dh.c+'/'+dh.t;
   document.getElementById('covalBtnCheck').style.display='none';
   document.getElementById('covalBtnNext').style.display='block';
+  m3CovalReveal(q);
 }
 function covalNext(){
   covalCur++;
@@ -4674,6 +4694,7 @@ function polarRender(){
     d.onclick=()=>polarToggle(d,q);c.appendChild(d);
   });
   document.getElementById('polarFeedback').className='feedback';
+  m3Hide(document.getElementById('polarM3'));
   document.getElementById('polarBtnCheck').disabled=true;
   document.getElementById('polarBtnCheck').style.display='block';
   document.getElementById('polarBtnNext').style.display='none';
@@ -4713,6 +4734,7 @@ function polarCheck(){
   document.getElementById('polarHard').textContent=dh.c+'/'+dh.t;
   document.getElementById('polarBtnCheck').style.display='none';
   document.getElementById('polarBtnNext').style.display='block';
+  m3PolarReveal(q);
 }
 function polarNext(){
   polarCur++;
@@ -14545,6 +14567,285 @@ function b3dScene(k,opt){
 function b3dToggle(){ B3.paused=!B3.paused; document.getElementById('b3dPlay').textContent=B3.paused?'▶':'⏸'; }
 function b3dRestart(){ b3dScene(B3.scene,B3.opt); }
 function b3dClose(){ if(B3.view){B3.view.dispose();B3.view=null;} hide('b3d-screen'); if(typeof currentChapter!=='undefined'&&currentChapter) openChapter(currentChapter); else goHubRoot(); }
+
+// ════════════════════════════════════════════════
+// תלת־ממד שלב ב': מולקולות תלת־ממד במשחקים מבנה מולקולות, הקשר הקוולנטי וקוטביות, ובשאלות שלהם
+// משתמש באותן אבני בניין של "קשרים בתלת־ממד" (b3Atom, b3Stick, b3Lobe) כדי לשמור על אותו סגנון.
+// תמונות קבועות (כפתורי המבנים, המקראות) נוצרות פעם אחת ברינדור משותף; המודל המסתובב משתמש בהקשר WebGL אחד בלבד.
+// אם three.js לא נטען או שאין WebGL – נשארים הציורים הקודמים.
+// ════════════════════════════════════════════════
+Object.assign(B3_EL,{Br:{c:0xc2410c,r:.62},P:{c:0xfb923c,r:.56},Si:{c:0xd6b77a,r:.58},A:{c:0x6366f1,r:.5},X:{c:0x22d3ee,r:.38}});
+const M3_VAL={H:1,B:3,C:4,N:5,O:6,F:7,Si:4,P:5,S:6,Cl:7,Br:7,I:7,A:0,X:1};
+// רדיוס קוולנטי ביחידות של 100 pm – אורכי הקשרים במודל יחסיים לאורכים האמיתיים
+const M3_RC={H:.32,B:.85,C:.75,N:.71,O:.63,F:.64,Si:1.16,P:1.11,S:1.03,Cl:.99,Br:1.14,I:1.33,A:.8,X:.62};
+// אלקטרושליליות לפי סולם פאולינג, כמו בטבלה שבמשחקים
+const M3_EN={H:2.1,B:2.0,C:2.5,N:3.0,O:3.5,F:4.0,Si:1.8,P:2.1,S:2.5,Cl:3.0,Br:2.8,I:2.5};
+// כתיב שרשרת: סוגריים = הסתעפות, "=" קשר כפול, "#" קשר משולש. c = האטום שעליו שואלים, lp = זוגות ב"ק שנקבעים ידנית
+const M3_DEFS={
+  'F₂':'FF','Cl₂':'ClCl','Br₂':'BrBr','I₂':'II','O₂':'O=O','N₂':'N#N','H₂':'HH',
+  'HF':'HF','HCl':'HCl','HBr':'HBr','HI':'HI','ClF':'ClF','ICl':'ICl',
+  'CO₂':'C(=O)=O','CS₂':'C(=S)=S','HCN':'C(H)#N',
+  'H₂O':'O(H)H','H₂S':'S(H)H','OF₂':'O(F)F','SCl₂':'S(Cl)Cl','O₃':{s:'O(=O)O',lp:{0:1,1:2,2:3}},
+  'COCl₂':'C(=O)(Cl)Cl','HCHO':'C(=O)(H)H','BF₃':'B(F)(F)F',
+  'NH₃':'N(H)(H)H','NF₃':'N(F)(F)F','PCl₃':'P(Cl)(Cl)Cl','PH₃':'P(H)(H)H',
+  'CH₄':'C(H)(H)(H)H','CCl₄':'C(Cl)(Cl)(Cl)Cl','CF₄':'C(F)(F)(F)F','CBr₄':'C(Br)(Br)(Br)Br',
+  'SiH₄':'Si(H)(H)(H)H','SiF₄':'Si(F)(F)(F)F','SiCl₄':'Si(Cl)(Cl)(Cl)Cl',
+  'CHCl₃':'C(H)(Cl)(Cl)Cl','CH₃Cl':'C(H)(H)(H)Cl','CH₂Cl₂':'C(H)(H)(Cl)Cl','CH₃F':'C(H)(H)(H)F','CHF₃':'C(H)(F)(F)F',
+  'C₆H₆':'benzene','C₂H₆':'C(H)(H)(H)C(H)(H)H','C₂H₄':'C(H)(H)=C(H)H','C₂H₂':'C(H)#CH',
+  'C₃H₈':'C(H)(H)(H)C(H)(H)C(H)(H)H','CH₃OH':'C(H)(H)(H)OH','CH₃CH₂OH':'C(H)(H)(H)C(H)(H)OH',
+  'H₂O₂':'O(H)OH','N₂H₄':'N(H)(H)N(H)H','HOCl':'O(H)Cl','HOF':'O(H)F',
+  'אתנול (C₂H₅OH)':{s:'C(H)(H)(H)C(H)(H)OH',c:7},
+  'חומצה אצטית (CH₃COOH)':{s:'C(H)(H)(H)C(=O)OH',c:4}
+};
+// חמשת המבנים בכפתורים ובמקרא: A = אטום מרכזי, X = אטום קשור
+const M3_SHAPES={'קווי':{s:'A(X)X',c:0xa5b4fc,rx:.25,ry:-.35},'זוויתי':{s:'A(X)X',lp:{0:2},c:0xfda4af,rx:.2,ry:-.5},
+  'משולש מישורי':{s:'A(X)(X)X',c:0x86efac,rx:-1.05,ry:0},'פירמידה משולשת':{s:'A(X)(X)X',lp:{0:1},c:0xfde68a,rx:.25,ry:-.4},'טטראדר':{s:'A(X)(X)(X)X',c:0x67e8f9,rx:.2,ry:-.45}};
+
+function m3Parse(s){
+  const at=[],bd=[],st=[]; let prev=-1,ord=1,m; const re=/Cl|Br|Si|[HBCNOFPSIAX]|[()=#]/g;
+  while((m=re.exec(s))){ const t=m[0];
+    if(t==='(') st.push(prev); else if(t===')') prev=st.pop(); else if(t==='=') ord=2; else if(t==='#') ord=3;
+    else { at.push(t); const i=at.length-1; if(prev>=0) bd.push([prev,i,ord]); ord=1; prev=i; } }
+  return {at,bd};
+}
+// k כיווני תחומי אלקטרונים: הראשון בכיוון b, השאר לפי VSEPR (קווי / משולש מישורי / טטראדר)
+function m3Dirs(k,b,r){
+  const w=new THREE.Vector3().crossVectors(b,r).normalize();
+  if(k===1) return [b.clone()];
+  if(k===2) return [b.clone(),b.clone().negate()];
+  if(k===3){ const s=Math.sqrt(3)/2; return [b.clone(),b.clone().multiplyScalar(-.5).addScaledVector(r,s),b.clone().multiplyScalar(-.5).addScaledVector(r,-s)]; }
+  const s=Math.sqrt(8)/3;
+  return [b.clone(),...[0,1,2].map(j=>{const a=j*2*Math.PI/3; return b.clone().multiplyScalar(-1/3).addScaledVector(r,s*Math.cos(a)).addScaledVector(w,s*Math.sin(a));})];
+}
+function m3BondLen(a,b,o){ return (M3_RC[a]+M3_RC[b])*(o===3?.8:o===2?.9:1); }
+// מבנה מרחבי מתוך הנוסחה: מיקום אטומים, קשרים וזוגות לא קושרים
+function m3Layout(def){
+  if(def==='benzene') return m3Benzene();
+  const D=typeof def==='string'?{s:def}:def, g=m3Parse(D.s), n=g.at.length;
+  const nb=g.at.map(()=>[]); g.bd.forEach(([i,j,o])=>{nb[i].push([j,o]); nb[j].push([i,o]);});
+  const lp=g.at.map((e,i)=>D.lp&&D.lp[i]!=null?D.lp[i]:Math.max(0,Math.round((M3_VAL[e]-nb[i].reduce((s,x)=>s+x[1],0))/2)));
+  const pos=Array(n), lone=[]; pos[0]=V(0,0,0);
+  const queue=[[0,-1,V(0,1,0),0]];
+  while(queue.length){
+    const [i,p,ref,pk]=queue.shift();
+    const kids=nb[i].filter(([j])=>j!==p).sort((a,b)=>(g.at[a[0]]==='H')-(g.at[b[0]]==='H'));
+    const k=nb[i].length+lp[i]; if(!k) continue;
+    const b=p<0?V(1,0,0):pos[p].clone().sub(pos[i]).normalize();
+    let r=ref.clone().addScaledVector(b,-ref.dot(b));
+    if(r.length()<1e-3){ r=Math.abs(b.y)<.9?V(0,1,0):V(1,0,0); r.addScaledVector(b,-r.dot(b)); }
+    r.normalize();
+    // שרשרת של שני מרכזים טטראדריים: סיבוב של 60° (מבנה "מדורג" כמו באתאן, ו־H₂O₂ לא מישורית)
+    if(p>=0&&k>=4&&pk>=4){ const w=new THREE.Vector3().crossVectors(b,r); r.multiplyScalar(.5).addScaledVector(w,Math.sqrt(3)/2).normalize(); }
+    const dirs=m3Dirs(Math.min(k,4),b,r), slots=p<0?dirs:dirs.slice(1);
+    let kd=slots.slice(0,kids.length); const ld=slots.slice(kids.length,kids.length+lp[i]);
+    if(p<0&&ld.length&&kd.length>1){ // זוג לא קושר דוחה חזק יותר: H₂O כ־104.5°, NH₃ כ־107°
+      const m=ld.reduce((s,d)=>s.add(d),V(0,0,0)).normalize(); kd=kd.map(d=>d.clone().addScaledVector(m,-.05).normalize()); }
+    kids.forEach(([j,o],x)=>{ pos[j]=pos[i].clone().addScaledVector(kd[x],m3BondLen(g.at[i],g.at[j],o)); queue.push([j,i,r,k]); });
+    ld.forEach(d=>lone.push([i,d]));
+  }
+  // כיוון נוח לצפייה
+  const q=new THREE.Quaternion(), heavy=g.at.map((e,i)=>i).filter(i=>g.at[i]!=='H'&&g.at[i]!=='X');
+  const centers=heavy.filter(i=>nb[i].length>1);
+  if(n===2) q.setFromUnitVectors(pos[1].clone().sub(pos[0]).normalize(),V(1,0,0));
+  else if(centers.length>1){ let best=[0,0,0]; heavy.forEach(a=>heavy.forEach(b=>{const d=pos[a].distanceTo(pos[b]); if(d>best[0]) best=[d,a,b];}));
+    q.setFromUnitVectors(pos[best[2]].clone().sub(pos[best[1]]).normalize(),V(1,0,0)); }
+  else if(n>1){ const c=0, k=nb[c].length+lp[c], dc=nb[c].map(([j])=>pos[j].clone().normalize());
+    if(lp[c]>0&&k>2) q.setFromUnitVectors(lone.filter(l=>l[0]===c).reduce((s,l)=>s.add(l[1]),V(0,0,0)).normalize(),V(0,1,0));
+    else if(k===2) q.setFromUnitVectors(dc[0],V(1,0,0));
+    else if(k===3) q.setFromUnitVectors(new THREE.Vector3().crossVectors(dc[0],dc[1]).normalize(),V(0,0,1));
+    else q.setFromUnitVectors(dc[0],V(0,1,0)); }
+  const cen=pos.reduce((s,p)=>s.add(p.clone().applyQuaternion(q)),V(0,0,0)).multiplyScalar(1/n);
+  return {at:g.at,nb,lp,c:D.c,bonds:g.bd,
+    pos:pos.map(p=>p.clone().applyQuaternion(q).sub(cen)), lone:lone.map(([i,d])=>[i,d.clone().applyQuaternion(q)])};
+}
+function m3Benzene(){
+  const at=[],pos=[],bonds=[],R=1.39,RH=R+1.07;
+  for(let k=0;k<6;k++){const a=k*Math.PI/3; at.push('C'); pos.push(V(R*Math.cos(a),R*Math.sin(a),0));}
+  for(let k=0;k<6;k++){const a=k*Math.PI/3; at.push('H'); pos.push(V(RH*Math.cos(a),RH*Math.sin(a),0)); bonds.push([k,(k+1)%6,k%2?1:2],[k,k+6,1]);}
+  const nb=at.map(()=>[]); bonds.forEach(([i,j,o])=>{nb[i].push([j,o]); nb[j].push([i,o]);});
+  return {at,nb,lp:at.map(()=>0),bonds,pos,lone:[]};
+}
+// קשר בודד בין שני אטומים (למשחק הקוטביות): "H-Cl", "C=O", "C#C"
+function m3BondSpec(s){
+  const m=/^(Cl|Br|Si|[A-Z])([-=#])(Cl|Br|Si|[A-Z])$/.exec(s); if(!m) return null;
+  const o={'-':1,'=':2,'#':3}[m[2]], L=m3BondLen(m[1],m[3],o);
+  return {at:[m[1],m[3]],nb:[[[1,o]],[[0,o]]],lp:[0,0],bonds:[[0,1,o]],pos:[V(-L/2,0,0),V(L/2,0,0)],lone:[],bondOnly:true,
+    label:m[1]+{'-':'–','=':'=','#':'≡'}[m[2]]+m[3]};
+}
+function m3Spec(key){
+  if(M3_SHAPES[key]) return m3Layout(M3_SHAPES[key]);
+  if(/[-=#]/.test(key)&&!M3_DEFS[key]) return m3BondSpec(key);
+  return M3_DEFS[key]?m3Layout(M3_DEFS[key]):null;
+}
+function m3Arrow(a,b,col,rad=.045,op=.95,top=true){
+  const g=new THREE.Group(), d=b.clone().sub(a), L=d.length(), u=d.clone().normalize(), hl=Math.min(.3,L*.35);
+  const mat=new THREE.MeshPhongMaterial({color:col,emissive:col,emissiveIntensity:.35,transparent:op<1,opacity:op,depthTest:!top});
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,1,10),mat); b3Place(sh,a,b.clone().addScaledVector(u,-hl)); g.add(sh);
+  const hd=new THREE.Mesh(new THREE.ConeGeometry(rad*2.6,hl,14),mat); hd.position.copy(b).addScaledVector(u,-hl/2); b3Orient(hd,u); g.add(hd);
+  // הפלוס בזנב החץ – הקצה החיובי של הדיפול
+  let p=V(0,0,1).cross(u); if(p.length()<.1) p=V(0,1,0).cross(u); p.normalize();
+  const cr=new THREE.Mesh(new THREE.CylinderGeometry(rad*.9,rad*.9,1,8),mat); const t=a.clone().addScaledVector(u,Math.min(.14,L*.15));
+  b3Place(cr,t.clone().addScaledVector(p,-.13),t.clone().addScaledVector(p,.13)); g.add(cr);
+  if(top) g.traverse(o=>{o.renderOrder=5;}); return g;
+}
+// בניית אובייקט תלת־ממדי ממבנה. o: lp ('all'|'center'|'none'), pol (δ וחיצי דיפול), net (להציג דיפול כולל), cloud (ענן אלקטרוני קשר), thr (סף ΔEN), colX
+function m3Group(sp,o={}){
+  const g=new THREE.Group(), lpMode=o.lp||'all', thr=o.thr??.5;
+  const at=sp.at.map((s,i)=>{ const opt={}; if(o.labels===false) opt.label=false; if(s==='X'&&o.colX!=null) opt.c=o.colX;
+    const a=b3Atom(s,opt); a.position.copy(sp.pos[i]); g.add(a); return a; });
+  sp.bonds.forEach(([i,j,ord=1])=>{ const A=sp.pos[i],B=sp.pos[j],dir=B.clone().sub(A).normalize();
+    let perp=V(0,0,1).cross(dir); if(perp.length()<.1) perp=V(0,1,0).cross(dir); perp.normalize();
+    for(let k=0;k<ord;k++){ const off=(k-(ord-1)/2)*.17, s=b3Stick(0xe2e8f0,ord>1?.05:.07); b3Place(s,A.clone().addScaledVector(perp,off),B.clone().addScaledVector(perp,off)); g.add(s); } });
+  if(lpMode!=='none') sp.lone.forEach(([i,d])=>{
+    if(lpMode==='center'&&sp.nb[i].length<2) return;
+    const r=at[i].userData.r, l=b3Lobe(); l.position.copy(sp.pos[i]).addScaledVector(d,r*.45); b3Orient(l,d); l.scale.setScalar(.85+r*.35); g.add(l); });
+  if(sp.c!=null&&at[sp.c]){ const h=b3Sprite(0xfacc15,at[sp.c].userData.r*5.2,.6); h.position.copy(sp.pos[sp.c]); g.add(h); }
+  const cen=V(0,0,0); let R=0; sp.pos.forEach(p=>{R=Math.max(R,p.length()+.7);});
+  g.userData={R,net:null,polarBonds:0};
+  if(o.pol||o.cloud){
+    const qd=sp.at.map(()=>0), net=V(0,0,0);
+    sp.bonds.forEach(([i,j,ord=1])=>{
+      const ei=M3_EN[sp.at[i]],ej=M3_EN[sp.at[j]]; if(ei==null||ej==null) return;
+      const d=ej-ei, A=sp.pos[i], B=sp.pos[j], u=B.clone().sub(A).normalize(), L=A.distanceTo(B);
+      if(o.cloud){ // ענן אלקטרוני הקשר, מוזז לעבר האטום האלקטרושלילי יותר
+        const cl=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),new THREE.MeshPhongMaterial({color:0xf472b6,emissive:0xbe185d,emissiveIntensity:.3,transparent:true,opacity:.3,depthWrite:false}));
+        cl.scale.set(.5,L*.42+.05*ord,.5); b3Orient(cl,u); cl.position.copy(A).add(B).multiplyScalar(.5).addScaledVector(u,Math.sign(d)*Math.min(.32,Math.abs(d)*.17)*L); g.add(cl); }
+      if(Math.abs(d)<thr-1e-9) return;
+      g.userData.polarBonds++; qd[i]-=d; qd[j]+=d; net.addScaledVector(u,d);
+      if(o.pol&&!o.cloud){ let p=V(0,0,1).cross(u); if(p.length()<.1) p=V(0,1,0).cross(u); p.normalize();
+        const mid=A.clone().add(B).multiplyScalar(.5).addScaledVector(p,.36), hl=L*.32*Math.sign(d);
+        g.add(m3Arrow(mid.clone().addScaledVector(u,-hl),mid.clone().addScaledVector(u,hl),0xf472b6,.035)); }
+    });
+    sp.at.forEach((s,i)=>{ if(Math.abs(qd[i])<thr-1e-9) return;
+      const neg=qd[i]>0, t=b3Text(neg?'δ⁻':'δ⁺',neg?'#fca5a5':'#93c5fd',58), k=.55; t.scale.set(k*2,k,1);
+      let out=sp.pos[i].clone().sub(cen); if(sp.nb[i].length>1||out.length()<.2) out=V(0,1,0); out.normalize();
+      t.position.copy(sp.pos[i]).addScaledVector(out,at[i].userData.r+.32).add(V(0,.18,0)); g.add(t); });
+    g.userData.net=net;
+    // הדיפול הכולל: חץ צהוב שעובר דרך המולקולה ובולט משני צדיה (במולקולה דו־אטומית חץ הקשר הוא הדיפול)
+    if(o.pol&&o.net&&net.length()>.15&&sp.at.length>2){ const u=net.clone().normalize(); let lo=0,hi=0;
+      sp.pos.forEach((p,i)=>{const t=p.dot(u); lo=Math.min(lo,t-at[i].userData.r); hi=Math.max(hi,t+at[i].userData.r);});
+      g.add(m3Arrow(cen.clone().addScaledVector(u,lo-.35),cen.clone().addScaledVector(u,hi+.45),0xfacc15,.05,1,false)); }
+  }
+  return g;
+}
+// כמה מבנים זה לצד זה (השוואת קשרים), עם תווית מתחת לכל אחד
+function m3Row(items,o={}){
+  const g=new THREE.Group(), parts=items.map(k=>{const sp=m3Spec(k); return sp&&{sp,obj:m3Group(sp,o),lbl:sp.label||k};}).filter(Boolean);
+  const gap=.5, W=parts.reduce((s,p)=>s+p.obj.userData.R*2,0)+gap*(parts.length-1); let x=-W/2, R=0;
+  parts.forEach(p=>{ const r=p.obj.userData.R; p.obj.position.x=x+r; x+=2*r+gap; g.add(p.obj); R=Math.max(R,r);
+    if(parts.length>1||o.label){ const t=b3Text(p.lbl,'#e2e8f0',50), k=Math.max(1,W/5.5); t.scale.set(1.3*k,.65*k,1); t.position.set(p.obj.position.x,-Math.max(.95,r*.75),0); g.add(t); } });
+  g.userData={R:Math.max(W/2,R)+.2,Rw:W/2+.75,Rh:Math.max(R,1.45)+.1,parts,rock:true};
+  return g;
+}
+
+// ── צפייה חיה: הקשר WebGL יחיד שעובר בין המקומות בעמוד ──
+const M3={v:null,ok:null};
+function m3WebGL(){ if(M3.ok!=null) return M3.ok; try{ const c=document.createElement('canvas'); M3.ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ M3.ok=false; } return M3.ok; }
+function m3Lights(sc){ sc.add(new THREE.AmbientLight(0xffffff,.5)); const d=new THREE.DirectionalLight(0xffffff,.9); d.position.set(3,5,6); sc.add(d); const p=new THREE.PointLight(0x67e8f9,.5,30); p.position.set(-4,-2,5); sc.add(p); }
+function m3Fit(cam,ud,aspect,k=1){ const t=Math.tan(cam.fov*Math.PI/360), Rw=(ud.Rw||ud.R)*k, Rh=(ud.Rh||ud.R)*k; cam.position.set(0,0,Math.max(3.2,Math.max(Rh/t,Rw/(t*aspect))*1.08)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
+function m3View(){
+  if(M3.v) return M3.v;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(36,1,.1,100); m3Lights(sc);
+  const root=new THREE.Group(); sc.add(root);
+  const v={r,sc,cam,root,el:r.domElement,host:null,rotX:.3,rotY:-.5,spin:.35,drag:null,ud:{R:3},obj:null};
+  const el=v.el; el.style.touchAction='pan-y'; el.className='m3-canvas';
+  el.addEventListener('pointerdown',e=>{v.drag={x:e.clientX,ry:v.rotY};});
+  el.addEventListener('pointermove',e=>{ if(v.drag) v.rotY=v.drag.ry+(e.clientX-v.drag.x)*.012; });
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,()=>{v.drag=null;}));
+  v.resize=()=>{ const h=v.host; if(!h) return; const W=h.clientWidth||320, H=h.clientHeight||220; r.setSize(W,H); cam.aspect=W/H; m3Fit(cam,v.ud,cam.aspect); };
+  window.addEventListener('resize',v.resize);
+  let last=performance.now();
+  const loop=now=>{ const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(v.host&&v.el.isConnected&&v.host.offsetParent!==null){
+      if(v.obj&&v.obj.userData.rock){ const a=.5*Math.sin(now/1100); v.obj.userData.parts.forEach(p=>{p.obj.rotation.y=a;}); root.rotation.set(.15,v.rotY,0); } // השוואת קשרים: כל קשר מתנדנד במקומו, כדי שהאורכים יישארו ברורים
+      else { if(!v.drag) v.rotY+=v.spin*dt; root.rotation.set(v.rotX,v.rotY,0); }
+      r.render(sc,cam); }
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return M3.v=v;
+}
+function m3Dispose(o){ o.traverse(n=>{ if(n.geometry) n.geometry.dispose(); if(n.material){ if(n.material.map&&!Object.values(b3Glow.c||{}).includes(n.material.map)) n.material.map.dispose(); n.material.dispose(); } }); }
+// מציג מודל מסתובב בתוך box (שבתוכו .m3-stage ו־.m3-cap). make מחזיר אובייקט three.js
+function m3Show(box,make,cap){
+  if(!box) return Promise.resolve();
+  const st=box.querySelector('.m3-stage'), cp=box.querySelector('.m3-cap');
+  box.style.display='block'; if(cp) cp.innerHTML=cap||'';
+  const tok=box.dataset.tok=String(Math.random());
+  return b3dLoadLib().then(()=>{
+    if(box.dataset.tok!==tok) return;
+    if(!m3WebGL()) throw new Error('webgl');
+    const v=m3View();
+    if(v.obj){ v.root.remove(v.obj); m3Dispose(v.obj); v.obj=null; }
+    const obj=make(); if(!obj) throw new Error('spec');
+    if(v.el.parentNode!==st){ st.innerHTML=''; st.appendChild(v.el); }
+    v.host=st; v.obj=obj; v.root.add(obj); v.ud=obj.userData; v.rotX=.3; v.rotY=obj.userData.rock?0:-.5; v.resize();
+  }).catch(()=>{ if(box.dataset.tok===tok) box.style.display='none'; });
+}
+function m3Hide(box){ if(!box) return; box.style.display='none'; box.dataset.tok=''; }
+
+// ── תמונות קבועות (כפתורים ומקראות) ──
+const M3_SNAP={};
+function m3Snap(key){
+  if(M3_SNAP[key]!==undefined) return M3_SNAP[key];
+  let url=null;
+  try{
+    const [kind,a,b]=key.split('|'), W=200, H=150;
+    const r=M3.sr||(M3.sr=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}));
+    r.setPixelRatio(2); r.setSize(W,H,false);
+    const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,W/H,.1,100); m3Lights(sc);
+    let obj, rx=.3, ry=-.5;
+    if(kind==='shape'){ const S=M3_SHAPES[a]; obj=m3Group(m3Layout(S),{labels:false,colX:S.c}); rx=S.rx; ry=S.ry; }
+    else if(kind==='bond'){ obj=m3Row([a],{cloud:true,thr:.4,label:true}); rx=.15; ry=-.2; }
+    else obj=m3Group(m3Spec(a),{lp:b||'all'});
+    obj.rotation.set(rx,ry,0); sc.add(obj); m3Fit(cam,obj.userData,W/H,kind==='shape'?.74:.88);
+    r.render(sc,cam); url=r.domElement.toDataURL('image/png'); m3Dispose(obj);
+  }catch(e){ url=null; }
+  return M3_SNAP[key]=url;
+}
+// מחליף ציורים שטוחים בתמונות תלת־ממד אחרי שהמנוע נטען
+function m3ApplySnaps(){
+  const map={'linear':'קווי','bent':'זוויתי','tri':'משולש מישורי','pyr':'פירמידה משולשת','tet':'טטראדר'};
+  Object.entries(map).forEach(([k,s])=>{ const u=m3Snap('shape|'+s); if(!u) return;
+    ['leg-svg-','cleg-svg-'].forEach(p=>{ const el=document.getElementById(p+k); if(el) el.innerHTML=`<img class="m3-img" src="${u}" alt="${s}">`; }); });
+  document.querySelectorAll('#mShapesGrid .shape-btn').forEach(b=>{ const u=m3Snap('shape|'+b.dataset.shape); const w=b.querySelector('.shape-svg-wrap'); if(u&&w) w.innerHTML=`<img class="m3-img" src="${u}" alt="">`; });
+  document.querySelectorAll('img[data-m3snap]').forEach(img=>{ const u=m3Snap(img.dataset.m3snap); if(u){ img.src=u; img.style.display=''; } });
+  if(M3.sr){ M3.sr.dispose(); M3.sr.forceContextLoss&&M3.sr.forceContextLoss(); M3.sr=null; }
+}
+function m3Prep(){ if(M3.prep) return; M3.prep=1; b3dLoadLib().then(()=>{ if(m3WebGL()) m3ApplySnaps(); else M3.prep=0; }).catch(()=>{ M3.prep=0; }); }
+function m3ShapeImg(s){ return M3_SNAP['shape|'+s]||null; }
+
+// ── משחק מבנה מולקולות: חשיפת המודל אחרי התשובה ──
+function m3MolKey(mol){ return mol&&M3_DEFS[mol.f]?mol.f:null; }
+function m3MolReveal(mol,withPolar){
+  const box=document.getElementById('mMol3D'), key=m3MolKey(mol);
+  if(!key){ m3Hide(box); return; }
+  const noDip=mol.f==='PH₃'; // ממתין להחלטה על הנוסח של PH₃
+  let cap='גוררים כדי לסובב · <span style="color:#fde047">צהוב</span> = זוג אלקטרונים לא קושר', pol=false;
+  if(withPolar&&!noDip){
+    const probe=m3Group(m3Spec(key),{pol:true,lp:'none',labels:false}), pb=probe.userData.polarBonds, net=probe.userData.net.length(); m3Dispose(probe);
+    // מציגים חיצים רק כשהם מתיישבים עם התשובה במשחק (O₃, למשל, קוטבית בלי הפרש אלקטרושליליות)
+    if(mol.p&&pb&&net>.15){ pol=true; cap=m3Spec(key).at.length>2?'<span style="color:#f472b6">חץ ורוד</span> = דיפול של קשר (לעבר δ⁻) · <span style="color:#facc15">חץ צהוב</span> = הדיפול הכולל, ולכן המולקולה קוטבית':'<span style="color:#f472b6">חץ ורוד</span> = דיפול הקשר (לעבר δ⁻), ולכן המולקולה קוטבית'; }
+    else if(!mol.p&&pb){ pol=true; cap='<span style="color:#f472b6">חצים ורודים</span> = דיפולים של הקשרים. המבנה סימטרי והם מבטלים זה את זה, אין דיפול כולל'; }
+    else if(!mol.p) cap='כל הקשרים כמעט לא קוטביים (ΔEN&lt;0.5), אין דיפול';
+  }
+  m3Show(box,()=>m3Group(m3Spec(key),{lp:'center',pol,net:mol.p}),cap);
+}
+
+// ── שאלות בקשר הקוולנטי ובקוטביות: מודל אחרי בדיקת התשובה ──
+const COVAL_3D={12:'F₂',13:'O₂',14:'N₂',18:'H₂O',21:'CH₄',22:'NH₃',23:'CO₂',24:'HCN',28:'F₂',31:'F₂',32:'O₂',33:'N₂',34:'F₂',35:'N₂',36:'O₂',37:'HF',38:'Cl₂',39:'H₂O',40:'NH₃',41:'CO₂'};
+const POLAR_3D={3:['F-F'],4:['H-Br'],5:['H-Cl'],6:['F-F'],8:['C-C','C=C'],9:['Cl-Cl','I-I'],10:['H-F','H-Br'],11:['H-Cl'],12:['F-F'],13:['C-O'],14:['P-H'],15:['F-Br'],
+  17:['C-C','C=C','C#C'],18:['Cl-Cl','I-I'],20:['H-F'],21:['H-F','H-Br'],22:['Cl-Cl','I-I'],24:['C=O'],25:['C-C','C-O'],28:['C#C','C-C'],29:['N#N','H-F']};
+function m3CovalReveal(q){
+  const box=document.getElementById('covalM3'), key=q&&COVAL_3D[q.id];
+  if(!key){ m3Hide(box); return; }
+  m3Show(box,()=>m3Group(m3Spec(key),{lp:'all'}),`${key} בתלת־ממד · גוררים כדי לסובב · <span style="color:#fde047">צהוב</span> = זוג לא קושר, מקל = זוג קושר`);
+}
+function m3PolarReveal(q){
+  const box=document.getElementById('polarM3'), it=q&&POLAR_3D[q.id];
+  if(!it){ m3Hide(box); return; }
+  m3Show(box,()=>m3Row(it,{cloud:true,thr:.4,label:true}),'<span style="color:#f472b6">ענן ורוד</span> = אלקטרוני הקשר. בקשר קוטבי הוא נמשך לאטום האלקטרושלילי יותר (δ⁻). אורכי הקשרים יחסיים לאורכים האמיתיים');
+}
 
 </script>
 
