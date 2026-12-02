@@ -931,7 +931,51 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .avatar-btn:hover{transform:scale(1.08);}
 .avatar-btn:hover img{box-shadow:0 0 20px rgba(0,229,255,.6)!important;}
 
+
+/* ── 📷 ניתוח ציור + 🧠 זיכרון ד"ר אטום ── */
+#drawOv{position:fixed;inset:0;z-index:8800;background:rgba(5,12,24,.72);display:flex;align-items:flex-end;justify-content:center;direction:rtl}
+@media(min-width:720px){#drawOv{align-items:center}}
+#drawOv .dw-box{background:var(--panel);border:1px solid var(--border);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.5);color:var(--text)}
+@media(min-width:720px){#drawOv .dw-box{border-radius:20px}}
+#drawOv .dw-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);font-weight:800;font-size:15px}
+#drawOv .dw-x{background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px}
+#drawOv .dw-body{padding:12px 14px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.55}
+#drawOv .dw-body>*{flex-shrink:0}
+#drawOv .draw-tip{margin:0}
+#drawOv .dw-topic{font-size:12px;color:var(--muted)}
+#drawOv .dw-h{font-weight:800;font-size:13px;margin-top:4px}
+#drawOv .dw-items{display:flex;flex-direction:column;gap:6px}
+#drawOv .dw-item{text-align:right;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:8px 10px;color:var(--text);font-family:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+#drawOv .dw-item span{color:var(--muted);font-size:12px}
+#drawOv .dw-item.on{border-color:var(--accent);background:rgba(63,224,255,.1)}
+#drawOv textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px;font-family:inherit;font-size:13px;resize:vertical;min-height:54px}
+#drawOv .dw-priv{font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+#drawOv .dw-row{display:flex;gap:8px;flex-wrap:wrap}
+#drawOv .dw-btn{flex:1;min-width:120px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+#drawOv .dw-btn:disabled{opacity:.45;cursor:default}
+#drawOv .dw-main{background:linear-gradient(135deg,var(--accent2),#0ea5e9);border:none;color:#fff}
+#drawOv .dw-dy{background:linear-gradient(135deg,#0e7490,#1e3a8a);border:none;color:#fff}
+#drawOv .dw-danger{margin-top:8px;border-color:rgba(255,90,90,.5);color:#fca5a5}
+#drawOv .dw-prev{display:flex;flex-direction:column;align-items:center;gap:4px}
+#drawOv .dw-prev[hidden]{display:none}
+#drawOv .dw-prev img{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--border)}
+#drawOv .dw-left{font-size:11.5px;color:var(--muted);text-align:center}
+#drawOv .dw-wait{color:var(--muted);text-align:center;padding:8px}
+#drawOv .dw-err{color:#fca5a5;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:10px;padding:8px 10px}
+#drawOv .dw-ans{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+#drawOv .dw-ans-h{font-weight:800;color:var(--accent);margin-bottom:4px}
+#drawOv .dw-line{font-size:12.5px;color:var(--muted)}
+.draw-cam-btn{display:block;width:100%;margin-top:8px;padding:9px 12px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent2),#0ea5e9);color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#aiCam{width:36px;height:36px;border-radius:9px;background:var(--panel2);border:1px solid var(--border);font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#smResume:empty{display:none}
+#smResume{margin:0 0 12px}
+.sm-card{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:linear-gradient(135deg,rgba(244,123,58,.16),rgba(63,224,255,.12));border:1px solid var(--accent);border-radius:16px;padding:12px 14px;color:var(--text);font-family:inherit;cursor:pointer}
+.sm-ico{font-size:22px}.sm-txt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px}.sm-txt span{color:var(--muted);font-size:12.5px}.sm-go{font-size:22px;color:var(--accent)}
+.sm-resume-btn{display:block;width:100%;margin:0 0 12px;padding:11px 12px;border-radius:12px;border:1px solid var(--accent);background:rgba(63,224,255,.1);color:var(--text);font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
 /* ── misconceptions & diagnostics ── */
+.draw-tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(56,189,248,.08);border:1px dashed rgba(56,189,248,.55);font-size:13px;line-height:1.55;text-align:right}
+.draw-tip:empty{display:none}
+.start-card .draw-tip{margin:0 0 14px}
 .trap-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.55);font-size:13px;line-height:1.5}
 .trap-box b{color:#fbbf24}
 .traps-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);cursor:pointer;font-size:13px;font-weight:700}
@@ -1182,6 +1226,7 @@ body.dy-on #dy-fab{display:flex}
     <textarea id="aiInput" placeholder="שאל אותי כל שאלה..." rows="1"
       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}"
       oninput="autoResize(this)"></textarea>
+    <button id="aiCam" onclick="drawOpen()" title="שלח לד&quot;ר אטום צילום של ציור" aria-label="צילום ציור">📷</button>
     <button id="aiSend" onclick="sendAI()">➤</button>
   </div>
 </div>
@@ -1197,6 +1242,7 @@ body.dy-on #dy-fab{display:flex}
     <div class="hub-intro-title">בחר פרק לתרגול</div>
     <div class="hub-intro-sub">כל פרק כולל מצגת ללמידה ותרגול שאלות בסגנון בגרות</div>
   </div>
+  <div id="smResume"></div>
   <div id="chapters-list" class="chapters-list"></div>
   
 </div>
@@ -1287,6 +1333,10 @@ body.dy-on #dy-fab{display:flex}
       <div class="res-icon" style="padding:0;overflow:hidden;background:#0891b2;border-radius:50%"><img src="data:image/jpeg;base64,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" alt="דפנה ים" style="width:100%;height:100%;object-fit:cover"></div>
       <div class="res-body"><div class="res-title">תיקונים של דפנה ים</div><div class="res-desc">רשימת התיקונים, מה תוקן ומה לא שונה ולמה. דורש קוד מורה.</div></div>
     </div>
+    <div class="res-card" style="cursor:pointer" onclick="smShow()">
+      <div class="res-icon" style="background:linear-gradient(135deg,#f47b3a,#0ea5e9);">🧠</div>
+      <div class="res-body"><div class="res-title">מה ד"ר אטום זוכר עליי</div><div class="res-desc">הסבבים, המלכודות והציורים שד"ר אטום זוכר כדי להמשיך איתך מאיפה שעצרת. נשמר רק בטלפון הזה, ואפשר למחוק.</div></div>
+    </div>
     <a class="res-card" href="https://pop.education.gov.il/tchumey_daat/chemistry/high-school/pedagogy/curriculum/" target="_blank" rel="noopener">
       <div class="res-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);">📋</div>
       <div class="res-body"><div class="res-title">אתר המפמ"ר – תוכנית הלימודים</div><div class="res-desc">המסמך הרשמי של משרד החינוך: מה נלמד, מה נבחן, ומה ירד השנה.</div></div>
@@ -1368,6 +1418,8 @@ body.dy-on #dy-fab{display:flex}
       <div id="gqStartIcon" style="margin:0 auto 10px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;"></div>
       <h2 id="gqStartTitle"></h2>
       <p id="gqStartDesc"></p>
+      <div id="gqDrawTip" class="draw-tip"></div>
+      <div id="gqResume"></div>
       <a id="gqPresLink" href="#" target="_blank" rel="noopener" class="pres-link">
         <span style="font-size:26px;">📄</span>
         <div style="text-align:right;flex:1;">
@@ -1723,6 +1775,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>מבנה מולקולות</h2>
       <p>זהה מבנה מרחבי וקוטביות על פי עיקרון דחיית זוגות האלקטרונים</p>
+      <div class="draw-tip" data-draw="mol"></div>
 
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/4c-molecule_geometry.pdf"
          target="_blank" rel="noopener" class="pres-link">
@@ -2601,6 +2654,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>הקשר הקוולנטי</h2>
       <p>נוסחאות לואיס, קשרים ואלקטרוני ערכיות</p>
+      <div class="draw-tip" data-draw="coval"></div>
 
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/2c-covalent_lewis.pdf"
          target="_blank" rel="noopener" class="pres-link">
@@ -2883,6 +2937,7 @@ body.dy-on #dy-fab{display:flex}
 </svg></span>
       <h2>קוטביות וחוזק הקשר</h2>
       <p>אלקטרושליליות, קשר קוטבי ולא-קוטבי, חוזק ואורך קשר</p>
+      <div class="draw-tip" data-draw="polar"></div>
       <a href="https://davidson.org.il/learn-experience/wp-content/uploads/sites/4/2025/06/3c-covalent_strength_length_electronegativity.pdf" target="_blank" rel="noopener" class="pres-link">
         <span style="font-size:26px;flex-shrink:0;">📄</span>
         <span style="flex:1;">
@@ -3099,6 +3154,7 @@ function hide(id){ document.getElementById(id).classList.remove('active'); updat
 
 function enterGame(g){
   hide('b3d-screen');hide('hub-screen');hide('chapter-screen');hide('resources-screen');hide('diag-screen');hide('focus-screen');hide('exam-screen');activeGame=g;setBottomNav('');
+  smSetLast(g);
   const map={radio:['radio-screen','radioNav'],mol:['mol-screen','molNav'],radius:['radius-screen','radNav'],ion:['ion-screen','ionNav'],coval:['coval-screen','covalNav'],polar:['polar-screen','polarNav'],galiq:['galiq-screen','galiqNav']};
   if(!map[g] && GQ_BANKS[g]){ show('gq-screen'); document.getElementById('gqNav').classList.add('show'); gqOpen(g); return; }
   const [scr,nav]=map[g];
@@ -3119,6 +3175,7 @@ function goHub(){
   activeGame='hub';initAI('hub');aiHistory=[];currentQuestion=null;
   if(currentChapter){ openChapter(currentChapter); }
   else { hide('chapter-screen'); show('hub-screen'); setBottomNav('home'); }
+  smRenderResume();
 }
 
 // ════════════════════════════════════════════════
@@ -3487,6 +3544,7 @@ function mStartGame(){
 }
 function mRender(){
   const mol=mQueue[mIdx],total=mQueue.length;
+  if(mIdx===0) drawTipShown=0;
   document.getElementById('mProgress').style.width=(mIdx/total*100)+'%';
   document.getElementById('mProgressLbl').textContent=(mIdx+1)+'/'+total;
   document.getElementById('mQNum').textContent='מולקולה '+(mIdx+1)+' מתוך '+total;
@@ -3551,7 +3609,7 @@ function mAnswerShape(chosen,mol){
   });
   const fb=document.getElementById('mShapeFb');
   if(mShapeOk){fb.textContent='✅ נכון! מבנה '+mol.s;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';}
+  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
   document.getElementById('mStep1Title').className='mol-step-title done';
   // unlock step 2
   const step2=document.getElementById('mStep2');
@@ -3569,7 +3627,7 @@ function mAnswerPolar(chosen){
   else{no.classList.add('selected-ok');if(!mPolarOk)yes.classList.add('selected-bad');}
   const fb=document.getElementById('mPolarFb');
   if(mPolarOk){fb.textContent='✅ נכון! '+(mol.p?'קוטבי':'לא קוטבי')+'. '+mol.r;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';}
+  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';if(mShapeOk)fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
   document.getElementById('mStep2Title').className='mol-step-title done';
   // scoring: 2 pts for shape + 1 for polar
   const pts=(mShapeOk?2:0)+(mPolarOk?1:0);
@@ -3667,7 +3725,7 @@ function initAI(ctx){
   document.getElementById('aiName').textContent=AI_NAMES[ctx];
   const msgs=document.getElementById('aiMessages');
   msgs.innerHTML='';
-  addMsg(AI_GREETINGS[ctx],'bot');
+  addMsg(AI_GREETINGS[ctx]+(ctx==='hub'&&SM_BACKEND?smGreetExtra():''),'bot');
   const qb=document.getElementById('quickBtns');
   qb.innerHTML='';qb.style.display='flex';
   AI_QUICK_BTNS[ctx].forEach(t=>{
@@ -3713,6 +3771,7 @@ async function sendAI(){
     systemPrompt += `\n\n---\nהתלמיד נמצא כעת ב**${currentQuestion.game}**, שאלה ${currentQuestion.num} מתוך ${currentQuestion.total}.\nנוסח השאלה הנוכחית: "${currentQuestion.text}"\nאם התלמיד כותב שהוא לא מבין את השאלה, לא יודע איך לפתור, או מבקש רמז — התייחס לשאלה הזו ספציפית. אל תחשוף את התשובה ישירות, אלא כוון את התלמיד.`;
   }
   systemPrompt += atomActivitySummary();
+  systemPrompt += smMemoryBlock(aiContext==='gq'?gqBankId:(aiContext!=='hub'?aiContext:''));
   try{
     if(!(await ensureClassId())){removeTyping();addMsg('כדי לדבר עם ד"ר אטום צריך קוד כיתה מהמורה.','bot');aiLoading=false;document.getElementById('aiSend').disabled=false;return;}
     const res=await fetch(aiEndpoint(),{
@@ -4511,6 +4570,7 @@ function covalStartQuiz(){
 }
 function covalRender(){
   const q=covalQs[covalCur],total=covalQs.length;
+  if(covalCur===0) drawTipShown=0;
   document.getElementById('covalProgress').style.width=(covalCur/total*100)+'%';
   document.getElementById('covalProgressLbl').textContent=(covalCur+1)+'/'+total;
   document.getElementById('covalQNum').textContent='שאלה '+(covalCur+1)+' מתוך '+total;
@@ -4584,7 +4644,7 @@ function covalCheck(){
   covalAnswers.push({q,sel,ok});
   const fb=document.getElementById('covalFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('coval',q);}
   document.getElementById('covalScore').textContent=covalScoreVal;
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
@@ -4677,6 +4737,7 @@ function polarStartQuiz(){
 }
 function polarRender(){
   const q=polarQs[polarCur],total=polarQs.length;
+  if(polarCur===0) drawTipShown=0;
   document.getElementById('polarProgress').style.width=(polarCur/total*100)+'%';
   document.getElementById('polarProgressLbl').textContent=(polarCur+1)+'/'+total;
   document.getElementById('polarQNum').textContent='שאלה '+(polarCur+1)+' מתוך '+total;
@@ -4726,7 +4787,7 @@ function polarCheck(){
   polarAnswers.push({q,sel,ok});
   const fb=document.getElementById('polarFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('polar',q);}
   document.getElementById('polarScore').textContent=polarScoreVal;
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
@@ -4783,6 +4844,52 @@ function ltab(groupId, tabId){
 // ════════════════════════════════════════════════
 // FORMATIVE ASSESSMENT
 // ════════════════════════════════════════════════
+// ════════════════════════════════════════════════
+// ✏️ "קח עיפרון וצייר" – המלצה פדגוגית בנושאים שבהם ציור עוזר לחשוב
+// t: מה לצייר. re: באילו שאלות להזכיר אחרי טעות (בלי re – בכל השאלות).
+// מופיע במסך הפתיחה, אחרי תשובה שגויה (עד פעמיים בסבב) ובהערכה המעצבת.
+// ════════════════════════════════════════════════
+const DRAW_TIPS={
+  mol:{t:'צייר נוסחת ייצוג אלקטרונים, וספור סביב האטום המרכזי אטומים קשורים וזוגות לא קושרים. זה מה שקובע את המבנה. אחר כך סמן \u2066δ⁺\u2069 ו־\u2066δ⁻\u2069 על הקשרים ובדוק אם הם מתקזזים.',cmp:1},
+  coval:{t:'צייר את אלקטרוני הערכיות של כל אטום כנקודות, חבר אותם לזוגות קושרים, ובדוק שלכל אטום יש אוקטט (למימן – זוג אחד).',re:/לואיס|ייצוג|זוג|אוקטט|ערכיות|קשר (כפול|משולש|יחיד)|נקודות/},
+  polar:{t:'צייר את המולקולה במבנה המרחבי שלה וסמן \u2066δ⁺\u2069 ו־\u2066δ⁻\u2069 על כל קשר. אם המבנה סימטרי והקטבים מתקזזים, המולקולה לא קוטבית.',re:/מולקול|סימטר|δ/},
+  hbond:{t:'צייר שתי מולקולות זו ליד זו. חפש אטום מימן שקשור לפלואור, לחמצן או לחנקן, ומולו זוג אלקטרונים לא קושר של פלואור, חמצן או חנקן במולקולה השכנה.'},
+  vdw:{t:'צייר את נוסחאות המבנה של החומרים זה ליד זה. השווה את גודל ענן האלקטרונים ואת שטח המגע, ובדוק איזו מולקולה קוטבית.',re:/מסועף|שרשר|איזומר|שטח|צורת|נוסחת|מולקול/},
+  func:{t:'צייר את נוסחת המבנה המלאה, עם כל האטומים והקשרים, והקף בעיגול את הקבוצה הפונקציונלית.'},
+  ionic:{t:'צייר את ייצוג האלקטרונים של כל יון, וקטע קטן מהסריג: כל יון חיובי מוקף ביונים שליליים, וכל יון שלילי ביונים חיוביים.',re:/ייצוג|סריג|מודל|אלקטרונ|מוקף|שכנ/},
+  ptable:{t:'צייר את האטום כגרעין עם רמות אנרגיה, ומלא אלקטרונים רמה אחרי רמה. האלקטרונים ברמה החיצונית הם אלקטרוני הערכיות.',re:/היערכ|רמ(ה|ות|ת) אנרגיה|ערכיות|אלקטרונ/},
+  ions:{t:'צייר את היערכות האלקטרונים של האטום, ולידה את היון: כמה אלקטרונים נוספו או ירדו, ואיזו רמה נשארה חיצונית.',re:/היערכ|אלקטרונ|רמ(ה|ות|ת)/},
+  states:{t:'צייר כמה חלקיקים כעיגולים בכל מצב צבירה: במוצק צפופים ומסודרים, בנוזל צפופים ולא מסודרים, בגז רחוקים זה מזה.',re:/חלקיק|מיקרו|ציור|מרחק|סידור|מסודר|צפיפ/},
+  materials:{t:'צייר כל חומר בעיגולים: ביסוד כל האטומים מסוג אחד, בתרכובת חלקיקים זהים שבנויים מכמה סוגי אטומים, ובתערובת כמה סוגי חלקיקים.'},
+  balance:{t:'צייר את המגיבים ואת התוצרים בעיגולים, עיגול לכל אטום, וספור כמה אטומים מכל סוג יש בכל צד.',re:/איזון|מאוזן|מקדם|אטומ|חלקיק|ציור|עיגול/},
+  enthalpy:{t:'צייר דיאגרמת אנתלפיה: קו למגיבים, קו לתוצרים וחץ ΔH ביניהם. אם התוצרים נמוכים מהמגיבים, התגובה אקסותרמית.',re:/דיאגרמ|אקסותרמ|אנדותרמ|רמ(ת|ות)|גבוה|נמוכ/},
+  hess:{t:'צייר דיאגרמת רמות אנתלפיה: כל תגובה נתונה היא חץ בין שתי רמות. שרשר את החצים מהמגיבים אל התוצרים וחבר את ערכי ΔH שלהם.',re:/דיאגרמ|רמ(ת|ות)/},
+  rate:{t:'צייר דיאגרמת אנרגיה לאורך התגובה: סמן את המגיבים, את התוצרים, את התצמיד המשופעל בראש העקומה ואת אנרגיית השפעול.',re:/שפעול|תצמיד|זרז|דיאגרמ/}
+};
+let drawTipShown=0;   // כמה תזכורות הוצגו בסבב הנוכחי
+const DRAW_MAX=2;
+function drawTipStartHTML(key){ const d=DRAW_TIPS[key]; return d?'✏️ <b>הכן דף ועיפרון.</b> '+d.t:''; }
+function drawTipMatch(key,q){ const d=DRAW_TIPS[key]; if(!d) return false; if(!d.re||!q) return true;
+  return d.re.test(String((q.text||'')+' '+(q.explain||'')).replace(/<[^>]+>/g,' ')); }
+// תזכורת אחרי תשובה שגויה – רק בשאלות שבהן ציור עוזר, ועד DRAW_MAX פעמים בסבב
+function drawTipWrongHTML(key,q){
+  if(drawTipShown>=DRAW_MAX||!drawTipMatch(key,q)) return '';
+  drawTipShown++; const d=DRAW_TIPS[key];
+  return '<div class="draw-tip">✏️ <b>קח עיפרון:</b> '+d.t+(d.cmp?' ואז השווה את הציור שלך למודל שעל המסך.':'')+'</div>';
+}
+// פסקה להערכה המעצבת בסוף התרגול
+function drawTipEndHTML(key,answers){
+  const d=DRAW_TIPS[key]; if(!d) return '';
+  const missed=(answers||[]).filter(a=>!a.ok&&drawTipMatch(key,a.q)).length;
+  return '<div class="fb-sec draw-tip-end"><div class="fb-h">✏️ קח עיפרון</div><div class="draw-tip">'
+    +(missed?(missed===1?'בשאלה שטעית בה ציור היה עוזר. ':`ב־${missed} שאלות שטעית בהן ציור היה עוזר. `):'')
+    +'בתרגול הבא, לפני שאתה בוחר תשובה: '+d.t
+    +'<div class="fb-why" style="margin-top:6px">ציור מוציא את החשיבה מהראש אל הדף, ושם רואים טעויות שלא רואים בדמיון.</div>'
+    +'<button class="draw-cam-btn" onclick="drawOpen(\''+key+'\')">📷 ציירתי – שלח צילום לד"ר אטום</button></div></div>';
+}
+function drawTipFillStatic(){ document.querySelectorAll('[data-draw]').forEach(el=>{ el.innerHTML=drawTipStartHTML(el.dataset.draw); }); }
+drawTipFillStatic();
+
 async function generateFormative(prefix, gameName, answers){
   const panel = document.getElementById(prefix+'-formative');
   const loading = document.getElementById(prefix+'-formative-loading');
@@ -4791,7 +4898,13 @@ async function generateFormative(prefix, gameName, answers){
   panel.style.display='block';
   loading.style.display='flex';
   content.style.display='none';
+  { const old=panel.querySelector('.draw-tip-end'); if(old) old.remove();
+    const tip=drawTipEndHTML(prefix==='m'?'mol':prefix, answers);
+    if(tip) content.insertAdjacentHTML('afterend', tip); }
 
+  { const key=DRAW_PREFIX[prefix]||prefix; drawRound={key,title:gameName,answers};
+    const n=answers.length, c=answers.filter(a=>a.ok).length;
+    if(n) smAddRound({bank:key,title:gameName,pct:Math.round(c/n*100),n,traps:{},rec:''}); }
   // Build summary of wrong answers for AI
   const total = answers.length;
   const correct = answers.filter(a=>a.ok).length;
@@ -5499,6 +5612,8 @@ function gqOpen(bankId){
   document.getElementById('gqNavTitle').textContent = b.title;
   document.getElementById('gqStartIcon').innerHTML = b.icon || '';
   document.getElementById('gqStartTitle').textContent = b.title;
+  document.getElementById('gqDrawTip').innerHTML=drawTipStartHTML(bankId);
+  document.getElementById('gqResume').innerHTML=smResumeBtnHTML(bankId);
   document.getElementById('gqStartDesc').innerHTML=(b.desc||'')+(b.note?'<br><span class="q-src" style="margin-top:6px">⚠️ '+b.note+'</span>':'');
   const pl = document.getElementById('gqPresLink');
   if(b.dav){ pl.style.display='flex'; pl.href = DAV_BASE + b.dav; document.getElementById('gqPresTitle').textContent = b.davTitle || 'מצגת השיעור'; }
@@ -5546,6 +5661,7 @@ function gqToggleLegend(){
 }
 function gqRender(){
   const q=gqQs[gqCur], total=gqQs.length;
+  if(gqCur===0) drawTipShown=0;
   document.getElementById('gqProgress').style.width=(gqCur/total*100)+'%';
   document.getElementById('gqProgressLbl').textContent=(gqCur+1)+'/'+total;
   document.getElementById('gqQNum').textContent='שאלה '+(gqCur+1)+' מתוך '+total;
@@ -5572,6 +5688,7 @@ function gqRender(){
   document.getElementById('gqConfRow').style.display='block';
   ['gqBtnSure','gqBtnGuess'].forEach(id=>document.getElementById(id).disabled=true);
   gqQT0=Date.now(); gqHelpQ0=gqHelpN;
+  smSaveResume();
   document.getElementById('gqBtnNext').style.display='none';
   gqStats();
   const card=document.getElementById('gqQCard');card.style.animation='none';void card.offsetWidth;card.style.animation='slideUp .35s ease both';
@@ -5606,9 +5723,10 @@ function gqCheck(conf){
   gqDiff[q.difficulty].t++;if(ok)gqDiff[q.difficulty].c++;
   gqAnswers.push({q,sel,ok,conf:conf||'sure',t:(Date.now()-gqQT0)/1000,help:gqHelpN-gqHelpQ0});
   atomNoteAnswer(ok,q,sel[0]);
+  smSaveResume();
   const fb=document.getElementById('gqFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'');}
+  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
   gqStats();
   document.getElementById('gqBtnCheck').style.display='none';
   document.getElementById('gqConfRow').style.display='none';
@@ -5616,7 +5734,7 @@ function gqCheck(conf){
 }
 function gqNext(){ atomHideNudge(); gqCur++; if(gqCur>=gqQs.length)gqShowResult(); else gqRender(); }
 function gqShowResult(){
-  hide('gq-quiz');show('gq-result');
+  hide('gq-quiz');show('gq-result'); smClearResume(gqBankId);
   const total=gqQs.length,correct=gqAnswers.filter(a=>a.ok).length,pct=Math.round(correct/total*100);
   const ring=document.getElementById('gqRingFill'); ring.style.strokeDashoffset=377;
   setTimeout(()=>{ring.style.strokeDashoffset=377-(pct/100)*377;},200);
@@ -5636,7 +5754,7 @@ function gqShowResult(){
   document.getElementById('gqBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
   fbRun();
 }
-function gqRestart(){ hide('gq-result'); document.getElementById('gq-formative').style.display='none'; gqFocusLabel=''; show('gq-start'); }
+function gqRestart(){ hide('gq-result'); document.getElementById('gq-formative').style.display='none'; gqFocusLabel=''; document.getElementById('gqResume').innerHTML=smResumeBtnHTML(gqBankId); show('gq-start'); }
 
 // ════════════════════════════════════════════════
 // הערכה מעצבת – לאן אני הולך / איפה אני עומד / מה הצעד הבא
@@ -5763,6 +5881,7 @@ function fbRender(r){
    </div>
    ${traps?`<div class="fb-sec"><div class="fb-h">🔍 מה מכשיל אותך</div>${traps}</div>`:''}
    ${proc.length?`<div class="fb-sec"><div class="fb-h">🛠️ איך עבדת</div>${proc.map(p=>`<div class="fb-line">${p}</div>`).join('')}</div>`:''}
+   ${drawTipEndHTML(gqBankId,gqAnswers)}
    ${fbProgressHTML(r)}
    <button class="fb-share" id="fbShareBtn" onclick="fbShare()">📤 שלח סיכום למורה</button>`;
 }
@@ -5809,6 +5928,7 @@ function fbRecord(r){
   const traps={}; r.trapList.forEach(t=>traps[t.title]=t.n);
   h.unshift({date:Date.now(),pct:r.pct,n:r.n,traps,conf:r.conf,hasty:r.hasty,focus:gqFocusLabel||'',rec:fbSteps[0]?{kind:fbSteps[0].kind,label:fbSteps[0].label,title:fbSteps[0].title||''}:null,done:false});
   fbHistSave(h);
+  smAddRound({bank:gqBankId,title:gqBank.title+(gqFocusLabel?' ('+gqFocusLabel+')':''),pct:r.pct,n:r.n,traps,conf:r.conf,rec:fbSteps[0]?fbSteps[0].label.replace(/^\S+\s/,''):''});
 }
 
 function fbDo(i){
@@ -5854,6 +5974,7 @@ function fbShare(){
 
 function fbRun(){
   const r=fbAnalyze(); fbLast=r; fbSteps=fbPlan(r);
+  drawRound={key:gqBankId,title:gqBank.title,answers:gqAnswers.slice()};
   fbRender(r); fbRecord(r); fbAI(r);
 }
 
@@ -7936,7 +8057,7 @@ function aiBody(o,purpose){
   // לקחים מאושרים מתיקוני דפנה ים נכנסים להנחיות של כל עוזרי הבינה
   if(typeof o.system==='string'&&typeof dyLessonsBlock==='function') o={...o,system:o.system+dyLessonsBlock()};
   if(AI_PROXY_URL){const c=aiClass();return {...o,purpose,classCode:c.code,student:c.student};}
-  return {...o,model:purpose==='grade'?AI_MODEL_GRADE:AI_MODEL_CHAT};
+  return {...o,model:(purpose==='grade'||purpose==='drawing')?AI_MODEL_GRADE:AI_MODEL_CHAT};
 }
 // התשובה יכולה להכיל כמה בלוקים (למשל בלוק חשיבה לפני הטקסט) – מאחדים את כל בלוקי הטקסט
 function aiText(d){return Array.isArray(d&&d.content)?d.content.filter(b=>b&&b.type==='text'&&b.text).map(b=>b.text).join('\n').trim():'';}
@@ -14090,6 +14211,330 @@ buildENTable('en-polar-quiz');
 })();
 
 // ════════════════════════════════════════════════
+// 🧠 הזיכרון של ד"ר אטום – זיכרון אישי לכל תלמיד
+// מה נשמר: סבבי תרגול (ציון, מלכודות, ביטחון, המלצה), סיכומים קצרים של ציורים שנותחו,
+// והנקודה שבה התלמיד עצר. תמונות לא נשמרות אף פעם.
+// זהות: קוד כיתה + כינוי (בעתיד: מייל בית־ספרי + קוד כיתה).
+// איפה: היום בטלפון (localStorage). בעתיד בשרת – מחליפים רק את SM_BACKEND, שאר הקוד לא משתנה.
+// ════════════════════════════════════════════════
+var SM_VER=1, SM_DATA=null, SM_KEY='', SM_TIMER=null;
+const SM_BACKEND_LOCAL={
+  kind:'local',
+  load(key){ try{ return JSON.parse(localStorage.getItem(key)||'null'); }catch(e){ return null; } },
+  save(key,data){ try{ localStorage.setItem(key,JSON.stringify(data)); return true; }catch(e){ return false; } },
+  remove(key){ try{ localStorage.removeItem(key); }catch(e){} }
+};
+// לעתיד – אותו ממשק מול השרת (פעולות mem_get / mem_put ב־worker.js, עם זיהוי התלמיד והכיתה):
+// const SM_BACKEND_SERVER={kind:'server', load:key=>dyApi({action:'mem_get',...}), save:(key,data)=>dyApi({action:'mem_put',...}), remove:...};
+var SM_BACKEND=SM_BACKEND_LOCAL;
+
+function smIdentity(){ const c=aiClass(); return (c.code&&c.student)?{classCode:c.code,student:c.student}:null; }
+function smKeyFor(id){ return 'sm_v1:'+(id?id.classCode+'|'+id.student:'anon'); }
+function smEmpty(){ return {v:SM_VER,created:Date.now(),updated:Date.now(),rounds:[],drawings:[],resume:{},last:null,drawDay:{d:'',n:0}}; }
+function smGet(){
+  const id=smIdentity(), key=smKeyFor(id);
+  if(SM_DATA&&SM_KEY===key) return SM_DATA;
+  let d=SM_BACKEND.load(key);
+  // תלמיד שתרגל לפני שהקליד קוד כיתה: הזיכרון האנונימי עובר אליו
+  if(!d&&id){ const anon=SM_BACKEND.load(smKeyFor(null)); if(anon){ d=anon; SM_BACKEND.remove(smKeyFor(null)); } }
+  if(!d||d.v!==SM_VER) d=Object.assign(smEmpty(),d&&d.v===SM_VER?d:{});
+  SM_DATA=d; SM_KEY=key; return d;
+}
+function smSave(){ const d=smGet(); d.updated=Date.now(); clearTimeout(SM_TIMER); SM_TIMER=setTimeout(()=>SM_BACKEND.save(SM_KEY,d),150); }
+function smSaveNow(){ clearTimeout(SM_TIMER); if(SM_DATA) SM_BACKEND.save(SM_KEY,SM_DATA); }
+window.addEventListener('pagehide',smSaveNow);
+function smTitle(g){ if(GQ_BANKS[g]) return GQ_BANKS[g].title; for(const ch of CHAPTERS){ const t=ch.topics.find(t=>t.game===g); if(t) return t.title; } return g; }
+
+function smAddRound(r){ const d=smGet(); d.rounds.unshift(Object.assign({date:Date.now()},r)); d.rounds=d.rounds.slice(0,40); smSave(); }
+function smAddDrawing(x){ const d=smGet(); d.drawings.unshift(Object.assign({date:Date.now()},x)); d.drawings=d.drawings.slice(0,20); smSave(); }
+function smSetLast(g){ if(!g||g==='hub'||g==='galiq') return; const d=smGet(); d.last={game:g,title:smTitle(g),date:Date.now()}; smSave(); }
+
+// ── נקודת ההמשך בתרגול (מנוע השאלות) ──
+function smQKey(b,src){
+  if(!b._qkeyOk){ const ids=b.questions.map(q=>q.id); b._qkeyOk=ids.every(x=>x!=null)&&new Set(ids).size===ids.length?'id':'i'; }
+  return b._qkeyOk==='id'?'id:'+src.id:'i:'+b.questions.indexOf(src);
+}
+function smQFind(b,k){ return k.startsWith('id:')?b.questions.find(q=>'id:'+q.id===k):b.questions[+k.slice(2)]; }
+function smSaveResume(){
+  if(!gqBank||!gqQs.length) return;
+  const b=gqBank, d=smGet();
+  d.resume[gqBankId]={date:Date.now(),focus:gqFocusLabel||'',keys:gqQs.map(q=>smQKey(b,q._src||q)),
+    ans:gqAnswers.map(a=>{ const src=a.q._src||a.q; return {k:smQKey(b,src),sel:a.sel.map(s=>src.options.indexOf(a.q.options[s])),ok:a.ok,conf:a.conf,t:Math.round(a.t),h:a.help||0}; })};
+  d.last={game:gqBankId,title:b.title,date:Date.now()};
+  smSave();
+}
+function smClearResume(bank){ const d=smGet(); if(d.resume[bank]){ delete d.resume[bank]; smSave(); } }
+function smResumeInfo(bank){ const r=smGet().resume[bank]; return r&&r.ans.length<r.keys.length?r:null; }
+function smResumeGQ(bank){
+  const r=smResumeInfo(bank), b=GQ_BANKS[bank]; if(!r||!b) return false;
+  const src=r.keys.map(k=>smQFind(b,k));
+  if(src.some(q=>!q||q.out)){ smClearResume(bank); gqOpen(bank); return false; }   // המאגר השתנה מאז – מתחילים מחדש
+  atomResetTrack();
+  gqQs=src.map(qShuffle); gqFocusLabel=r.focus||'';
+  gqAnswers=r.ans.map(a=>({q:smQFind(b,a.k),sel:a.sel,ok:a.ok,conf:a.conf,t:a.t,help:a.h}));
+  gqDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}}; gqScoreVal=0;
+  gqAnswers.forEach(a=>{ const df=a.q.difficulty; if(gqDiff[df]){ gqDiff[df].t++; if(a.ok){ gqDiff[df].c++; gqScoreVal+={easy:1,medium:2,hard:3}[df]; } } });
+  gqCur=gqAnswers.length;
+  document.getElementById('gq-formative').style.display='none';
+  hide('gq-result'); hide('gq-start'); show('gq-quiz'); gqRender();
+  return true;
+}
+function smResumeBtnHTML(bank){
+  const r=smResumeInfo(bank); if(!r) return '';
+  return `<button class="sm-resume-btn" onclick="smResumeGQ('${bank}')">📌 להמשיך מאיפה שעצרת: שאלה ${r.ans.length+1} מתוך ${r.keys.length}${r.focus?' · '+r.focus:''}</button>`;
+}
+// כרטיס "להמשיך" במסך הבית
+function smRenderResume(){
+  const el=document.getElementById('smResume'); if(!el) return;
+  const L=smGet().last;
+  if(!L||!L.game||Date.now()-L.date>30*864e5||(!GQ_BANKS[L.game]&&!CHAPTERS.some(c=>c.topics.some(t=>t.game===L.game)))){ el.innerHTML=''; return; }
+  const r=GQ_BANKS[L.game]?smResumeInfo(L.game):null;
+  const sub=r?`שאלה ${r.ans.length+1} מתוך ${r.keys.length}`:'חזרה לנושא שבו תרגלת לאחרונה';
+  el.innerHTML=`<button class="sm-card" onclick="smContinue('${L.game}')"><span class="sm-ico">📌</span><span class="sm-txt"><b>להמשיך מאיפה שעצרת</b><span>${L.title} · ${sub}</span></span><span class="sm-go">‹</span></button>`;
+}
+function smContinue(g){ enterGame(g); if(GQ_BANKS[g]&&smResumeInfo(g)) smResumeGQ(g); }
+
+// ── מה ד"ר אטום זוכר: נכנס להנחיות בכל שיחה ובניתוח ציור ──
+function smMemoryBlock(topic){
+  const d=smGet(); if(!d.rounds.length&&!d.drawings.length) return '';
+  const day=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
+  const rounds=(topic?d.rounds.filter(x=>x.bank===topic).slice(0,3):[]).concat(d.rounds.filter(x=>!topic||x.bank!==topic).slice(0,4));
+  const tr={}; d.rounds.slice(0,20).forEach(x=>Object.entries(x.traps||{}).forEach(([k,v])=>{ tr[k]=(tr[k]||0)+v; }));
+  const topTraps=Object.entries(tr).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>`"${k}" ×${n}`);
+  const dr=d.drawings.filter(x=>!topic||x.bank===topic).slice(0,3).concat(topic?d.drawings.filter(x=>x.bank!==topic).slice(0,1):[]);
+  let s='\n\nזיכרון: מה שידוע לך על התלמיד הזה מפעילות קודמת באפליקציה (לשימושך; אל תצטט את הרשימה, השתמש בה כדי להתאים את העזרה ולהמשיך מאיפה שעצר):';
+  if(rounds.length) s+='\nסבבים אחרונים: '+rounds.map(x=>`${day(x.date)} ${x.title} ${x.pct}%${x.rec?' (המלצה: '+x.rec+')':''}`).join('; ')+'.';
+  if(topTraps.length) s+='\nמלכודות חוזרות: '+topTraps.join(', ')+'.';
+  if(dr.length) s+='\nציורים שנותחו: '+dr.map(x=>`${day(x.date)} ${smTitle(x.bank)}: ${x.summary}`).join('; ')+'.';
+  if(d.last&&d.last.title) s+=`\nבפעם האחרונה עבד על: ${d.last.title}.`;
+  return s;
+}
+
+// ── מסך "מה ד"ר אטום זוכר עליי" (שקיפות ומחיקה) ──
+function smShow(){
+  const d=smGet(), id=smIdentity(); const day=t=>new Date(t).toLocaleDateString('he-IL');
+  const ov=drawShell('🧠 מה ד"ר אטום זוכר עליך');
+  const tr={}; d.rounds.forEach(x=>Object.entries(x.traps||{}).forEach(([k,v])=>{ tr[k]=(tr[k]||0)+v; }));
+  ov.querySelector('.dw-body').innerHTML=`
+    <div class="dw-priv">הזיכרון נשמר רק בטלפון הזה${id?`, עבור ${drawEsc(id.student)} (כיתה ${drawEsc(id.classCode)})`:''}. ד"ר אטום משתמש בו כדי להמשיך איתך מאיפה שעצרת. תמונות של ציורים לא נשמרות – רק משפט סיכום של הניתוח.</div>
+    <div class="dw-h">סבבי תרגול (${d.rounds.length})</div>
+    ${d.rounds.slice(0,8).map(x=>`<div class="dw-line">${day(x.date)} · ${drawEsc(x.title)} · ${x.pct}%</div>`).join('')||'<div class="dw-line">עדיין אין.</div>'}
+    ${Object.keys(tr).length?`<div class="dw-h">מלכודות שחזרו</div><div class="dw-line">${Object.entries(tr).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>drawEsc(k)+' ×'+n).join(' · ')}</div>`:''}
+    <div class="dw-h">ציורים שנותחו (${d.drawings.length})</div>
+    ${d.drawings.slice(0,6).map(x=>`<div class="dw-line">${day(x.date)} · ${drawEsc(smTitle(x.bank))}: ${drawEsc(x.summary)}</div>`).join('')||'<div class="dw-line">עדיין אין.</div>'}
+    <button class="dw-btn dw-danger" onclick="smWipe()">🗑️ מחק את כל הזיכרון שלי</button>`;
+}
+function smWipe(){
+  if(!confirm('למחוק את כל מה שד"ר אטום זוכר עליך בטלפון הזה?')) return;
+  SM_BACKEND.remove(SM_KEY); SM_DATA=null; drawClose(); smRenderResume();
+}
+
+// ════════════════════════════════════════════════
+// 📷 ד"ר אטום מנתח ציור – התלמיד מצלם ציור בעיפרון, וד"ר אטום מנתח אותו לפי ההערכה המעצבת שלו
+// התמונה מוקטנת בטלפון, נשלחת פעם אחת לשרת ולא נשמרת. נשמר רק "סיכום לזיכרון" קצר.
+// ════════════════════════════════════════════════
+const DRAW_PHOTOS_PER_ROUND=3, DRAW_PER_DAY=8, DRAW_MAX_SIDE=1280;
+var drawRound=null;
+const DRAW_PREFIX={m:'mol',r:'radio',rad:'radius',ion:'ion',coval:'coval',polar:'polar'};   // תחילית ההערכה המעצבת ← שם המשחק   // הסבב האחרון שהסתיים: {key,title,answers}
+var DW={key:'',items:[],pick:0,img:null,used:0,busy:false,last:'',lastQ:'',task:''};
+function drawEsc(t){ return String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function drawStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/[ \t]+/g,' ').trim(); }
+function drawShell(title){
+  let ov=document.getElementById('drawOv'); if(ov) ov.remove();
+  ov=document.createElement('div'); ov.id='drawOv';
+  ov.innerHTML=`<div class="dw-box" role="dialog" aria-modal="true"><div class="dw-head"><span>${title}</span><button class="dw-x" onclick="drawClose()" aria-label="סגור">✕</button></div><div class="dw-body"></div></div>`;
+  ov.addEventListener('click',e=>{ if(e.target===ov) drawClose(); });
+  document.body.appendChild(ov); return ov;
+}
+function drawClose(){ const ov=document.getElementById('drawOv'); if(ov) ov.remove(); DW.img=null; }
+function drawIsOpen(){ return !!document.querySelector('#drawOv .dw-draw'); }
+
+// איזה נושא ואילו שאלות: השאלה שעל המסך, השאלות שטעית בהן בסבב שהסתיים, או ציור לפי ההנחיה בלבד
+function drawItems(key){
+  const items=[];
+  const qz=document.getElementById('gq-quiz'), gs=document.getElementById('gq-screen');
+  if(gs&&gs.classList.contains('active')&&qz&&qz.classList.contains('active')&&gqQs[gqCur]&&key===gqBankId)
+    items.push({label:'השאלה שעל המסך עכשיו',q:gqQs[gqCur],live:gqAnswers.length<=gqCur});
+  if(drawRound&&drawRound.key===key){
+    const wrong=(drawRound.answers||[]).filter(a=>!a.ok&&a.q&&a.q.text&&(!DRAW_TIPS[key]||drawTipMatch(key,a.q)));
+    wrong.slice(0,4).forEach((a,i)=>items.push({label:'שאלה שטעית בה'+(wrong.length>1?' ('+(i+1)+')':''),q:a.q,ans:a}));
+  }
+  items.push({label:DRAW_TIPS[key]?'ציור לפי ההנחיה בלבד':'ציור חופשי – כתוב למטה מה ציירת',q:null});
+  return items;
+}
+function drawKeyNow(){
+  const gs=document.getElementById('gq-screen'); if(gs&&gs.classList.contains('active')&&gqBankId) return gqBankId;
+  if(typeof activeGame==='string'&&activeGame!=='hub'&&activeGame!=='galiq') return activeGame;
+  return drawRound?drawRound.key:'';
+}
+function drawOpen(key){
+  key=key||drawKeyNow();
+  if(DW.key!==key||!drawIsOpen()) DW.used=0;
+  DW.key=key; DW.items=drawItems(key); DW.pick=0; DW.img=null; DW.last=''; DW.task=DRAW_TIPS[key]?DRAW_TIPS[key].t:'';
+  const ov=drawShell('🧪 ד"ר אטום מנתח את הציור שלך'); const b=ov.querySelector('.dw-body'); b.classList.add('dw-draw');
+  b.innerHTML=`
+    ${DW.task?`<div class="draw-tip">✏️ <b>מה לצייר:</b> ${DW.task}</div>`:''}
+    ${key?`<div class="dw-topic">נושא: ${drawEsc(smTitle(key))}</div>`:''}
+    <div class="dw-h">מה ציירת?</div>
+    <div class="dw-items">${DW.items.map((it,i)=>`<button class="dw-item${i===0?' on':''}" onclick="drawPickItem(${i},this)"><b>${it.label}</b>${it.q?`<span>${drawEsc(drawStrip(it.q.text).slice(0,110))}${drawStrip(it.q.text).length>110?'…':''}</span>`:''}</button>`).join('')}</div>
+    <textarea id="dwNote" rows="2" maxlength="300" placeholder="רוצה להוסיף משהו? (לא חובה) למשל: לא הייתי בטוח איפה לשים את הזוג הלא קושר"></textarea>
+    <div class="dw-priv">🔒 צלם רק את הדף עם הציור: בלי פנים, בלי שם ובלי פרטים מזהים. התמונה לא נשמרת. ד"ר אטום שומר רק משפט סיכום קצר בזיכרון שלו, בטלפון שלך.</div>
+    <div class="dw-row"><button class="dw-btn" onclick="document.getElementById('dwCam').click()">📷 צילום</button><button class="dw-btn" onclick="document.getElementById('dwFile').click()">🖼️ מהגלריה</button></div>
+    <input type="file" id="dwCam" accept="image/*" capture="environment" hidden onchange="drawGotFile(this)">
+    <input type="file" id="dwFile" accept="image/*" hidden onchange="drawGotFile(this)">
+    <div id="dwPrevWrap" class="dw-prev" hidden><img id="dwPrev" alt="הציור שצילמת"><div id="dwPrevInfo" class="dw-left"></div></div>
+    <button id="dwSend" class="dw-btn dw-main" onclick="drawSend()" disabled>שלח לד"ר אטום</button>
+    <div id="dwLeft" class="dw-left"></div>
+    <div id="dwOut"></div>`;
+  try{ if(typeof ckbAttach==='function') ckbAttach(document.getElementById('dwNote')); }catch(e){}
+  drawLeft();
+}
+function drawPickItem(i,el){ DW.pick=i; document.querySelectorAll('#drawOv .dw-item').forEach(b=>b.classList.toggle('on',b===el)); }
+function drawLeft(){
+  const el=document.getElementById('dwLeft'); if(!el) return;
+  const left=DRAW_PHOTOS_PER_ROUND-DW.used;
+  el.textContent=left>0?`אפשר לשלוח עוד ${left===1?'צילום אחד':left+' צילומים'} בסבב הזה.`:'הגעת למספר הצילומים בסבב הזה. אפשר להמשיך לשוחח עם ד"ר אטום, או לנסות שוב בסבב הבא.';
+  const s=document.getElementById('dwSend'); if(s) s.disabled=!DW.img||left<=0||DW.busy;
+}
+// הקטנה בטלפון: הצלע הארוכה עד 1280 פיקסלים, JPEG, ובדרך כלל פחות מ־400KB
+function drawPrep(file){
+  return new Promise((res,rej)=>{
+    if(!file||!/^image\//.test(file.type||'image/')) return rej(new Error('זה לא קובץ תמונה.'));
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1,DRAW_MAX_SIDE/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.max(1,Math.round(img.naturalWidth*k)), h=Math.max(1,Math.round(img.naturalHeight*k));
+      const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d');
+      x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+      let q=.82, url2=cv.toDataURL('image/jpeg',q);
+      while(url2.length>1100000&&q>.45){ q-=.12; url2=cv.toDataURL('image/jpeg',q); }
+      URL.revokeObjectURL(url);
+      if(w<200||h<200) return rej(new Error('התמונה קטנה מדי. צלם את הדף מקרוב יותר.'));
+      res({url:url2,data:url2.split(',')[1],w,h,kb:Math.round(url2.length*.75/1024)});
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('לא הצלחתי לפתוח את התמונה. נסה לצלם שוב.')); };
+    img.src=url;
+  });
+}
+async function drawGotFile(inp){
+  const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
+  const out=document.getElementById('dwOut');
+  try{
+    DW.img=await drawPrep(f);
+    document.getElementById('dwPrev').src=DW.img.url;
+    document.getElementById('dwPrevInfo').textContent='אם רואים בתמונה משהו חוץ מהדף, צלם שוב.';
+    document.getElementById('dwPrevWrap').hidden=false; if(out) out.innerHTML='';
+  }catch(e){ DW.img=null; if(out) out.innerHTML=`<div class="dw-err">⚠️ ${drawEsc(e.message)}</div>`; }
+  drawLeft();
+}
+function drawQText(q,withAnswer){
+  if(!q) return '';
+  const L=['א','ב','ג','ד','ה'];
+  let s='נוסח: '+drawStrip(q.text).slice(0,900);
+  if(Array.isArray(q.options)&&q.options.length) s+='\nאפשרויות: '+q.options.map((o,i)=>L[i]+'. '+drawStrip(o).slice(0,160)).join(' | ');
+  if(withAnswer){
+    const c=q.correct; if(c!=null&&Array.isArray(q.options)) s+='\nהתשובה הנכונה: '+(Array.isArray(c)?c:[c]).map(i=>L[i]).join(', ');
+    if(q.explain) s+='\nההסבר: '+drawStrip(q.explain).slice(0,700);
+  }
+  return s;
+}
+// ההערכה המעצבת של התלמיד בנושא הזה – מהסבב שהסתיים עכשיו, או מהזיכרון
+function drawFormative(key){
+  if(fbLast&&key===gqBankId&&drawRound&&drawRound.key===key){
+    const r=fbLast;
+    const traps=r.trapList.slice(0,3).map(t=>{ const i=fbTrapInfo(t.title); return `"${t.title}" ×${t.n}${t.sure?' (בטוח '+t.sure+')':''}${i?' – הנכון: '+fbStrip(i.right):''}`; }).join('; ');
+    return `ציון בסבב: ${r.c}/${r.n}. ביטחון: נכון+בטוח ${r.conf.cs}, נכון+ניחוש ${r.conf.cg}, שגוי+בטוח ${r.conf.ws}, שגוי+ניחוש ${r.conf.wg}.`
+      +(traps?`\nמלכודות שנפל בהן: ${traps}.`:'')+(fbSteps[0]?`\nהצעד הבא שהומלץ: ${fbSteps[0].label.replace(/^\S+\s/,'')}.`:'');
+  }
+  if(drawRound&&drawRound.key===key){
+    const A=drawRound.answers||[], c=A.filter(a=>a.ok).length;
+    const pre=Object.keys(DRAW_PREFIX).find(k=>DRAW_PREFIX[k]===key)||key, el=document.getElementById(pre+'-formative-content');
+    return `ציון בסבב: ${c}/${A.length}.`+(el&&el.textContent.trim()?'\nההערכה המעצבת שקיבל: '+el.textContent.trim().slice(0,700):'');
+  }
+  return '';
+}
+const DRAW_SYSTEM=`אתה ד"ר אטום, מורה לכימיה 5 יח"ל (כיתות י'–י"ב, תוכנית תשפ"ז). התלמיד צילם ציור שעשה בעיפרון על דף, וביקש שתנתח אותו.
+המטרה: לעזור לו לראות בעצמו מה נכון בחשיבה שלו ומה עדיין לא, בהתאם להערכה המעצבת שלו ולמלכודות שנפל בהן.
+כללים:
+- הסתכל רק על הציור הכימי. אם בתמונה יש פנים, אדם, שם או פרטים אישיים, אל תתאר אותם: כתוב רק "צלם שוב רק את הדף עם הציור" וסיים.
+- אם אין בתמונה ציור כימי, או שהוא לא קריא (חשוך, מטושטש, רחוק), אמור בדיוק מה חסר ואיך לצלם שוב, וסיים.
+- תאר רק מה שאתה באמת רואה. אם סימן לא ברור לך, אמור שהוא לא ברור ושאל. אל תמציא.
+- אם התלמיד עדיין לא ענה על השאלה (כתוב "עוד לא ענה"), אל תגלה את התשובה הנכונה: כוון בשאלה.
+- אל תיתן מסות מולריות (מחשבים מהטבלה המחזורית). נוסחאות כימיות כתוב רגיל, למשל H2O או NH3.
+מבנה התשובה (טקסט רגיל, בלי כוכביות ובלי כותרות אחרות), כל חלק בשורה משלו:
+מה רואים בציור: משפט אחד, כדי שהתלמיד יידע שקראת נכון את הציור.
+מה נכון: דבר אחד או שניים, ספציפיים לציור.
+מה לתקן: הטעות החשובה ביותר בציור, ואם היא קשורה למלכודת מההערכה המעצבת, קשר אליה במפורש. אם הכול נכון, כתוב מה כדאי להוסיף כדי שהציור יהיה מלא.
+שאלה בשבילך: שאלה אחת קצרה שתעזור לו לתקן בעצמו.
+עד 140 מילים, בעברית, בגוף שני, טון חם וענייני בלי מחמאות ריקות.
+בשורה האחרונה, בנפרד: "סיכום לזיכרון:" ואחריו עד 20 מילים על מה שהציור הראה (מה התלמיד שולט בו ומה חסר), בלי פרטים אישיים. השורה הזו לא מוצגת לתלמיד.`;
+async function drawSend(){
+  if(!DW.img||DW.busy) return;
+  if(DW.used>=DRAW_PHOTOS_PER_ROUND){ drawLeft(); return; }
+  const d=smGet(), today=new Date().toISOString().slice(0,10), rev=typeof dyIsReviewer==='function'&&dyIsReviewer();
+  if(d.drawDay.d!==today) d.drawDay={d:today,n:0};
+  const out=document.getElementById('dwOut');
+  if(!rev&&d.drawDay.n>=DRAW_PER_DAY){ out.innerHTML=`<div class="dw-err">הגעת ל־${DRAW_PER_DAY} ניתוחי ציור היום. אפשר לנסות שוב מחר.</div>`; return; }
+  if(!(await ensureClassId('כדי שד"ר אטום ינתח את הציור צריך קוד כיתה מהמורה.'))) return;
+  const it=DW.items[DW.pick]||{}, note=(document.getElementById('dwNote').value||'').trim();
+  if(!it.q&&!DW.task&&!note){ out.innerHTML='<div class="dw-err">כתוב בשורה למעלה מה ציירת, כדי שד"ר אטום יבין מה לבדוק.</div>'; document.getElementById('dwNote').focus(); return; }
+  const live=!!it.live, form=drawFormative(DW.key);
+  const text=[
+    `נושא: ${smTitle(DW.key)||'כללי'}.`,
+    DW.task?`ההנחיה לציור: ${DW.task}`:'',
+    it.q?`השאלה שהציור שייך אליה${live?' (התלמיד עוד לא ענה עליה)':''}:\n${drawQText(it.q,true)}`:'הציור לא שייך לשאלה מסוימת.',
+    it.ans?`התלמיד ענה עליה ${it.ans.ok?'נכון':'לא נכון'}${it.ans.sel&&it.ans.sel.length&&it.q.options?' (בחר: '+it.ans.sel.map(s=>drawStrip(it.q.options[s]).slice(0,80)).join(' + ')+')':''}${it.ans.conf==='guess'?', וסימן שניחש':''}.`:'',
+    form?`ההערכה המעצבת של התלמיד:\n${form}`:'',
+    note?`התלמיד כתב: ${note}`:''
+  ].filter(Boolean).join('\n\n')+smMemoryBlock(DW.key);
+  DW.busy=true; drawLeft();
+  out.innerHTML='<div class="dw-wait">🧪 ד"ר אטום מסתכל על הציור…</div>';
+  try{
+    const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:700,system:DRAW_SYSTEM,
+      messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:DW.img.data}},{type:'text',text}]}]},'drawing'))});
+    const data=await res.json(); if(data.error){ aiCheckErr(data); throw new Error(aiErrMsg(data)); }
+    let txt=aiText(data).replace(/\*\*/g,'').trim(); if(!txt) throw new Error('לא התקבלה תשובה. נסה שוב.');
+    let summary=''; const m=txt.match(/(?:^|\n)\s*סיכום לזיכרון\s*:\s*([^\n]+)\s*$/);
+    if(m){ summary=m[1].trim().slice(0,200); txt=txt.slice(0,m.index).trim(); }
+    DW.used++; d.drawDay.n++; DW.last=txt; DW.lastQ=it.q?drawStrip(it.q.text).slice(0,120):'';
+    if(summary) smAddDrawing({bank:DW.key,q:DW.lastQ,summary}); else smSave();
+    const html=drawEsc(txt).replace(/^(מה רואים בציור|מה נכון|מה לתקן|שאלה בשבילך):/gm,'<b>$1:</b>').replace(/\n/g,'<br>');
+    out.innerHTML=`<div class="dw-ans"><div class="dw-ans-h">🧪 ד"ר אטום</div>${html}</div>
+      <div class="dw-row"><button class="dw-btn" onclick="drawToChat()">💬 להמשיך לשוחח על הציור</button>${DW.used<DRAW_PHOTOS_PER_ROUND?'<button class="dw-btn" onclick="drawAgain()">📷 תיקנתי, צילום נוסף</button>':''}</div>
+      ${rev?'<button class="dw-btn dw-dy" onclick="dyOpen()">🌊 דפנה ים: לדווח על הניתוח</button>':''}`;
+    DW.img=null; document.getElementById('dwPrevWrap').hidden=true;
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){ out.innerHTML=`<div class="dw-err">⚠️ ${drawEsc(e.message||'שגיאת תקשורת. בדוק חיבור לאינטרנט ונסה שוב.')}</div>`; }
+  DW.busy=false; drawLeft();
+}
+function drawAgain(){ document.getElementById('dwOut').innerHTML=''; document.getElementById('dwCam').click(); }
+// ממשיכים בצ'אט של ד"ר אטום – בלי לשלוח שוב את התמונה (רק הניתוח שלה, כטקסט)
+function drawToChat(){
+  if(!DW.last) return;
+  const u=`שלחתי לך צילום של ציור שלי${DW.lastQ?' לשאלה: "'+DW.lastQ+'"':''}.`;
+  aiHistory.push({role:'user',content:u},{role:'assistant',content:DW.last});
+  addMsg('📷 '+u,'user'); addMsg(DW.last,'bot');
+  document.getElementById('quickBtns').style.display='none';
+  drawClose();
+  if(!aiOpen){ aiOpen=true; document.getElementById('ai-panel').classList.add('open'); const fb=document.getElementById('fabBadge'); if(fb) fb.style.display='none'; }
+  setTimeout(()=>document.getElementById('aiInput').focus(),300);
+}
+// הקשר לדפנה ים כשחלון ניתוח הציור פתוח
+function drawDyContext(){
+  if(!drawIsOpen()) return null;
+  const it=DW.items[DW.pick]||{};
+  return {where:'ניתוח ציור – ד"ר אטום ('+(smTitle(DW.key)||'כללי')+')', id:'', src:'',
+    text:(DW.task?'ההנחיה לציור: '+drawStrip(DW.task)+'\n':'')+(it.q?'השאלה: '+drawStrip(it.q.text):'בלי שאלה מסוימת'),
+    fig:'(התמונה עצמה לא נשמרת)', options:'', correct:'', explain:DW.last?'הניתוח של ד"ר אטום: '+DW.last:''};
+}
+function smGreetExtra(){
+  const L=smGet().last; if(!L||!L.title||Date.now()-L.date>30*864e5) return '';
+  const r=GQ_BANKS[L.game]?smResumeInfo(L.game):null;
+  return `\n\nבפעם הקודמת עבדת על **${L.title}**${r?` ועצרת בשאלה ${r.ans.length+1} מתוך ${r.keys.length}`:''}. אפשר להמשיך מהכרטיס "להמשיך מאיפה שעצרת" במסך הבית.`;
+}
+document.addEventListener('DOMContentLoaded',()=>{ smRenderResume(); if(aiContext==='hub'&&!aiHistory.length) initAI('hub'); });
+
+// ════════════════════════════════════════════════
 // דפנה ים – סוכנת סקירת תוכן (גלויה רק לסוקרת, במצב סוקרת)
 // כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקרת" בעמוד המשאבים.
 // התיקונים נשמרים בשרת (Cloudflare KV); נוי רואה אותם בעמוד "תיקוני דפנה ים" עם קוד מורה.
@@ -14136,6 +14581,7 @@ function dyContext(){
     return {where, id:src.id??'', src:src.src||'', text:dyStrip(q.text), fig:dyStrip(q.fig||''), options:opts, correct:cor, explain:dyStrip(q.explain||'')}; };
   const act=id=>{const e=document.getElementById(id); return e&&e.classList.contains('active');};
   try{
+    const dw=drawDyContext(); if(dw) return dw;
     if(act('gq-screen') && document.getElementById('gq-quiz').classList.contains('active') && gqQs[gqCur]) return fmt(gqQs[gqCur], `תרגול: ${gqBank.title} (${gqBankId})`);
     if(act('diag-screen') && diagItems[diagCur]) return fmt(diagItems[diagCur], `מבחן דיאגנוסטי, פרק ${diagCh}`);
     const er=document.getElementById('exam-run');
@@ -14155,6 +14601,7 @@ const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותי
 3. להציע תיקון מוכן ליישום: הנוסח החדש המלא (שאלה / אפשרויות / תשובה נכונה / הסבר), ובשורה נפרדת "לקח כללי:" – כלל אחד קצר שימנע את אותה טעות בכל האפליקציה.
 4. לסיים בבקשה שתלחץ "שמור כתיקון" אם התיקון מקובל עליה.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
+אם ההקשר הוא "ניתוח ציור": דפנה בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
 מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+dyLessonsBlock();
 
 function dyEnsureUI(){
