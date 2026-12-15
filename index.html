@@ -308,6 +308,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .feedback.wrong{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#fca5a5;box-shadow:0 0 20px rgba(239,68,68,.08),inset 0 1px 0 rgba(239,68,68,.1);}
 .feedback.partial{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#fde68a;}
 .feedback.show{display:block;}
+.fb-correct-ans{margin-top:4px;color:#e2e8f0;font-size:13px;}
 .actions{display:flex;gap:10px;margin-top:14px;}
 .btn{flex:1;padding:13px 18px;border:none;border-radius:12px;font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .18s;}
 .btn-check{background:linear-gradient(135deg,var(--accent2),#4f46e5);color:#fff;box-shadow:0 4px 16px rgba(244,123,58,.3);}
@@ -3204,6 +3205,41 @@ function qShuffle(q){
   return {...q, options:perm.map(i=>q.options[i]), correct:Array.isArray(c)?c.map(i=>inv[i]):inv[c],
           explain:fix(q.explain), traps:remap(q.traps), _src:q._src||q};
 }
+// ── הסבר לתלמיד: קודם הפתרון, ואחריו כותרת ושורה נפרדת לכל תשובה שגויה ──
+// (בקשת סוקרת התוכן, 11.12.2026). הסבר שאינו בנוי כ"פתרון. מסיח – סיבה; מסיח – סיבה" מוצג כפי שהוא.
+function fmtExplain(q){
+  const e=q&&q.explain;
+  if(typeof e!=='string'||!e) return e||'';
+  if(/למה האפשרויות האחרות שגויות/.test(e)||!Array.isArray(q.options)) return e;
+  const cor=[].concat(q.correct==null?[]:q.correct);
+  const strip=o=>String(o).replace(/<[^>]+>/g,'').trim();
+  const corTxt=cor.map(i=>strip(q.options[i]||''));
+  const corTok=corTxt.concat(...corTxt.map(c=>c.split(/[\s,;:]+/)));
+  const keys=[];
+  q.options.forEach((o,i)=>{ if(cor.includes(i)) return;
+    const t=strip(o);
+    [t,t.split(/\s+/)[0]].forEach(k=>{ if(k&&k.length<=40&&/[0-9A-Za-z]/.test(k)&&!keys.includes(k)&&!corTok.includes(k)) keys.push(k); }); });
+  if(!keys.length) return e;
+  const sw=(x,k)=>x.startsWith(k)&&(k.length>=2||/^[:\s–]/.test(x.slice(k.length)));
+  const re=/\.\s+/g; let m;
+  while((m=re.exec(e))){
+    const head=e.slice(0,m.index+1), rest=e.slice(m.index+m[0].length);
+    if(!keys.some(k=>sw(rest,k))) continue;
+    if(/<[a-z]/i.test(rest)) return e;
+    const parts=rest.split(/;\s+/).map(x=>x.trim()).filter(Boolean);
+    if(!parts.length||!parts.every(x=>/\s[–-]\s/.test(x))) return e;
+    if(!parts.every(x=>keys.some(k=>sw(x,k)))) return e;
+    return head+'<br><b>למה האפשרויות האחרות שגויות:</b>'+parts.map(x=>'<br>'+x.replace(/[.;\s]+$/,'')+'.').join('');
+  }
+  return e;
+}
+// בתשובה שגויה: שורה שאומרת במפורש מהי התשובה הנכונה
+function fmtCorrectLine(q){
+  if(!q||q.svgOptions||!Array.isArray(q.options)) return '';
+  const cor=[].concat(q.correct==null?[]:q.correct).filter(i=>q.options[i]!=null);
+  if(!cor.length) return '';
+  return '<div class="fb-correct-ans">התשובה הנכונה: <b>'+cor.map(i=>q.options[i]).join(' · ')+'</b></div>';
+}
 function spawnParticles(ok){
   const cols=ok?['#00e5ff','#22c55e','#a78bfa','#fbbf24']:['#ef4444','#f59e0b'];
   for(let i=0;i<10;i++){
@@ -3305,8 +3341,8 @@ function rCheck(){
   if(ok)rDiff[q.difficulty].c++;
   rAnswers.push({q,sel,ok});
   const fb=document.getElementById('rFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
   document.getElementById('rScore').textContent=rScoreVal;
   const de=rDiff.easy,dm=rDiff.medium,dh=rDiff.hard;
   document.getElementById('rEasy').textContent=de.c+'/'+de.t;
@@ -4029,8 +4065,8 @@ function radCheck(){
   radDiff[q.difficulty].t++;if(ok)radDiff[q.difficulty].c++;
   radAnswers.push({q,sel,ok});
   const fb=document.getElementById('radFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
   document.getElementById('radScore').textContent=radScoreVal;
   document.getElementById('radRight').textContent=radRightV;
   document.getElementById('radWrong').textContent=radWrongV;
@@ -4169,8 +4205,8 @@ function ionCheck(){
   ionDiff[q.difficulty].t++;if(ok)ionDiff[q.difficulty].c++;
   ionAnswers.push({q,sel,ok});
   const fb=document.getElementById('ionFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`;}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
   document.getElementById('ionScore').textContent=ionScoreVal;
   const de=ionDiff.easy,dm=ionDiff.medium,dh=ionDiff.hard;
   document.getElementById('ionEasy').textContent=de.c+'/'+de.t;
@@ -4643,8 +4679,8 @@ function covalCheck(){
   covalDiff[q.difficulty].t++;if(ok)covalDiff[q.difficulty].c++;
   covalAnswers.push({q,sel,ok});
   const fb=document.getElementById('covalFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('coval',q);}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+drawTipWrongHTML('coval',q);}
   document.getElementById('covalScore').textContent=covalScoreVal;
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
@@ -4786,8 +4822,8 @@ function polarCheck(){
   polarDiff[q.difficulty].t++;if(ok)polarDiff[q.difficulty].c++;
   polarAnswers.push({q,sel,ok});
   const fb=document.getElementById('polarFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+drawTipWrongHTML('polar',q);}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+drawTipWrongHTML('polar',q);}
   document.getElementById('polarScore').textContent=polarScoreVal;
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
@@ -5725,8 +5761,8 @@ function gqCheck(conf){
   atomNoteAnswer(ok,q,sel[0]);
   smSaveResume();
   const fb=document.getElementById('gqFeedback');
-  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${q.explain}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong><br>${q.explain}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
+  if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
+  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
   gqStats();
   document.getElementById('gqBtnCheck').style.display='none';
   document.getElementById('gqConfRow').style.display='none';
@@ -6230,7 +6266,7 @@ function diagCheck(){
   let trap='';
   if(!a.ok1 && it.traps && it.traps[a.sel1]) trap=`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${it.traps[a.sel1]}</div>`;
   else if(a.ok1&&!a.ok2 && it.whyTraps && it.whyTraps[diagSel]) trap=`<div class="trap-box">🪤 <b>שים לב:</b> ${it.whyTraps[diagSel]}</div>`;
-  fb.innerHTML=`<strong>${head}</strong><br>התשובה הנכונה: <b>${L[it.correct]}</b> – ${it.options[it.correct]}<br>${it.explain}${trap}`;
+  fb.innerHTML=`<strong>${head}</strong><br>התשובה הנכונה: <b>${L[it.correct]}</b> – ${it.options[it.correct]}<br>${fmtExplain(it)}${trap}`;
   document.getElementById('diagBtnCheck').style.display='none';
   document.getElementById('diagBtnNext').style.display='block';
   diagDots();
@@ -8344,14 +8380,14 @@ GQ_BANKS['mole'] = {
     <div class="gq-leg-title">📋 המול – מה צריך לדעת</div>
     <table>
       <tr><th>הגודל</th><th>הקשר</th><th>דוגמה</th></tr>
-      <tr><td>מול</td><td>6.02×10²³ חלקיקים (אטומים / מולקולות / יונים)</td><td>1 מול H₂O = 6.02×10²³ מולקולות</td></tr>
-      <tr><td>מסה מולרית M</td><td>סכום המסות האטומיות בנוסחה (g/mol)</td><td>M(H₂O) = 2×1 + 16 = 18</td></tr>
+      <tr><td>מול</td><td>6.02×10²³ חלקיקים (אטומים / מולקולות / יונים)</td><td>1 מול מולקולות מים שווה ל<br>6.02×10²³ מולקולות H₂O</td></tr>
+      <tr><td>מסה מולרית M</td><td>סכום המסות האטומיות בנוסחה (g/mol)</td><td>M(H₂O) = 2×1 + 16 = 18 g/mol</td></tr>
       <tr><td>מסה ↔ מולים</td><td>n = m / M &nbsp;&nbsp; m = n × M</td><td>36 g H₂O → 36/18 = 2 mol</td></tr>
       <tr><td>מולים ↔ חלקיקים</td><td>N = n × 6.02×10²³</td><td>2 mol → 1.2×10²⁴ מולקולות</td></tr>
       <tr><td>אטומים במולקולה</td><td>מולי אטומים = מולי מולקולות × מספר האטומים בנוסחה</td><td>2 mol CO₂ → 4 mol אטומי O</td></tr>
-      <tr><td>אחוז יסוד</td><td>(מסת היסוד בנוסחה / M) × 100</td><td>%O ב-H₂O = 16/18 = 88.9%</td></tr>
+      <tr><td>אחוז יסוד</td><td>(מסת היסוד בנוסחה ÷ המסה המולרית של התרכובת) × 100</td><td>%O ב-H₂O = 16/18 = 88.9%</td></tr>
     </table>
-    <div class="note">מסות אטומיות מעוגלות: H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, K=39, Ca=40, Fe=56, Cu=64, Zn=65, Ag=108. בחומר יוני: 1 מול AlCl₃ → 1 מול Al³⁺ + 3 מול Cl⁻.</div>
+    <div class="note">מסות אטומיות מעוגלות: H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, K=39, Ca=40, Fe=56, Cu=64, Zn=65, Ag=108. בחומר יוני:<br><span dir="ltr">1 mol AlCl₃ → 1 mol Al³⁺ + 3 mol Cl⁻</span></div>
   </div>`,
   easyFirst: true,
   perSession: 20,
@@ -8369,8 +8405,8 @@ GQ_BANKS['mole'] = {
      explain:'מול הוא 6.02×10²³ חלקיקים. במול מולקולות מים יש 6.02×10²³ מולקולות, ובכל מולקולה 3 אטומים – ולכן מספר האטומים הכולל הוא 3×6.02×10²³. המסה המולרית של מים היא 18 g/mol, כלומר מסת מול אחד היא 18 גרם.'},
     {id:2,difficulty:'easy',
      text:'מהי המסה המולרית של פחמן דו-חמצני, CO₂?',
-     options:['44 g/mol','28 g/mol','32 g/mol','24 g/mol'],correct:[0],
-     explain:'M(CO₂) = 12 + 2×16 = 44 g/mol. 28 – ספירת אטום חמצן אחד בלבד (CO); 32 – המסה המולרית של O₂.'},
+     options:['44 g/mol','28 g/mol','32 g/mol','40 g/mol'],correct:[0],
+     explain:'M(CO₂) = 12 + 2×16 = 44 g/mol<br><b>למה האפשרויות האחרות שגויות:</b><br>28 g/mol – ספרו אטום חמצן אחד בלבד (CO) במקום שניים.<br>32 g/mol – חישבו רק את שני אטומי החמצן (O₂).<br>40 g/mol – חישבו שני אטומי פחמן ואטום חמצן אחד (C₂O).'},
     {id:3,difficulty:'easy',src:'בגרות קיץ תשפ"ב 2022, שאלון 037381, שאלה 10 סעיף ו (מותאם לרב-ברירה)',
      text:'אלומיניום הידרוקסידי, Al(OH)₃(s), מתפרק בחימום. מהי המסה המולרית של Al(OH)₃?',
      options:['78 g/mol','44 g/mol','61 g/mol','102 g/mol'],correct:[0],
@@ -8386,7 +8422,7 @@ GQ_BANKS['mole'] = {
     {id:6,difficulty:'easy',src:'בגרות קיץ תשפ"ד 2024, שאלון 37381, שאלה 12 סעיף ב (מותאם לרב-ברירה)',
      text:'ב-100 מ"ל של נוזל לניקוי אסלות יש 0.25 מול מימן כלורי, HCl. מהי מסת ה-HCl בנוזל?',
      options:['9.125 גרם','146 גרם','9.0 גרם','0.0068 גרם'],correct:[0],
-     explain:'M(HCl) = 1 + 35.5 = 36.5 g/mol; m = n × M = 0.25 × 36.5 = 9.125 גרם. 146 – חילוק 36.5 ב-0.25; 9.0 – שימוש ב-Cl = 35 במקום 35.5; 0.0068 – חילוק המולים במסה המולרית.'},
+     explain:'M(HCl) = 1 + 35.5 = 36.5 g/mol<br>m = n × M = 0.25 × 36.5 = 9.125 g<br><b>למה האפשרויות האחרות שגויות:</b><br>146 g – חילקו 36.5 ב-0.25 במקום להכפיל.<br>9.0 g – השתמשו ב-M(Cl) = 35 g/mol במקום 35.5 g/mol.<br>0.0068 g – חילקו את מספר המולים (0.25) במסה המולרית (36.5) במקום להכפיל אותם.'},
     {id:7,difficulty:'easy',src:'בגרות קיץ תשע"ח 2018, שאלון 37381, שאלה 11 סעיף ג (מותאם לרב-ברירה)',
      text:'מטופל במרפאת שיניים שואף בכל נשימה 0.006 מול "גז צחוק", N₂O(g). כמה מולקולות N₂O הוא שואף בכל נשימה?<br>נתון: במול אחד של חלקיקים יש 6.02×10²³ חלקיקים.',
      options:['3.6×10²¹','1.0×10²⁶','3.6×10²²','1.08×10²²'],correct:[0],
