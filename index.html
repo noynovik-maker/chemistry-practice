@@ -3342,7 +3342,7 @@ function rCheck(){
   rAnswers.push({q,sel,ok});
   const fb=document.getElementById('rFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
   document.getElementById('rScore').textContent=rScoreVal;
   const de=rDiff.easy,dm=rDiff.medium,dh=rDiff.hard;
   document.getElementById('rEasy').textContent=de.c+'/'+de.t;
@@ -4066,7 +4066,7 @@ function radCheck(){
   radAnswers.push({q,sel,ok});
   const fb=document.getElementById('radFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
   document.getElementById('radScore').textContent=radScoreVal;
   document.getElementById('radRight').textContent=radRightV;
   document.getElementById('radWrong').textContent=radWrongV;
@@ -4206,7 +4206,7 @@ function ionCheck(){
   ionAnswers.push({q,sel,ok});
   const fb=document.getElementById('ionFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
   document.getElementById('ionScore').textContent=ionScoreVal;
   const de=ionDiff.easy,dm=ionDiff.medium,dh=ionDiff.hard;
   document.getElementById('ionEasy').textContent=de.c+'/'+de.t;
@@ -4680,7 +4680,7 @@ function covalCheck(){
   covalAnswers.push({q,sel,ok});
   const fb=document.getElementById('covalFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+drawTipWrongHTML('coval',q);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+drawTipWrongHTML('coval',q);}
   document.getElementById('covalScore').textContent=covalScoreVal;
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
@@ -4823,7 +4823,7 @@ function polarCheck(){
   polarAnswers.push({q,sel,ok});
   const fb=document.getElementById('polarFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+drawTipWrongHTML('polar',q);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+drawTipWrongHTML('polar',q);}
   document.getElementById('polarScore').textContent=polarScoreVal;
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
@@ -5762,7 +5762,7 @@ function gqCheck(conf){
   smSaveResume();
   const fb=document.getElementById('gqFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)}<br>${fmtExplain(q)}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
+  else{fb.className='feedback wrong show';const tr=(q.traps&&sel.map(s=>q.traps[s]).filter(Boolean)[0])||'';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+(tr?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${tr}</div>`:'')+drawTipWrongHTML(gqBankId,q);}
   gqStats();
   document.getElementById('gqBtnCheck').style.display='none';
   document.getElementById('gqConfRow').style.display='none';
@@ -8385,9 +8385,9 @@ GQ_BANKS['mole'] = {
       <tr><td>מסה ↔ מולים</td><td>n = m / M &nbsp;&nbsp; m = n × M</td><td>36 g H₂O → 36/18 = 2 mol</td></tr>
       <tr><td>מולים ↔ חלקיקים</td><td>N = n × 6.02×10²³</td><td>2 mol → 1.2×10²⁴ מולקולות</td></tr>
       <tr><td>אטומים במולקולה</td><td>מולי אטומים = מולי מולקולות × מספר האטומים בנוסחה</td><td>2 mol CO₂ → 4 mol אטומי O</td></tr>
-      <tr><td>אחוז יסוד</td><td>(מסת היסוד בנוסחה ÷ המסה המולרית של התרכובת) × 100</td><td>%O ב-H₂O = 16/18 = 88.9%</td></tr>
+      <tr><td>אחוז יסוד</td><td>(מסת היסוד בנוסחה ÷ המסה המולרית של התרכובת) × 100</td><td>אחוז O ב-H₂O:<br>16 ÷ 18 × 100 = 88.9%</td></tr>
     </table>
-    <div class="note">מסות אטומיות מעוגלות: H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, K=39, Ca=40, Fe=56, Cu=64, Zn=65, Ag=108. בחומר יוני:<br><span dir="ltr">1 mol AlCl₃ → 1 mol Al³⁺ + 3 mol Cl⁻</span></div>
+    <div class="note">מסות אטומיות מעוגלות: H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35.5, K=39, Ca=40, Fe=56, Cu=64, Zn=65, Ag=108.<br>בחומר יוני:<br><span dir="ltr">1 mol AlCl₃ → 1 mol Al³⁺ + 3 mol Cl⁻</span></div>
   </div>`,
   easyFirst: true,
   perSession: 20,
@@ -8422,7 +8422,7 @@ GQ_BANKS['mole'] = {
     {id:6,difficulty:'easy',src:'בגרות קיץ תשפ"ד 2024, שאלון 37381, שאלה 12 סעיף ב (מותאם לרב-ברירה)',
      text:'ב-100 מ"ל של נוזל לניקוי אסלות יש 0.25 מול מימן כלורי, HCl. מהי מסת ה-HCl בנוזל?',
      options:['9.125 גרם','146 גרם','9.0 גרם','0.0068 גרם'],correct:[0],
-     explain:'M(HCl) = 1 + 35.5 = 36.5 g/mol<br>m = n × M = 0.25 × 36.5 = 9.125 g<br><b>למה האפשרויות האחרות שגויות:</b><br>146 g – חילקו 36.5 ב-0.25 במקום להכפיל.<br>9.0 g – השתמשו ב-M(Cl) = 35 g/mol במקום 35.5 g/mol.<br>0.0068 g – חילקו את מספר המולים (0.25) במסה המולרית (36.5) במקום להכפיל אותם.'},
+     explain:'M(HCl) = 1 + 35.5 = 36.5 g/mol<br>m = n × M = 0.25 × 36.5 = 9.125 g<br><b>למה האפשרויות האחרות שגויות:</b><br>146 g – חילקו 36.5 ב-0.25 במקום להכפיל.<br>9.0 g – השתמשו בערך M(Cl) = 35 g/mol במקום 35.5 g/mol.<br>0.0068 g – חילקו את מספר המולים (0.25) במסה המולרית (36.5) במקום להכפיל אותם.'},
     {id:7,difficulty:'easy',src:'בגרות קיץ תשע"ח 2018, שאלון 37381, שאלה 11 סעיף ג (מותאם לרב-ברירה)',
      text:'מטופל במרפאת שיניים שואף בכל נשימה 0.006 מול "גז צחוק", N₂O(g). כמה מולקולות N₂O הוא שואף בכל נשימה?<br>נתון: במול אחד של חלקיקים יש 6.02×10²³ חלקיקים.',
      options:['3.6×10²¹','1.0×10²⁶','3.6×10²²','1.08×10²²'],correct:[0],
