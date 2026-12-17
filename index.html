@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="כימיה">
 <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D7%AA%D7%99%D7%A8%D7%92%D7%95%D7%9C%D7%99%D7%9D%20%D7%91%D7%9B%D7%99%D7%9E%D7%99%D7%94%20%E2%80%93%20%D7%90%D7%95%D7%A8%D7%98%20%D7%A2%D7%A8%D7%93%22%2C%20%22short_name%22%3A%20%22%D7%9B%D7%99%D7%9E%D7%99%D7%94%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%2304060e%22%2C%20%22theme_color%22%3A%20%22%2304060e%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22he%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%252304060e%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2712%27%20fill%3D%27%252300e5ff%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2750%27%20rx%3D%2740%27%20ry%3D%2715%27%20fill%3D%27none%27%20stroke%3D%27%25237c3aed%27%20stroke-width%3D%274%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2750%27%20rx%3D%2740%27%20ry%3D%2715%27%20fill%3D%27none%27%20stroke%3D%27%252300e5ff%27%20stroke-width%3D%274%27%20transform%3D%27rotate%2860%2050%2050%29%27/%3E%3Cellipse%20cx%3D%2750%27%20cy%3D%2750%27%20rx%3D%2740%27%20ry%3D%2715%27%20fill%3D%27none%27%20stroke%3D%27%2523fbbf24%27%20stroke-width%3D%274%27%20transform%3D%27rotate%28120%2050%2050%29%27/%3E%3C/svg%3E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 <title>תירגולים בכימיה</title>
+<link rel="icon" type="image/svg+xml" href="icons/noviq-icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -57,6 +58,9 @@ body::after{
 /* ── shared layout ── */
 #app{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:20px 16px 80px;}
 header{text-align:center;padding:36px 0 24px;position:relative;}
+.noviq-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px 3px 4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700;letter-spacing:.3px;color:#e2e8f0;}
+.noviq-badge svg{display:block;border-radius:5px;}
+.noviq-badge b{color:#F4A524;font-weight:700;}
 header::after{
   content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
   width:200px;height:1px;
@@ -1236,6 +1240,7 @@ body.dy-on #dy-fab{display:flex}
 <header>
   <h1>תירגולים בכימיה</h1>
   <p>5 יח"ל – כיתות י-יב &nbsp;|&nbsp; פיתוח: נוי נוביק</p>
+  <div class="noviq-badge" dir="ltr" aria-label="NovIQ.AI"><svg viewBox="0 0 430 430" width="20" height="20" aria-hidden="true"><rect width="430" height="430" rx="100" fill="#121A2F"/><path d="M134,308.5 V120.5 L295,308.5 V208.5" fill="none" stroke="#fff" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/><circle cx="295" cy="127" r="29.5" fill="#F4A524"/></svg><span>NovIQ<b>.AI</b></span></div>
 </header>
 
 <div id="hub-screen" class="active">
