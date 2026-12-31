@@ -745,8 +745,8 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .chapter-prog i{display:block;height:100%;background:var(--cc);border-radius:2px;}
 .chapter-chev{color:var(--muted);font-size:20px;flex-shrink:0;}
 /* chapter screen */
-#chapter-screen,#resources-screen{display:none;}
-#chapter-screen.active,#resources-screen.active{display:block;}
+#chapter-screen,#resources-screen,#personal-screen{display:none;}
+#chapter-screen.active,#resources-screen.active,#personal-screen.active{display:block;}
 .chapter-head{padding:14px 4px 16px;display:flex;align-items:center;gap:14px;}
 .chapter-head .chapter-letter{width:60px;height:60px;font-size:28px;}
 .chapter-head-title{font-size:20px;font-weight:900;}
@@ -791,7 +791,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 }
 .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:none;background:none;color:var(--muted);font-family:'Heebo',sans-serif;font-size:11px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .bn-item svg{width:22px;height:22px;}
-.bottom-nav .bn-item{font-size:10.5px;padding:6px 2px;}
+.bottom-nav .bn-item{font-size:10.5px;padding:6px 0;white-space:nowrap;}
 .bn-item .bn-photo{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(251,191,36,.7);box-shadow:0 0 10px rgba(251,191,36,.35);}
 .bn-item .bn-atom{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background:linear-gradient(135deg,#f47b3a,#0ea5e9);border:1.5px solid rgba(0,229,255,.6);box-shadow:0 0 10px rgba(244,123,58,.4);}
 .bn-item.active .bn-photo{border-color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.6);}
@@ -1361,6 +1361,26 @@ body.dy-on #dy-fab{display:flex}
       <div class="res-body"><div class="res-title">הגדרות בינה מלאכותית (למורה)</div><div class="res-desc">מפתח API של Anthropic לד"ר אטום, גלי-בוט ובדיקת הבגרות. נשמר רק בדפדפן של מכשיר זה.</div></div>
       <div style="width:100%;display:flex;gap:8px;margin-top:6px"><input id="apiKeyInput" type="password" placeholder="sk-ant-…" style="flex:1;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px;font-family:monospace;direction:ltr"><button class="tbtn tbtn-play" onclick="(function(){try{localStorage.setItem('chem_api_key',document.getElementById('apiKeyInput').value.trim());alert('נשמר');}catch(e){alert('לא ניתן לשמור בדפדפן זה');}})()">שמור</button></div>
     </div>
+    <a class="res-card" href="https://pop.education.gov.il/tchumey_daat/chemistry/high-school/pedagogy/curriculum/" target="_blank" rel="noopener">
+      <div class="res-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);">📋</div>
+      <div class="res-body"><div class="res-title">אתר המפמ"ר – תוכנית הלימודים</div><div class="res-desc">המסמך הרשמי של משרד החינוך: מה נלמד, מה נבחן, ומה ירד השנה.</div></div>
+      <div class="res-arrow">↗</div>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════ PERSONAL SCREEN (אזור אישי) ══════════════ -->
+<!-- השם "אזור אישי" מופיע בשני מקומות: בכותרת כאן ובכפתור בסרגל התחתון (data-k="me") -->
+<div id="personal-screen">
+  <div class="back-nav show">
+    <button class="btn-back" onclick="goHubRoot()">← חזרה</button>
+    <span class="nav-title">אזור אישי</span>
+  </div>
+  <div class="res-list">
+    <div class="res-card" style="cursor:pointer" onclick="smShow()">
+      <div class="res-icon" style="background:linear-gradient(135deg,#f47b3a,#0ea5e9);">🧠</div>
+      <div class="res-body"><div class="res-title">מה ד"ר אטום זוכר עליי</div><div class="res-desc">הסבבים, המלכודות והציורים שד"ר אטום זוכר כדי להמשיך איתך מאיפה שעצרת. נשמר רק בטלפון הזה, ואפשר למחוק.</div></div>
+    </div>
     <div class="res-card" style="cursor:pointer" onclick="dyLogin()"><!-- כניסת סוקרת: דפנה מקלידה כאן את הקוד שלה -->
       <div class="res-icon" style="background:linear-gradient(135deg,#0891b2,#1e40af);">🌊</div>
       <div class="res-body"><div class="res-title">כניסת סוקרת – דפנה ים</div><div class="res-desc">לסוקרות תוכן בלבד. לוחצים כאן ומקלידים את הקוד האישי.</div></div>
@@ -1369,15 +1389,6 @@ body.dy-on #dy-fab{display:flex}
       <div class="res-icon" style="padding:0;overflow:hidden;background:#0891b2;border-radius:50%"><img src="data:image/jpeg;base64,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" alt="דפנה ים" style="width:100%;height:100%;object-fit:cover"></div>
       <div class="res-body"><div class="res-title">תיקונים של דפנה ים</div><div class="res-desc">רשימת התיקונים, מה תוקן ומה לא שונה ולמה. דורש קוד מורה.</div></div>
     </div>
-    <div class="res-card" style="cursor:pointer" onclick="smShow()">
-      <div class="res-icon" style="background:linear-gradient(135deg,#f47b3a,#0ea5e9);">🧠</div>
-      <div class="res-body"><div class="res-title">מה ד"ר אטום זוכר עליי</div><div class="res-desc">הסבבים, המלכודות והציורים שד"ר אטום זוכר כדי להמשיך איתך מאיפה שעצרת. נשמר רק בטלפון הזה, ואפשר למחוק.</div></div>
-    </div>
-    <a class="res-card" href="https://pop.education.gov.il/tchumey_daat/chemistry/high-school/pedagogy/curriculum/" target="_blank" rel="noopener">
-      <div class="res-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);">📋</div>
-      <div class="res-body"><div class="res-title">אתר המפמ"ר – תוכנית הלימודים</div><div class="res-desc">המסמך הרשמי של משרד החינוך: מה נלמד, מה נבחן, ומה ירד השנה.</div></div>
-      <div class="res-arrow">↗</div>
-    </a>
   </div>
 </div>
 
@@ -3181,7 +3192,7 @@ function openAtomFromNav(){
 }
 function updateFab(){ // ד"ר אטום מלווה רק בתוך התרגולים – לא במסכי הניווט
   const fab=document.getElementById('ai-fab'); if(!fab) return;
-  const navScreens=['hub-screen','chapter-screen','resources-screen','galiq-screen','focus-screen','exam-screen'];
+  const navScreens=['hub-screen','chapter-screen','resources-screen','personal-screen','galiq-screen','focus-screen','exam-screen'];
   const onNav=navScreens.some(s=>{const e=document.getElementById(s);return e&&e.classList.contains('active');});
   fab.style.display=onNav?'none':'';
   if(onNav&&aiOpen){aiOpen=false;document.getElementById('ai-panel').classList.remove('open');}
@@ -3189,7 +3200,7 @@ function updateFab(){ // ד"ר אטום מלווה רק בתוך התרגולי�
 function hide(id){ document.getElementById(id).classList.remove('active'); updateFab(); }
 
 function enterGame(g){
-  hide('b3d-screen');hide('hub-screen');hide('chapter-screen');hide('resources-screen');hide('diag-screen');hide('focus-screen');hide('exam-screen');activeGame=g;setBottomNav('');
+  hide('b3d-screen');hide('hub-screen');hide('chapter-screen');hide('resources-screen');hide('personal-screen');hide('diag-screen');hide('focus-screen');hide('exam-screen');activeGame=g;setBottomNav('');
   smSetLast(g);
   const map={radio:['radio-screen','radioNav'],mol:['mol-screen','molNav'],radius:['radius-screen','radNav'],ion:['ion-screen','ionNav'],coval:['coval-screen','covalNav'],polar:['polar-screen','polarNav'],galiq:['galiq-screen','galiqNav']};
   if(!map[g] && GQ_BANKS[g]){ show('gq-screen'); document.getElementById('gqNav').classList.add('show'); gqOpen(g); return; }
@@ -3206,7 +3217,7 @@ function enterGame(g){
 function goHub(){
   if(typeof B3!=='undefined'&&B3.view){B3.view.dispose();B3.view=null;}
   atomHideNudge(); clearTimeout(atomTrack.timer);
-  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','resources-screen','gq-screen'].forEach(s=>hide(s));
+  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','resources-screen','personal-screen','gq-screen'].forEach(s=>hide(s));
   ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>document.getElementById(n).classList.remove('show'));
   activeGame='hub';initAI('hub');aiHistory=[];currentQuestion=null;
   if(currentChapter){ openChapter(currentChapter); }
@@ -5619,7 +5630,7 @@ function renderHub(){
 function openChapter(id){
   const ch = CHAPTERS.find(c=>c.id===id); if(!ch) return;
   currentChapter = id;
-  hide('hub-screen'); hide('resources-screen');
+  hide('hub-screen'); hide('resources-screen');hide('personal-screen');
   const head = document.getElementById('chapter-head');
   head.innerHTML = `<div class="chapter-letter" style="--cc:${ch.color}">${ch.num}</div>
     <div><div class="chapter-head-title">${ch.title}</div><div class="chapter-head-sub">${ch.desc}</div></div>`;
@@ -5651,16 +5662,22 @@ function openChapter(id){
 }
 function goHubRoot(){
   currentChapter = null;
-  ['chapter-screen','resources-screen','focus-screen','exam-screen'].forEach(hide);
+  ['chapter-screen','resources-screen','personal-screen','focus-screen','exam-screen'].forEach(hide);
   goHub();
   setBottomNav('home');
 }
 function openResources(){
   {const a=document.getElementById('apiKeyCard'),b=document.getElementById('classCodeCard');if(a)a.style.display=AI_PROXY_URL?'none':'';if(b)b.style.display='none'; /* כרטיס קוד כיתה מוסתר עד שתלמידים ישתמשו – להחזיר: AI_PROXY_URL?'':'none' */}
   try{const k=localStorage.getItem('chem_api_key');const el=document.getElementById('apiKeyInput');if(el&&k)el.value=k;}catch(e){}
-  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen'].forEach(hide);
-  ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
+  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','focus-screen','exam-screen','personal-screen'].forEach(hide);
+  ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
   show('resources-screen'); setBottomNav('res');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPersonal(){ // אזור אישי: זיכרון ד"ר אטום, כניסת סוקרת, תיקוני דפנה ים
+  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','focus-screen','exam-screen'].forEach(hide);
+  ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
+  show('personal-screen'); setBottomNav('me');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function setBottomNav(k){
@@ -6234,7 +6251,7 @@ let diagCh=null, diagItems=[], diagCur=0, diagTier=1, diagAns=[], diagSel=null;
 function openDiag(chId){
   const d=DIAG[chId]; if(!d) return;
   diagCh=chId;
-  ['hub-screen','chapter-screen','resources-screen','gq-screen'].forEach(hide);
+  ['hub-screen','chapter-screen','resources-screen','personal-screen','gq-screen'].forEach(hide);
   document.getElementById('diagStartTitle').textContent=d.title;
   document.getElementById('diagStartDesc').textContent=d.desc||'';
   document.getElementById('diagNavTitle').textContent='אבחון – '+(CHAPTERS.find(c=>c.id===chId)||{}).title;
@@ -8102,7 +8119,7 @@ function renderFocus(){
   host.innerHTML=html; host.dataset.done='1';
 }
 function openFocus(){
-  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','exam-screen'].forEach(hide);
+  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','personal-screen','exam-screen'].forEach(hide);
   ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
   renderFocus(); show('focus-screen'); setBottomNav('focus'); window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -8264,7 +8281,7 @@ function examPickMode(el){document.querySelectorAll('#exam-setup .ex-opt').forEa
   if(EX.mode==='chapter'&&!cp.innerHTML){cp.innerHTML='<div class="gali-topic-grid" style="grid-template-columns:repeat(4,1fr)">'+CHAPTERS.map(c=>`<button class="gali-topic-btn${c.id===EX.chapter?' selected':''}" onclick="EX.chapter='${c.id}';document.querySelectorAll('#examChapterPick .gali-topic-btn').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')" style="--cc:${c.color}"><span style="font-size:18px;font-weight:900;color:${c.color}">${c.num}</span>${c.title}</button>`).join('')+'</div>';}
 }
 function openExam(){
-  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','focus-screen'].forEach(hide);
+  ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','personal-screen','focus-screen'].forEach(hide);
   ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
   show('exam-screen'); setBottomNav('exam'); window.scrollTo({top:0,behavior:'smooth'});
   if(!EX.done&&!EX.timer&&!PB.view){document.getElementById('exam-setup').style.display='block';}
@@ -14862,7 +14879,7 @@ document.addEventListener('DOMContentLoaded',()=>{ smRenderResume(); if(aiContex
 
 // ════════════════════════════════════════════════
 // דפנה ים – סוכנת סקירת תוכן (גלויה רק לסוקרת, במצב סוקרת)
-// כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקרת" בעמוד המשאבים.
+// כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקרת" באזור האישי.
 // התיקונים נשמרים בשרת (Cloudflare KV); נוי רואה אותם בעמוד "תיקוני דפנה ים" עם קוד מורה.
 // ════════════════════════════════════════════════
 const DY_PHOTO = 'data:image/jpeg;base64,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';
@@ -15009,7 +15026,7 @@ async function dyMine(){
   }catch(e){ w.classList.remove('dy-wait'); w.textContent='⚠️ '+e.message; }
 }
 
-// כניסת סוקרת ידנית (מעמוד המשאבים)
+// כניסת סוקרת ידנית (מהאזור האישי)
 function dyLogin(){
   const code=(prompt('הקוד האישי שקיבלת:')||'').trim(); if(!code) return;
   const name='דפנה';
@@ -15318,7 +15335,7 @@ vdw:{name:'ון־דר־ולס',dur:12,steps:[{at:0,t:'מולקולות לא קו
 const B3_TOPIC={ptable:'octet',ions:'ionic',ionic:'ionic',coval:'covalent',polar:'polar',mol:'vsepr',vdw:'vdw',hbond:'hbond',atomeric:'metallic'};
 
 function b3dOpen(scene,opt){
-  ['radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','exam-screen','focus-screen'].forEach(hide);
+  ['radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','personal-screen','exam-screen','focus-screen'].forEach(hide);
   show('b3d-screen'); setBottomNav(''); window.scrollTo({top:0});
   const tabs=document.getElementById('b3dTabs');
   tabs.innerHTML=Object.entries(B3_SCENES).map(([k,s])=>`<button class="b3d-tab" data-k="${k}" onclick="b3dScene('${k}')">${s.name}</button>`).join('');
@@ -15919,6 +15936,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFormula();});
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>מיקוד</button>
   <button class="bn-item" data-k="res" onclick="openResources()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>משאבים</button>
+  <button class="bn-item" data-k="me" onclick="openPersonal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>אזור אישי</button>
 </nav>
 </body>
 </html>
