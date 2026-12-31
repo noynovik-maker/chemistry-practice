@@ -5631,7 +5631,7 @@ function renderHub(){
       <div class="chapter-letter">${ch.num}</div>
       <div class="chapter-body">
         <div class="chapter-title">${ch.title}</div>
-        <div class="chapter-meta"><span><b>${total}</b> נושאים</span><span><b>${ready}</b> זמינים לתרגול</span></div>
+        <div class="chapter-meta"><span>${total===1?'נושא <b>אחד</b>':`<b>${total}</b> נושאים`}</span></div>
         <div class="chapter-prog"><i style="width:${total?Math.round(ready/total*100):0}%"></i></div>
       </div>
       <div class="chapter-chev">‹</div>`;
