@@ -26,6 +26,8 @@
 
 מסכים: `show(id)` ו־`hide(id)` מוסיפים ומסירים את המחלקה `active`. מסכי משחק נפתחים ב־`enterGame(g)`; פרקים ב־`openChapter(id)` לפי `CHAPTERS`; חזרה הביתה ב־`goHub()` / `goHubRoot()`. רשימות ההסתרה של המסכים מתחילות ב־`['b3d-screen','radio-screen','mol-screen',...]` – מסך חדש צריך להיכנס אליהן.
 
+צורות תלת־ממד: לכל נושא ב־`CHAPTERS` יש תמונה `icons/topics/<id>.webp`, ולכל פרק קובייה `icons/chapters/<id>.webp` (`chapterCube`). נושא חדש צריך תמונה. התמונות נוצרות ב־Blender מתוך `docs/icons-3d/render.py` (`pip install bpy`), ואז מוקטנות ל־192 פיקסלים ונשמרות כ־webp.
+
 מנוע השאלות: המאגרים ב־`GQ_BANKS` (28 מאגרים, 8 פרקים), ושם `gqStartQuiz`, `gqRender`, `gqCheck(conf)`, `gqNext`. ערבוב בשיטת Fisher–Yates (`shuffle`). מבחנים דיאגנוסטיים: `DIAG`, `diagStart`, `diagItems`/`diagCur`. בגרות בהרכבה: `EXAM_OPEN`, `examCompose`, `EX`. מיקוד: `FOCUS`.
 משחקים נפרדים: `radio`, `mol`, `radius`, `ion`, `coval`, `polar`, `galiq` (גלי־בוט).
 הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש".
