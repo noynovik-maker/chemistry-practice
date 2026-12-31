@@ -15052,7 +15052,7 @@ async function dyMine(){
   const w=dyMsg('טוענת את התיקונים שלך…','bot dy-wait');
   try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code,reviewerName:dyRev().name}); w.classList.remove('dy-wait');
     const it=d.items||[]; if(!it.length){ w.textContent='עדיין אין תיקונים שמורים.'; return; }
-    w.innerHTML='<b>התיקונים שלך</b>'+it.map(x=>`<div class="dy-mine s-${x.status}"><div>${new Date(x.ts).toLocaleDateString('he-IL')} · ${dyEsc(x.type||'')} · <b>${dyEsc(x.type===DY_UP_TYPE&&x.status==='open'?'התקבל, בתור לבדיקה':DY_ST[x.status]||x.status)}</b></div>${x.q?`<div class="dy-mine-q">${dyEsc(x.q)}</div>`:''}${x.fix?`<div class="${x.status==='ask'?'dy-mine-ask':'dy-mine-fix'}">${x.status==='ask'?'❓':'✓'} ${(x.status==='ask'?fixPlain(dyEsc(x.fix)):dyEsc(x.fix)).replace(/\n/g,'<br>')}</div>`:''}${x.status==='ask'&&x.mine?dyAskBox(x):''}</div>`).join('');
+    w.innerHTML='<b>התיקונים שלך</b>'+it.map(x=>`<div class="dy-mine s-${x.status}"><div>${new Date(x.ts).toLocaleDateString('he-IL')} · ${dyEsc(x.type||'')} · <b>${dyEsc(x.type===DY_UP_TYPE&&x.status==='open'?'התקבל, בתור לבדיקה':DY_ST[x.status]||x.status)}</b></div>${x.q?`<div class="dy-mine-q">${dyEsc(x.q)}</div>`:''}${x.fix?`<div class="${x.status==='ask'?'dy-mine-ask':'dy-mine-fix'}">${x.status==='ask'?'❓':'✓'} ${dyEsc(x.fix).replace(/\n/g,'<br>')}</div>`:''}${x.status==='ask'&&x.mine?dyAskBox(x):''}</div>`).join('');
   }catch(e){ w.classList.remove('dy-wait'); w.textContent='⚠️ '+e.message; }
 }
 
