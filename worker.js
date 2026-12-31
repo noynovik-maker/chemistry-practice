@@ -14,6 +14,10 @@ const DAILY_PER_CLASS = 600;
 const DAILY_DRAWINGS_PER_STUDENT = 10;   // ניתוחי ציור לתלמיד ביום (בנוסף, נספרים גם במכסה הרגילה)
 const MAX_IMAGE_B64 = 1600000;           // כ־1.2MB – הטלפון שולח בדרך כלל פחות מ־400KB
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+// העלאת עבודות של מורים: הקובץ מגיע בחלקים, וכל חלק נשמר כקובץ במאגר הפרטי בתיקייה uploads/<id>/
+const UP_EXT = ['pdf', 'docx', 'doc', 'pptx', 'jpg'];
+const UP_MAX_FILES = 8, UP_MAX_PARTS = 24, UP_MAX_PART_B64 = 1250000;
+const UP_PER_DAY = 60;                   // העלאות ביום, לכל המורים יחד
 const DEFAULT_FEEDBACK_REPO = 'noynovik-maker/chemistry-feedback';
 
 function cors(origin){
@@ -41,6 +45,18 @@ function gh(env, path, init = {}){
   const repo = env.FEEDBACK_REPO || DEFAULT_FEEDBACK_REPO;
   return fetch(`https://api.github.com/repos/${repo}/contents/${path}`, { ...init, headers: { 'Authorization': 'Bearer ' + String(env.GITHUB_TOKEN).trim(), 'User-Agent': 'chem-proxy', 'Accept': 'application/vnd.github+json', ...(init.headers || {}) } });
 }
+// שמירת קובץ חדש. שני מורים ששומרים באותו רגע מקבלים מ-GitHub 409, ולכן מנסים שוב. content כבר מקודד ב-base64
+async function ghPut(env, path, message, content){
+  for (let i = 0; i < 4; i++) {
+    const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message, content }) });
+    if (r.ok) return true;
+    const t = await r.text();
+    if (r.status === 422 && t.includes('sha')) return true;   // הקובץ כבר נשמר בניסיון קודם שהתשובה עליו אבדה
+    if (r.status !== 409 && r.status < 500) return false;
+    await new Promise(z => setTimeout(z, 300 * (i + 1) + Math.random() * 300));
+  }
+  return false;
+}
 // status.json במאגר הפרטי – שם נרשם מה תוקן בכל פריט (מתעדכן אחרי כל סבב תיקון)
 async function ghStatus(env){
   if (!env.GITHUB_TOKEN) return {};
@@ -57,6 +73,50 @@ async function allItems(env){
   const st = await ghStatus(env);
   for (const it of out) { const s = st[it.id]; if (s) { if (s.status) it.status = s.status; if (s.fix) it.fix = s.fix; if (s.lesson) it.lesson = s.lesson; if (s.date) it.fixedAt = s.date; } }
   return out.sort((a, b) => b.ts - a.ts);
+}
+
+// ── העלאת עבודות של מורים ──
+async function upload(a, body, env, origin, rcode){
+  if (a === 'up_info') return json({ on: !!env.GITHUB_TOKEN }, 200, origin);
+  if (!env.GITHUB_TOKEN) return err('UP_OFF: העלאת קבצים לא פעילה.', 500, origin);
+  const who = String(body.reviewerName || rcode).slice(0, 40);
+  if (a === 'up_start') {
+    if (!await bump(env, 'up:n:' + new Date().toISOString().slice(0, 10), UP_PER_DAY)) return err('UP_LIMIT: הגענו למספר ההעלאות היומי. אפשר לנסות מחר.', 429, origin);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    await env.LIMITS.put('up:' + id, JSON.stringify({ code: rcode, who }), { expirationTtl: 86400 });
+    return json({ id }, 200, origin);
+  }
+  const id = String(body.id || '');
+  const open = /^[a-z0-9]{8,20}$/.test(id) ? await env.LIMITS.get('up:' + id, 'json') : null;
+  if (!open || open.code !== rcode || open.who !== who) return err('UP_ID: ההעלאה לא נמצאה.', 404, origin);
+  if (open.done) return json({ ok: true, id }, 200, origin);
+  const pad = n => String(n).padStart(2, '0');
+  const int = (v, max) => Number.isInteger(v) && v >= 1 && v <= max;
+  if (a === 'up_part') {
+    const data = body.data;
+    if (!int(body.file, UP_MAX_FILES) || !int(body.part, UP_MAX_PARTS) || !UP_EXT.includes(body.ext)) return err('UP_BAD: הקובץ לא נתמך.', 400, origin);
+    if (typeof data !== 'string' || !data || data.length > UP_MAX_PART_B64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return err('UP_BAD: הקובץ לא תקין.', 400, origin);
+    const ok = await ghPut(env, `uploads/${id}/${body.file}.${body.ext}.part${pad(body.part)}`, `חומר מ${who}: קובץ ${body.file}, חלק ${body.part}`, data);
+    return ok ? json({ ok: true }, 200, origin) : err('השמירה נכשלה.', 502, origin);
+  }
+  // up_done: בודקים שכל החלקים הגיעו בגודל הנכון, ורק אז רושמים את הפריט לסבב
+  const files = (Array.isArray(body.files) ? body.files : []).slice(0, UP_MAX_FILES).map(f => ({ name: String(f && f.name || '').slice(0, 120), ext: String(f && f.ext || ''), parts: f && f.parts, size: f && f.size }));
+  if (!files.length || !files.every(f => UP_EXT.includes(f.ext) && int(f.parts, UP_MAX_PARTS))) return err('UP_BAD: רשימת הקבצים לא תקינה.', 400, origin);
+  const dir = await gh(env, `uploads/${id}`);
+  if (!dir.ok) return err('הקבצים עוד לא נשמרו.', 502, origin);
+  const saved = Object.fromEntries((await dir.json()).map(x => [x.name, x.size]));
+  for (let n = 0; n < files.length; n++) {
+    let size = 0;
+    for (let p = 1; p <= files[n].parts; p++) size += saved[`${n + 1}.${files[n].ext}.part${pad(p)}`] ?? NaN;
+    if (size !== files[n].size) return err('חלק מהקבצים לא הגיעו.', 502, origin);
+  }
+  const rec = { id, ts: Date.now(), reviewer: who, code: rcode, status: 'open', type: 'חומר מהמורה', text: String(body.note || '').slice(0, 1500),
+    ctx: { where: 'חומר מהמורה', id: '', text: files.map(f => f.name).join(', ') }, chat: [], proposal: '', lesson: '',
+    upload: { dir: `uploads/${id}`, source: String(body.source || '').slice(0, 60), files } };
+  if (!await ghPut(env, `inbox/${id}.json`, `חומר חדש מ${who}`, b64(JSON.stringify(rec, null, 2)))) return err('השמירה נכשלה.', 502, origin);
+  await env.LIMITS.put('fb:' + id, JSON.stringify(rec));
+  await env.LIMITS.put('up:' + id, JSON.stringify({ ...open, done: true }), { expirationTtl: 86400 });
+  return json({ ok: true, id }, 200, origin);
 }
 
 async function feedback(body, env, origin){
@@ -83,14 +143,18 @@ async function feedback(body, env, origin){
     await env.LIMITS.put('fb:' + id, s);
     let github = false;
     if (env.GITHUB_TOKEN) {
-      try { const r = await gh(env, `inbox/${id}.json`, { method: 'PUT', body: JSON.stringify({ message: `תיקון חדש מ${rec.reviewer}: ${rec.type}`, content: b64(JSON.stringify(rec, null, 2)) }) }); github = r.ok; } catch {}
+      try { github = await ghPut(env, `inbox/${id}.json`, `תיקון חדש מ${rec.reviewer}: ${rec.type}`, b64(JSON.stringify(rec, null, 2))); } catch {}
     }
     return json({ ok: true, id, github }, 200, origin);
+  }
+  if (a === 'up_info' || a === 'up_start' || a === 'up_part' || a === 'up_done') {
+    if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
+    return upload(a, body, env, origin, rcode);
   }
   if (a === 'fb_mine') {
     if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
     const items = (await allItems(env)).filter(i => i.code === rcode).slice(0, 50)
-      .map(i => ({ id: i.id, ts: i.ts, type: i.type, where: i.ctx && i.ctx.where, q: i.ctx && i.ctx.text ? i.ctx.text.slice(0, 80) : '', status: i.status, fix: i.fix || '' }));
+      .map(i => ({ id: i.id, ts: i.ts, type: i.type, where: i.ctx && i.ctx.where, q: i.ctx && i.ctx.text ? i.ctx.text.slice(0, 80) : '', status: i.status, fix: i.fix || '', mine: i.reviewer === String(body.reviewerName || rcode).slice(0, 40) }));
     return json({ items }, 200, origin);
   }
   if (a === 'fb_list') {
@@ -102,7 +166,7 @@ async function feedback(body, env, origin){
     const k = 'fb:' + String(body.id || ''); const v = await env.LIMITS.get(k);
     if (!v) return err('לא נמצא', 404, origin);
     const rec = JSON.parse(v);
-    if (['open', 'doing', 'fixed', 'rejected'].includes(body.status)) rec.status = body.status;
+    if (['open', 'doing', 'ask', 'fixed', 'rejected'].includes(body.status)) rec.status = body.status;
     if (typeof body.lesson === 'string') rec.lesson = body.lesson.slice(0, 400);
     await env.LIMITS.put(k, JSON.stringify(rec));
     return json({ ok: true }, 200, origin);

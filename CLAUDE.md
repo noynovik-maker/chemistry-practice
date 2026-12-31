@@ -36,14 +36,14 @@
 בינה מלאכותית: `aiEndpoint`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים מהערות המורים (`dyLessonsBlock`), מתוך `dafna-knowledge.json`.
 עוזרים: ד"ר אטום (מורה, עוקב ומציע עזרה), גלי־בוט (התלמיד בונה שאלה בחמישה שלבים).
 
-דפנה ים (מודול `dy*`): סוכנת לסוקרת התוכן דפנה ים, שעושה QA לאפליקציה בהתנדבות. נכנסים בקישור `?r=<קוד>&n=דפנה`. הסוכנת מצרפת את השאלה שעל המסך (`dyContext`), מציעה תיקון ולקח כללי, ושומרת (`fb_add`). התמונה שלה ב־`DY_PHOTO`. הזיכרון המצטבר שלה הוא `dafna-knowledge.json` (`rules` לכל העוזרים, `decisions` רק לדפנה ים, בלי שמות מורים); סבב התיקונים מעדכן אותו אחרי כל הערה. כרטיס "תיקונים של דפנה ים" במסך "אזור אישי" (`openPersonal`, כפתור `data-k="me"` בסרגל התחתון) פותח את עמוד המורה (`dyAdminOpen`, דורש קוד מורה).
+דפנה ים (מודול `dy*`): סוכנת לסוקרת התוכן דפנה ים, שעושה QA לאפליקציה בהתנדבות. נכנסים בקישור `?r=<קוד>&n=דפנה`. הסוכנת מצרפת את השאלה שעל המסך (`dyContext`), מציעה תיקון ולקח כללי, ושומרת (`fb_add`). התמונה שלה ב־`DY_PHOTO`. מורים מעלים אליה גם דפי עבודה ותשובות (`dyUp*`, כפתור "📎 העלאת עבודה", מופיע רק כשהשרת עונה ל־`up_info`): הקבצים נשמרים רק במאגר הפרטי ב־`uploads/<id>/`, והסבב מכניס שאלות אחרי בדיקה כפולה של דפנה ים וד"ר אטום, בלי להמתין לנוי. הזיכרון המצטבר שלה הוא `dafna-knowledge.json` (`rules` לכל העוזרים, `decisions` רק לדפנה ים, בלי שמות מורים); סבב התיקונים מעדכן אותו אחרי כל הערה. כרטיס "תיקונים של דפנה ים" במסך "אזור אישי" (`openPersonal`, כפתור `data-k="me"` בסרגל התחתון) פותח את עמוד המורה (`dyAdminOpen`, דורש קוד מורה).
 
 קשרים בתלת־ממד (מודול `b3d*`/`B3_*`): three.js r128 מ־cdnjs, נטען רק כשנכנסים (`b3dLoadLib`). סצנות ב־`B3_SCENES`: octet, ionic, covalent (H2/O2/N2), metallic, lewis, vsepr (CH4/NH3/H2O/CO2/BF3), polar (HCl/H2O/CO2), hbond, vdw. מולקולות ב־`B3_MOLS` (נבנות ב־`b3InitMols`). כפתור "🎬 תלת־ממד" ליד נושאים לפי `B3_TOPIC`.
 
 ## השרת
 
 `worker.js` רץ ב־Cloudflare בשם chem-proxy, בכתובת https://chem-proxy.noynovik.workers.dev. משתנים: `ANTHROPIC_API_KEY` (Secret), `CLASS_CODES`, `REVIEWER_CODES`, `ADMIN_CODE`, `GITHUB_TOKEN` (Secret), `FEEDBACK_REPO` (ברירת מחדל noynovik-maker/chemistry-feedback), ו־KV בשם `LIMITS`. הערכים לא נכתבים במאגר הציבורי.
-מכסות: 25 פניות לתלמיד ו־600 לכיתה ביום. פעולות דפנה ים: `lessons`, `fb_add`, `fb_mine`, `fb_list`, `fb_update`.
+מכסות: 25 פניות לתלמיד ו־600 לכיתה ביום. פעולות דפנה ים: `lessons`, `fb_add`, `fb_mine`, `fb_list`, `fb_update`, והעלאת עבודות: `up_info`, `up_start`, `up_part`, `up_done`.
 עדכון השרת ידני: נוי מדביק את הקוד ב־Edit code ולוחץ Deploy. כששולחים לו קוד, שולחים קובץ טקסט שמכיל רק קוד.
 
 ## סבב התיקונים של דפנה ים
