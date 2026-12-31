@@ -22,13 +22,14 @@
 
 ## מבנה הקוד
 
-הכול בקובץ אחד: `index.html` (HTML, CSS ו־JavaScript, כ־2.4MB). אין שלב בנייה.
+כמעט הכול בקובץ אחד: `index.html` (HTML, CSS ו־JavaScript, כ־2.8MB). אין שלב בנייה.
+מאגר השאלות הנוסף בקובץ נפרד: `questions-extra.js` (1,195 שאלות, מזהים מ־1001). הוא נטען אחרי `index.html` ומצטרף בזמן הטעינה ל־`GQ_BANKS` ולמערכים של המשחקים הנפרדים. כל שאלה בשורה אחת; `tr` מקשר תשובה שגויה לכותרת מלכודת מתוך `traps` של אותו מאגר, ולכן מי שמשנה כותרת של מלכודת צריך לעדכן גם שם. אחרי כל שינוי בקובץ מעלים את המספר ב־`questions-extra.js?v=` שב־`index.html`, אחרת טלפונים ימשיכו להציג את הגרסה הישנה.
 
 מסכים: `show(id)` ו־`hide(id)` מוסיפים ומסירים את המחלקה `active`. מסכי משחק נפתחים ב־`enterGame(g)`; פרקים ב־`openChapter(id)` לפי `CHAPTERS`; חזרה הביתה ב־`goHub()` / `goHubRoot()`. רשימות ההסתרה של המסכים מתחילות ב־`['b3d-screen','radio-screen','mol-screen',...]` – מסך חדש צריך להיכנס אליהן.
 
 צורות תלת־ממד: לכל נושא ב־`CHAPTERS` יש תמונה `icons/topics/<id>.webp`, ולכל פרק קובייה `icons/chapters/<id>.webp` (`chapterCube`). נושא חדש צריך תמונה. התמונות נוצרות ב־Blender מתוך `docs/icons-3d/render.py` (`pip install bpy`), ואז מוקטנות ל־192 פיקסלים ונשמרות כ־webp.
 
-מנוע השאלות: המאגרים ב־`GQ_BANKS` (28 מאגרים, 8 פרקים), ושם `gqStartQuiz`, `gqRender`, `gqCheck(conf)`, `gqNext`. ערבוב בשיטת Fisher–Yates (`shuffle`). מבחנים דיאגנוסטיים: `DIAG`, `diagStart`, `diagItems`/`diagCur`. בגרות בהרכבה: `EXAM_OPEN`, `examCompose`, `EX`. מיקוד: `FOCUS`.
+מנוע השאלות: המאגרים ב־`GQ_BANKS` (28 מאגרים, 8 פרקים), ושם `gqStartQuiz`, `gqRender`, `gqCheck(conf)`, `gqNext`. ערבוב בשיטת Fisher–Yates (`shuffle`). סבב של 20 שאלות מאוזן לפי רמות נבחר ב־`drawBalanced`, גם במשחקים הנפרדים (`GAME_ROUND`). מבחנים דיאגנוסטיים: `DIAG`, `diagStart`, `diagItems`/`diagCur`. בגרות בהרכבה: `EXAM_OPEN`, `examCompose`, `EX`. מיקוד: `FOCUS`.
 משחקים נפרדים: `radio`, `mol`, `radius`, `ion`, `coval`, `polar`, `galiq` (גלי־בוט).
 הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש".
 כיווניות: `fixPlain` מבודד נוסחאות ומספרים חתומים בתווי LRI/PDI. נוסחאות כימיות חייבות להישאר משמאל לימין.
