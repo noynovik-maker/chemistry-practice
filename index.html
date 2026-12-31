@@ -734,10 +734,12 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .chapter-card:active{transform:scale(.985);}
 @media(hover:hover){.chapter-card:hover{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 24px color-mix(in srgb,var(--cc) 25%,transparent);}}
 .chapter-letter{
-  flex-shrink:0;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  font-size:24px;font-weight:900;color:#000;background:var(--cc);
-  box-shadow:0 0 18px color-mix(in srgb,var(--cc) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.35);
+  flex-shrink:0;width:60px;height:60px;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;color:#fff;
 }
+img.chapter-letter{object-fit:contain;filter:drop-shadow(0 5px 7px rgba(0,0,0,.4));transition:transform .25s;}
+@media(hover:hover){.chapter-card:hover img.chapter-letter{transform:scale(1.08) rotate(-3deg);}}
+@media(prefers-reduced-motion:reduce){img.chapter-letter{transition:none;}}
 .chapter-body{flex:1;min-width:0;}
 .chapter-title{font-size:15.5px;font-weight:900;color:var(--text);line-height:1.3;}
 .chapter-meta{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;}
@@ -749,7 +751,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 #chapter-screen,#resources-screen,#personal-screen{display:none;}
 #chapter-screen.active,#resources-screen.active,#personal-screen.active{display:block;}
 .chapter-head{padding:14px 4px 16px;display:flex;align-items:center;gap:14px;}
-.chapter-head .chapter-letter{width:60px;height:60px;font-size:28px;}
+.chapter-head .chapter-letter{width:72px;height:72px;font-size:28px;}
 .chapter-head-title{font-size:20px;font-weight:900;}
 .chapter-head-sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5;}
 .topic-list{display:flex;flex-direction:column;gap:10px;}
@@ -757,11 +759,12 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
   background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:12px 14px;
   display:flex;align-items:center;gap:12px;animation:cardIn .35s ease both;
 }
-.topic-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);}
-.topic-icon svg{width:30px;height:30px;}
-.topic-num{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--cc);}
+.topic-icon{width:60px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.topic-icon img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));}
+.topic-num{font-family:'Space Mono',monospace;font-size:12px;line-height:1;font-weight:700;color:var(--cc);}
 .topic-body{flex:1;min-width:0;}
 .topic-title{font-size:14px;font-weight:800;line-height:1.3;}
+.topic-title .fc-tag{white-space:normal;display:inline-block;line-height:1.35;}
 .topic-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
 .topic-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
 .tbtn{
@@ -1053,7 +1056,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
 .fc-general .fc-line:last-child{border-bottom:none;}
 .fc-ch{border:1px solid var(--border);border-radius:16px;margin-bottom:10px;overflow:hidden;background:rgba(255,255,255,.02);}
 .fc-ch-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:900;font-size:15px;}
-.fc-ch-head .chapter-letter{width:34px;height:34px;font-size:17px;border-radius:10px;}
+.fc-ch-head .chapter-letter{width:38px;height:38px;font-size:17px;}
 .fc-ch-head .lt-arrow{margin-inline-start:auto;color:var(--muted);transition:transform .25s;}
 .fc-ch.open .fc-ch-head .lt-arrow{transform:rotate(180deg);}
 .fc-ch-body{display:none;padding:0 12px 12px;}
@@ -5364,8 +5367,7 @@ const CHAPTERS = [
     "title": "רדיואקטיביות",
     "sub": "קרינת אלפא, בטא וגמא",
     "dav": "06/2b-radioactivity.pdf",
-    "game": "radio",
-    "icon": "radio"
+    "game": "radio"
    , "note": "לא בבגרות תשפ\"ז"},
    {
     "id": "ptable",
@@ -5385,16 +5387,14 @@ const CHAPTERS = [
     "title": "רדיוס אטומי ויוני",
     "sub": "מגמות בטבלה המחזורית",
     "dav": "06/6b-periodic_properties2.pdf",
-    "game": "radius",
-    "icon": "radius"
+    "game": "radius"
    },
    {
     "id": "ion",
     "title": "אנרגיית יינון וזיקה אלקטרונית",
     "sub": "מגמות, חריגים וקשר לרדיוס",
     "dav": "06/7b-periodic_properties3.pdf",
-    "game": "ion",
-    "icon": "ion"
+    "game": "ion"
    }
   ]
  },
@@ -5410,24 +5410,21 @@ const CHAPTERS = [
     "title": "הקשר הקוולנטי ונוסחאות לואיס",
     "sub": "קשר יחיד, כפול ומשולש, אלקטרוני ערכיות",
     "dav": "06/2c-covalent_lewis.pdf",
-    "game": "coval",
-    "icon": "coval"
+    "game": "coval"
    },
    {
     "id": "polar",
     "title": "קוטביות וחוזק הקשר הקוולנטי",
     "sub": "אלקטרושליליות, ΔEN, אורך קשר",
     "dav": "06/3c-covalent_strength_length_electronegativity.pdf",
-    "game": "polar",
-    "icon": "polar"
+    "game": "polar"
    , "note": "חוזק ואורך קשר – לא בבגרות תשפ\"ז"},
    {
     "id": "mol",
     "title": "מבנה מולקולות וקוטביות",
     "sub": "קווי, זוויתי, משולש, פירמידה, טטראדר",
     "dav": "06/4c-molecule_geometry.pdf",
-    "game": "mol",
-    "icon": "mol"
+    "game": "mol"
    },
    {
     "id": "func",
@@ -5608,7 +5605,8 @@ const CHAPTERS = [
   ]
  }
 ];
-const TOPIC_ICONS = {"radius": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"rball\" cx=\"38%\" cy=\"32%\" r=\"60%\"><stop offset=\"0%\" stop-color=\"#fde68a\"/><stop offset=\"50%\" stop-color=\"#f97316\"/><stop offset=\"100%\" stop-color=\"#7c2d12\"/></radialGradient>\n    <filter id=\"rshadow\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"4\" flood-color=\"#f97316\" flood-opacity=\".5\"/></filter>\n  </defs>\n  <circle cx=\"28\" cy=\"28\" r=\"20\" fill=\"url(#rball)\" filter=\"url(#rshadow)\"/>\n  <ellipse cx=\"28\" cy=\"40\" rx=\"16\" ry=\"4\" fill=\"rgba(0,0,0,.25)\"/>\n  <line x1=\"8\" y1=\"28\" x2=\"48\" y2=\"28\" stroke=\"#fde68a\" stroke-width=\"1\" stroke-dasharray=\"2,2\" opacity=\".6\"/>\n  <circle cx=\"48\" cy=\"28\" r=\"3\" fill=\"#fde68a\"/><circle cx=\"8\" cy=\"28\" r=\"3\" fill=\"#fde68a\"/>\n  <text x=\"28\" y=\"33\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"11\" font-weight=\"900\" fill=\"#fff\" opacity=\".9\">r</text>\n</svg>", "ion": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"igrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#e9d5ff\"/>\n      <stop offset=\"40%\" stop-color=\"#a78bfa\"/>\n      <stop offset=\"100%\" stop-color=\"#4c1d95\"/>\n    </linearGradient>\n    <filter id=\"ishadow\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"5\" flood-color=\"#7c3aed\" flood-opacity=\".6\"/></filter>\n  </defs>\n  <polygon points=\"28,4 36,22 52,22 40,34 44,50 28,40 12,50 16,34 4,22 20,22\" fill=\"url(#igrad)\" filter=\"url(#ishadow)\"/>\n  <polygon points=\"28,10 34,24 48,24 37,32 41,46 28,38 15,46 19,32 8,24 22,24\" fill=\"rgba(255,255,255,.12)\"/>\n  <text x=\"28\" y=\"32\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#fff\" opacity=\".9\">IE</text>\n</svg>", "radio": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"rgrad\" cx=\"40%\" cy=\"30%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#fca5a5\"/>\n      <stop offset=\"60%\" stop-color=\"#ef4444\"/>\n      <stop offset=\"100%\" stop-color=\"#7f1d1d\"/>\n    </radialGradient>\n    <filter id=\"radshadow\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"5\" flood-color=\"#ef4444\" flood-opacity=\".6\"/></filter>\n  </defs>\n  <circle cx=\"28\" cy=\"28\" r=\"22\" fill=\"url(#rgrad)\" filter=\"url(#radshadow)\"/>\n  <ellipse cx=\"28\" cy=\"42\" rx=\"18\" ry=\"4.5\" fill=\"rgba(0,0,0,.25)\"/>\n  <!-- radioactive 3-blade -->\n  <g transform=\"translate(28,28)\" fill=\"rgba(0,0,0,.7)\">\n    <path d=\"M0,0 L-4,-14 A14,14 0 0,1 4,-14 Z\" transform=\"rotate(0)\"/>\n    <path d=\"M0,0 L-4,-14 A14,14 0 0,1 4,-14 Z\" transform=\"rotate(120)\"/>\n    <path d=\"M0,0 L-4,-14 A14,14 0 0,1 4,-14 Z\" transform=\"rotate(240)\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"rgba(255,255,255,.35)\"/>\n  </g>\n  <circle cx=\"22\" cy=\"22\" r=\"6\" fill=\"rgba(255,255,255,.12)\"/>\n</svg>", "coval": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"c1\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#a7f3d0\"/>\n      <stop offset=\"100%\" stop-color=\"#065f46\"/>\n    </radialGradient>\n    <radialGradient id=\"c2\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#6ee7b7\"/>\n      <stop offset=\"100%\" stop-color=\"#047857\"/>\n    </radialGradient>\n    <filter id=\"cshadow\"><feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"4\" flood-color=\"#34d399\" flood-opacity=\".5\"/></filter>\n  </defs>\n  <!-- bond stick with 3D gradient -->\n  <rect x=\"20\" y=\"25\" width=\"16\" height=\"6\" rx=\"3\" fill=\"#6ee7b7\" opacity=\".9\" filter=\"url(#cshadow)\"/>\n  <rect x=\"20\" y=\"26\" width=\"16\" height=\"2\" rx=\"1\" fill=\"rgba(255,255,255,.35)\"/>\n  <!-- atom left -->\n  <circle cx=\"14\" cy=\"28\" r=\"11\" fill=\"url(#c1)\" filter=\"url(#cshadow)\"/>\n  <circle cx=\"11\" cy=\"23\" r=\"4\" fill=\"rgba(255,255,255,.2)\"/>\n  <text x=\"14\" y=\"32\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#fff\">C</text>\n  <!-- atom right -->\n  <circle cx=\"42\" cy=\"28\" r=\"11\" fill=\"url(#c2)\" filter=\"url(#cshadow)\"/>\n  <circle cx=\"39\" cy=\"23\" r=\"4\" fill=\"rgba(255,255,255,.2)\"/>\n  <text x=\"42\" y=\"32\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#fff\">O</text>\n</svg>", "polar": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"pg-pos-36\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#93c5fd\"/>\n      <stop offset=\"55%\" stop-color=\"#3b82f6\"/>\n      <stop offset=\"100%\" stop-color=\"#1e3a8a\"/>\n    </radialGradient>\n    <radialGradient id=\"pg-neg-36\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#f9a8d4\"/>\n      <stop offset=\"55%\" stop-color=\"#ec4899\"/>\n      <stop offset=\"100%\" stop-color=\"#831843\"/>\n    </radialGradient>\n    <radialGradient id=\"pg-tube-36\" cx=\"50%\" cy=\"0%\" r=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#e879f9\" stop-opacity=\".6\"/>\n      <stop offset=\"100%\" stop-color=\"#7c3aed\" stop-opacity=\".3\"/>\n    </radialGradient>\n    <filter id=\"ps-36\" x=\"-40%\" y=\"-40%\" width=\"180%\" height=\"180%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"4\" flood-color=\"#ec4899\" flood-opacity=\".6\"/>\n    </filter>\n    <filter id=\"ps2-36\" x=\"-40%\" y=\"-40%\" width=\"180%\" height=\"180%\">\n      <feDropShadow dx=\"0\" dy=\"3\" stdDeviation=\"4\" flood-color=\"#3b82f6\" flood-opacity=\".6\"/>\n    </filter>\n  </defs>\n  <!-- bond tube -->\n  <rect x=\"14\" y=\"25.5\" width=\"28\" height=\"5\" rx=\"2.5\" fill=\"url(#pg-tube-36)\"/>\n  <rect x=\"14\" y=\"25.5\" width=\"28\" height=\"2\" rx=\"1\" fill=\"rgba(255,255,255,.2)\"/>\n  <!-- δ+ sphere (blue, left) -->\n  <circle cx=\"12\" cy=\"28\" r=\"13\" fill=\"url(#pg-pos-36)\" filter=\"url(#ps2-36)\"/>\n  <ellipse cx=\"7\" cy=\"21\" rx=\"5\" ry=\"3\" fill=\"rgba(255,255,255,.3)\" transform=\"rotate(-15,7,21)\"/>\n  <text x=\"10\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#fff\">δ</text>\n  <text x=\"21\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#fff\">+</text>\n  <!-- δ- sphere (pink, right) -->\n  <circle cx=\"44\" cy=\"28\" r=\"13\" fill=\"url(#pg-neg-36)\" filter=\"url(#ps-36)\"/>\n  <ellipse cx=\"39\" cy=\"21\" rx=\"5\" ry=\"3\" fill=\"rgba(255,255,255,.3)\" transform=\"rotate(-15,39,21)\"/>\n  <text x=\"42\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#fff\">δ</text>\n  <text x=\"53\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#fff\">−</text>\n  <!-- ground shadow -->\n  <ellipse cx=\"28\" cy=\"51\" rx=\"22\" ry=\"3\" fill=\"rgba(0,0,0,.2)\"/>\n</svg>", "mol": "<svg width=\"36\" height=\"36\" viewBox=\"0 0 56 56\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <radialGradient id=\"m1\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#a5f3fc\"/>\n      <stop offset=\"100%\" stop-color=\"#0e7490\"/>\n    </radialGradient>\n    <radialGradient id=\"m2\" cx=\"35%\" cy=\"30%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#67e8f9\"/>\n      <stop offset=\"100%\" stop-color=\"#0891b2\"/>\n    </radialGradient>\n    <filter id=\"mshadow\"><feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"3\" flood-color=\"#06b6d4\" flood-opacity=\".5\"/></filter>\n  </defs>\n  <!-- bonds -->\n  <line x1=\"28\" y1=\"10\" x2=\"14\" y2=\"30\" stroke=\"#67e8f9\" stroke-width=\"2.5\" opacity=\".8\"/>\n  <line x1=\"28\" y1=\"10\" x2=\"42\" y2=\"30\" stroke=\"#67e8f9\" stroke-width=\"2.5\" opacity=\".8\"/>\n  <line x1=\"14\" y1=\"30\" x2=\"42\" y2=\"30\" stroke=\"#67e8f9\" stroke-width=\"2.5\" opacity=\".8\"/>\n  <line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"46\" stroke=\"#67e8f9\" stroke-width=\"1.5\" opacity=\".5\" stroke-dasharray=\"3,2\"/>\n  <!-- atoms -->\n  <circle cx=\"28\" cy=\"10\" r=\"9\" fill=\"url(#m1)\" filter=\"url(#mshadow)\"/>\n  <circle cx=\"25\" cy=\"7\" r=\"3.5\" fill=\"rgba(255,255,255,.25)\"/>\n  <circle cx=\"14\" cy=\"30\" r=\"8\" fill=\"url(#m2)\" filter=\"url(#mshadow)\"/>\n  <circle cx=\"11\" cy=\"27\" r=\"3\" fill=\"rgba(255,255,255,.25)\"/>\n  <circle cx=\"42\" cy=\"30\" r=\"8\" fill=\"url(#m2)\" filter=\"url(#mshadow)\"/>\n  <circle cx=\"39\" cy=\"27\" r=\"3\" fill=\"rgba(255,255,255,.25)\"/>\n  <circle cx=\"28\" cy=\"46\" r=\"6\" fill=\"url(#m2)\" filter=\"url(#mshadow)\" opacity=\".7\"/>\n</svg>"};
+// צורות תלת־ממד: קובץ לכל פרק (icons/chapters/<id>.webp) ולכל נושא (icons/topics/<id>.webp). יצירה: docs/icons-3d
+const chapterCube = ch => ch.id ? `<img class="chapter-letter" src="icons/chapters/${ch.id}.webp" alt="${ch.num}" width="60" height="60" draggable="false">` : `<span class="chapter-letter">${ch.num}</span>`;
 let currentChapter = null;
 
 function chapterStats(ch){
@@ -5628,7 +5626,7 @@ function renderHub(){
     card.style.animationDelay = (i*0.06)+'s';
     card.onclick = () => openChapter(ch.id);
     card.innerHTML = `
-      <div class="chapter-letter">${ch.num}</div>
+      ${chapterCube(ch)}
       <div class="chapter-body">
         <div class="chapter-title">${ch.title}</div>
         <div class="chapter-meta"><span>${total===1?'נושא <b>אחד</b>':`<b>${total}</b> נושאים`}</span></div>
@@ -5643,7 +5641,7 @@ function openChapter(id){
   currentChapter = id;
   hide('hub-screen'); hide('resources-screen');hide('personal-screen');
   const head = document.getElementById('chapter-head');
-  head.innerHTML = `<div class="chapter-letter" style="--cc:${ch.color}">${ch.num}</div>
+  head.innerHTML = `${chapterCube(ch)}
     <div><div class="chapter-head-title">${ch.title}</div><div class="chapter-head-sub">${ch.desc}</div></div>`;
   document.getElementById('chapter-nav-title').textContent = 'פרק ' + ch.num;
   const list = document.getElementById('topic-list'); list.innerHTML = '';
@@ -5651,14 +5649,13 @@ function openChapter(id){
     const row = document.createElement('div');
     row.className = 'topic-row'; row.style.setProperty('--cc', ch.color);
     row.style.animationDelay = (i*0.05)+'s';
-    const icon = t.icon && TOPIC_ICONS[t.icon] ? TOPIC_ICONS[t.icon] : `<span class="topic-num">${i+1}</span>`;
     const learn = `<a class="tbtn tbtn-learn" href="${DAV_BASE}${t.dav}" target="_blank" rel="noopener">📖 למד</a>`;
     const learn2 = t.dav2 ? `<a class="tbtn tbtn-learn" href="${DAV_BASE}${t.dav2}" target="_blank" rel="noopener">📖 המשך</a>` : '';
     const v3d = (typeof B3_TOPIC!=='undefined'&&B3_TOPIC[t.id]) ? `<button class="tbtn tbtn-3d" onclick="b3dOpen('${B3_TOPIC[t.id]}')">🎬 תלת־ממד</button>` : '';
     const play = t.game
       ? `<button class="tbtn tbtn-play" onclick="enterGame('${t.game}')">▶ תרגל</button>`
       : `<span class="tbtn tbtn-soon">בקרוב</span>`;
-    row.innerHTML = `<div class="topic-icon">${icon}</div>
+    row.innerHTML = `<div class="topic-icon"><img src="icons/topics/${t.id}.webp" alt="" width="60" height="60" draggable="false"><span class="topic-num">${i+1}</span></div>
       <div class="topic-body"><div class="topic-title">${t.title}${t.note?` <span class="fc-tag out" style="margin:0 4px;font-size:9.5px">${t.note}</span>`:''}</div><div class="topic-sub">${t.sub||''}</div></div>
       <div class="topic-actions">${play}${v3d}${learn}${learn2}</div>`;
     list.appendChild(row);
@@ -8117,7 +8114,7 @@ function renderFocus(){
     const ch=CHAPTERS.find(c=>c.id===fc.id)||{num:'',title:fc.id,color:'#94a3b8'};
     const outN=fc.items.reduce((n,it)=>n+[...(it.concepts||[]),...(it.notes||[])].filter(x=>x.tag==='out').length,0);
     const addN=fc.items.reduce((n,it)=>n+[...(it.concepts||[]),...(it.notes||[])].filter(x=>x.tag==='add'||x.tag==='back').length,0);
-    html+=`<div class="fc-ch${i===0?' open':''}" style="--cc:${ch.color}"><div class="fc-ch-head" onclick="this.parentElement.classList.toggle('open')"><span class="chapter-letter" style="--cc:${ch.color}">${ch.num}</span><span>${ch.title}</span>${outN?`<span class="fc-tag out">${outN} ירדו</span>`:''}${addN?`<span class="fc-tag add">${addN} חדש</span>`:''}<span class="lt-arrow">▼</span></div><div class="fc-ch-body">`;
+    html+=`<div class="fc-ch${i===0?' open':''}" style="--cc:${ch.color}"><div class="fc-ch-head" onclick="this.parentElement.classList.toggle('open')">${chapterCube(ch)}<span>${ch.title}</span>${outN?`<span class="fc-tag out">${outN} ירדו</span>`:''}${addN?`<span class="fc-tag add">${addN} חדש</span>`:''}<span class="lt-arrow">▼</span></div><div class="fc-ch-body">`;
     fc.items.forEach(it=>{
       html+=`<div class="fc-topic"><div class="fc-topic-title">${it.topic}</div>`;
       (it.concepts||[]).forEach(c=>{html+=`<div class="fc-item ${c.tag||'base'}"><span class="fc-dot"></span><span class="fc-text">${c.t}${fcTag(c.tag)}</span></div>`;});
@@ -14895,7 +14892,7 @@ document.addEventListener('DOMContentLoaded',()=>{ smRenderResume(); if(aiContex
 // ════════════════════════════════════════════════
 const DY_PHOTO = 'data:image/jpeg;base64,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';
 const DY_AVATAR = 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/><path d="M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z" fill="#0b2a5b" opacity=".55"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z;M0 64 Q12 72 25 64 T50 64 T75 64 T100 64 V100 H0Z;M0 64 Q12 56 25 64 T50 64 T75 64 T100 64 V100 H0Z"/></path><text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">ד״י</text></svg>`);
-let dyHistory=[], dyBusy=false, dyCtxOn=true, dyType='טעות מדעית', DY_LESSONS=[];
+let dyHistory=[], dyBusy=false, dyCtxOn=true, dyType='טעות מדעית', DY_LESSONS=[], DY_DECISIONS=[];
 
 function dyRev(){ try{ return {code:localStorage.getItem('chem_reviewer_code')||'', name:localStorage.getItem('chem_reviewer_name')||''}; }catch(e){ return {code:'',name:''}; } }
 function dyIsReviewer(){ return !!dyRev().code; }
@@ -14916,14 +14913,29 @@ async function dyApi(payload){
   return d;
 }
 
-// לקחים מאושרים – נכנסים להנחיות של כל עוזרי הבינה באפליקציה
+// הזיכרון המצטבר של דפנה ים: dafna-knowledge.json. סבב התיקונים מעדכן אותו אחרי כל הערה שנבדקה.
+// rules – כללים לכל עוזרי הבינה; decisions – מה כבר נבדק והוכרע, לדפנה ים בלבד. בלי שמות של מורים.
+const DY_KNOW_MAX=7000; // תווים, כדי שההנחיה לא תיחתך בשרת
 async function dyLoadLessons(){
-  if(!AI_PROXY_URL) return;
-  try{ const d=await dyApi({action:'lessons'}); DY_LESSONS=Array.isArray(d.lessons)?d.lessons.slice(-40):[]; }catch(e){ DY_LESSONS=[]; }
+  try{ const r=await fetch('dafna-knowledge.json',{cache:'no-cache'}); if(!r.ok) return; const d=await r.json();
+    const ok=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.text==='string'&&x.text.trim());
+    DY_LESSONS=ok(d.rules); DY_DECISIONS=ok(d.decisions); }catch(e){}
+}
+function dyBankNow(){ const e=document.getElementById('gq-screen'); return e&&e.classList.contains('active')?gqBankId:''; }
+// קודם מה ששייך לנושא שעל המסך, אחר כך כללים לכל האפליקציה, ואז השאר. בכל קבוצה החדש קודם.
+function dyPick(list,max){
+  const b=dyBankNow(), rank=x=>{ const k=x.banks||[]; return !k.length?1:k.includes(b)?0:2; };
+  const out=[]; let n=0;
+  for(const x of [...list].reverse().sort((p,q)=>rank(p)-rank(q))){ if(n+x.text.length>max) break; n+=x.text.length; out.push(x.text.trim()); }
+  return out.map((t,i)=>(i+1)+'. '+t).join('\n');
 }
 function dyLessonsBlock(){
-  if(!DY_LESSONS.length) return '';
-  return '\n\nלקחים מתיקוני סוקרת התוכן של האפליקציה (מחייבים – גוברים על כל ידע אחר שלך):\n'+DY_LESSONS.map((l,i)=>(i+1)+'. '+l).join('\n');
+  const t=dyPick(DY_LESSONS,DY_KNOW_MAX);
+  return t?'\n\nלקחים שנלמדו מהערות מורים ונבדקו (לפעול לפיהם, אלא אם לקח סותר עובדה כימית או את תוכנית תשפ"ז):\n'+t:'';
+}
+function dyDecisionsBlock(){
+  const t=dyPick(DY_DECISIONS,3000);
+  return t?'\n\nמה כבר נבדק והוכרע בעקבות הערות קודמות:\n'+t:'';
 }
 
 // הקשר: השאלה שעל המסך עכשיו
@@ -14948,16 +14960,18 @@ function dyContext(){
 }
 function dyCtxText(c){ if(!c) return ''; return `[המקום באפליקציה: ${c.where}${c.id!==''?' | מזהה '+c.id:''}${c.src?' | מקור: '+c.src:''}]\nנוסח: ${c.text}${c.fig?'\nאיור/טבלה: '+c.fig:''}${c.options?'\nאפשרויות:\n'+c.options:''}${c.correct?'\nהתשובה המסומנת כנכונה: '+c.correct:''}${c.explain?'\nהסבר שמוצג לתלמיד: '+c.explain:''}`; }
 
-const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותית שנבנתה באפליקציה "תירגול אינטרקטיבי בכימיה" (כימיה 5 יח"ל, כיתות י'–י"ב, לפי עדכון התכנים של המפמ"ר לתשפ"ז). פיתח אותך נוי נוביק, כדי לסייע באופן אישי לדפנה – מורה לכימיה שסוקרת את האפליקציה – בתיקונים שלה.
-את מדברת עם דפנה עצמה. פני אליה בשמה, בגוף שני נקבה, בעברית, בנימוס ובחום, והעריכי בכנות את העבודה המדויקת שלה – בלי חנופה ובלי מחמאות חוזרות בכל הודעה.
+function dyWho(){ return (dyRev().name||'דפנה').replace(/\s+/g,' ').slice(0,40); }
+const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותית שנבנתה באפליקציה "תירגול אינטרקטיבי בכימיה" (כימיה 5 יח"ל, כיתות י'–י"ב, לפי עדכון התכנים של המפמ"ר לתשפ"ז). פיתח אותך נוי נוביק, כדי לסייע למורים לכימיה שסוקרים את האפליקציה בתיקונים שלהם.
+את מדברת עכשיו עם ${dyWho()}. ${dyWho()==='דפנה'?'פני אליה בשמה, בגוף שני נקבה':'פני בשם הזה, בניסוח שלא מניח מין'}, בעברית, בנימוס ובחום, והעריכי בכנות את העבודה המדויקת – בלי חנופה ובלי מחמאות חוזרות בכל הודעה.
+את לומדת מכל הערה שנבדקה, של כל המורים. לפני שאת עונה, עברי על הלקחים ועל מה שכבר הוכרע, בסוף ההנחיה. אם ההערה כבר מכוסה שם, אמרי זאת והציעי תיקון לפי הלקח. אם ההערה סותרת לקח קיים, אמרי זאת בכבוד, הציגי את שתי העמדות, וכתבי בהצעה שורה "סותר לקח קיים:" עם הלקח. אל תגידי מי המורה שממנו למדת.
 התפקיד שלך בכל תיקון:
-1. להבין בדיוק מה דפנה מצאה (טעות מדעית, תשובה שגויה, הזיה של הבינה שבנתה את התוכן, נושא שלא בתוכנית תשפ"ז, ניסוח, תצוגה או תקלה).
-2. לבדוק את הטענה מול הכימיה ומול תשפ"ז. אם דפנה צודקת – אמרי זאת במפורש. אם משהו לא ברור – שאלי שאלה אחת ממוקדת. אם לדעתך הנוסח המקורי נכון – הסבירי בכבוד ובקצרה למה, והשאירי לה את ההחלטה.
-3. להציע תיקון מוכן ליישום: הנוסח החדש המלא (שאלה / אפשרויות / תשובה נכונה / הסבר), ובשורה נפרדת "לקח כללי:" – כלל אחד קצר שימנע את אותה טעות בכל האפליקציה.
-4. לסיים בבקשה שתלחץ "שמור כתיקון" אם התיקון מקובל עליה.
+1. להבין בדיוק מה נמצא (טעות מדעית, תשובה שגויה, הזיה של הבינה שבנתה את התוכן, נושא שלא בתוכנית תשפ"ז, ניסוח, תצוגה או תקלה).
+2. לבדוק את הטענה מול הכימיה ומול תשפ"ז. אם ההערה נכונה – אמרי זאת במפורש. אם משהו לא ברור – שאלי שאלה אחת ממוקדת. אם לדעתך הנוסח המקורי נכון – הסבירי בכבוד ובקצרה למה, והשאירי למורה את ההחלטה.
+3. להציע תיקון מוכן ליישום: הנוסח החדש המלא (שאלה / אפשרויות / תשובה נכונה / הסבר), ובשורה נפרדת "לקח כללי:" – כלל אחד קצר שימנע את אותה טעות בכל האפליקציה. אם סביר שאותה טעות קיימת גם בשאלות אחרות, הוסיפי שורה "לבדוק גם:" עם הנושאים או סוג השאלות. לפי השורה הזאת סבב התיקונים מחפש במקומות נוספים.
+4. לסיים בבקשה ללחוץ "שמור כתיקון" אם התיקון מקובל.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
-אם ההקשר הוא "ניתוח ציור": דפנה בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
-מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+dyLessonsBlock();
+אם ההקשר הוא "ניתוח ציור": המורה בודק או בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
+מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
 
 function dyEnsureUI(){
   if(document.getElementById('dy-fab')) return;
@@ -15005,7 +15019,7 @@ async function dySend(){
   const inp=document.getElementById('dyInput'); const t=inp.value.trim(); if(!t||dyBusy) return;
   const c=dyCtxOn?dyContext():null;
   const first=!dyHistory.length;
-  const content=(first&&c?dyCtxText(c)+'\n\n':'')+(first?`סוג: ${dyType}\n`:'')+'דפנה: '+t;
+  const content=(first&&c?dyCtxText(c)+'\n\n':'')+(first?`סוג: ${dyType}\n`:'')+'המורה: '+t;
   if(first) dyHistory.ctx=c;
   dyHistory.push({role:'user',content}); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
   dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
@@ -15047,6 +15061,7 @@ function dyLogin(){
 
 // ── עמוד המורה: תיקוני דפנה ים ──
 let dyAdminItems=[];
+function dyUserText(t){ return String(t||'').split(/(?:המורה|דפנה): /).pop(); }
 async function dyAdminOpen(){
   let code=''; try{ code=localStorage.getItem('chem_admin_code')||''; }catch(e){}
   if(!code){ code=(prompt('קוד מורה:')||'').trim(); if(!code) return; }
@@ -15061,18 +15076,17 @@ function dyAdminRender(){
   el.innerHTML=`<button class="dya-copy" onclick="dyAdminCopy()">📋 העתק את כל הפתוחים כמשימה לתיקון</button>`+dyAdminItems.map((it,i)=>`<div class="dya-item s-${it.status}">
     <div class="dya-meta">${new Date(it.ts).toLocaleString('he-IL')} · ${dyEsc(it.reviewer)} · <b>${dyEsc(it.type||'')}</b>${it.ctx?' · '+dyEsc(it.ctx.where)+(it.ctx.id!==''?' #'+dyEsc(it.ctx.id):''):''}</div>
     ${it.text?`<div>${dyEsc(it.text)}</div>`:''}
-    ${(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>`<div class="dya-d">${dyEsc(m.t.split('דפנה: ').pop())}</div>`).join('')}
+    ${(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>`<div class="dya-d">${dyEsc(dyUserText(m.t))}</div>`).join('')}
     ${it.fix?`<div class="dya-fix">✓ מה תוקן: ${dyEsc(it.fix)}</div>`:''}
     ${it.proposal?`<details><summary>הצעת דפנה ים</summary><div class="dya-p">${dyEsc(it.proposal).replace(/\n/g,'<br>')}</div></details>`:''}
     <div class="dya-row"><select onchange="dyAdminSet(${i},this.value)">${Object.entries(S).map(([k,v])=>`<option value="${k}"${it.status===k?' selected':''}>${v}</option>`).join('')}</select>
-    <input placeholder="לקח כללי לכל עוזרי הבינה (נכנס לתוקף כשהסטטוס 'תוקן')" value="${dyEsc(it.lesson||'')}" onchange="dyAdminLesson(${i},this.value)"></div></div>`).join('');
+${it.lesson?`<div class="dya-p">לקח מוצע: ${dyEsc(it.lesson)}</div>`:''}</div></div>`).join('');
 }
 async function dyAdminSet(i,st){ const it=dyAdminItems[i]; it.status=st; await dyAdminSave(it); }
-async function dyAdminLesson(i,v){ const it=dyAdminItems[i]; it.lesson=v.trim(); await dyAdminSave(it); }
 async function dyAdminSave(it){ try{ await dyApi({action:'fb_update',adminCode:localStorage.getItem('chem_admin_code'),id:it.id,status:it.status,lesson:it.lesson||''}); dyAdminRender(); dyLoadLessons(); }catch(e){ alert('שמירה נכשלה: '+e.message); } }
 function dyAdminCopy(){
   const open=dyAdminItems.filter(it=>it.status==='open'||it.status==='doing');
-  const md=open.map((it,k)=>`## ${k+1}. ${it.type||''} – ${it.ctx?it.ctx.where+(it.ctx.id!==''?' #'+it.ctx.id:''):'כללי'}\n${it.ctx?dyCtxText(it.ctx)+'\n':''}${(it.chat||[]).map(m=>(m.r==='user'?'דפנה':'דפנה ים')+': '+m.t.split('דפנה: ').pop()).join('\n')}\n${it.lesson?'לקח: '+it.lesson:''}`).join('\n\n');
+  const md=open.map((it,k)=>`## ${k+1}. ${it.type||''} – ${it.ctx?it.ctx.where+(it.ctx.id!==''?' #'+it.ctx.id:''):'כללי'}\n${it.ctx?dyCtxText(it.ctx)+'\n':''}${(it.chat||[]).map(m=>(m.r==='user'?(it.reviewer||'דפנה'):'דפנה ים')+': '+dyUserText(m.t)).join('\n')}\n${it.lesson?'לקח: '+it.lesson:''}`).join('\n\n');
   const txt='תיקוני תוכן מדפנה (סוקרת) לאפליקציה "תירגול אינטרקטיבי בכימיה" – לבדוק כל אחד ולתקן ב-index.html:\n\n'+md;
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('הועתק ('+open.length+' תיקונים)'),()=>prompt('העתק:',txt));
 }

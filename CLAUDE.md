@@ -26,15 +26,17 @@
 
 מסכים: `show(id)` ו־`hide(id)` מוסיפים ומסירים את המחלקה `active`. מסכי משחק נפתחים ב־`enterGame(g)`; פרקים ב־`openChapter(id)` לפי `CHAPTERS`; חזרה הביתה ב־`goHub()` / `goHubRoot()`. רשימות ההסתרה של המסכים מתחילות ב־`['b3d-screen','radio-screen','mol-screen',...]` – מסך חדש צריך להיכנס אליהן.
 
+צורות תלת־ממד: לכל נושא ב־`CHAPTERS` יש תמונה `icons/topics/<id>.webp`, ולכל פרק קובייה `icons/chapters/<id>.webp` (`chapterCube`). נושא חדש צריך תמונה. התמונות נוצרות ב־Blender מתוך `docs/icons-3d/render.py` (`pip install bpy`), ואז מוקטנות ל־192 פיקסלים ונשמרות כ־webp.
+
 מנוע השאלות: המאגרים ב־`GQ_BANKS` (28 מאגרים, 8 פרקים), ושם `gqStartQuiz`, `gqRender`, `gqCheck(conf)`, `gqNext`. ערבוב בשיטת Fisher–Yates (`shuffle`). מבחנים דיאגנוסטיים: `DIAG`, `diagStart`, `diagItems`/`diagCur`. בגרות בהרכבה: `EXAM_OPEN`, `examCompose`, `EX`. מיקוד: `FOCUS`.
 משחקים נפרדים: `radio`, `mol`, `radius`, `ion`, `coval`, `polar`, `galiq` (גלי־בוט).
 הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש".
 כיווניות: `fixPlain` מבודד נוסחאות ומספרים חתומים בתווי LRI/PDI. נוסחאות כימיות חייבות להישאר משמאל לימין.
 
-בינה מלאכותית: `aiEndpoint`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים המאושרים מתיקוני דפנה ים (`dyLessonsBlock`).
+בינה מלאכותית: `aiEndpoint`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים מהערות המורים (`dyLessonsBlock`), מתוך `dafna-knowledge.json`.
 עוזרים: ד"ר אטום (מורה, עוקב ומציע עזרה), גלי־בוט (התלמיד בונה שאלה בחמישה שלבים).
 
-דפנה ים (מודול `dy*`): סוכנת לסוקרת התוכן דפנה ים, שעושה QA לאפליקציה בהתנדבות. נכנסים בקישור `?r=<קוד>&n=דפנה`. הסוכנת מצרפת את השאלה שעל המסך (`dyContext`), מציעה תיקון ולקח כללי, ושומרת (`fb_add`). התמונה שלה ב־`DY_PHOTO`. כרטיס "תיקונים של דפנה ים" במסך "אזור אישי" (`openPersonal`, כפתור `data-k="me"` בסרגל התחתון) פותח את עמוד המורה (`dyAdminOpen`, דורש קוד מורה).
+דפנה ים (מודול `dy*`): סוכנת לסוקרת התוכן דפנה ים, שעושה QA לאפליקציה בהתנדבות. נכנסים בקישור `?r=<קוד>&n=דפנה`. הסוכנת מצרפת את השאלה שעל המסך (`dyContext`), מציעה תיקון ולקח כללי, ושומרת (`fb_add`). התמונה שלה ב־`DY_PHOTO`. הזיכרון המצטבר שלה הוא `dafna-knowledge.json` (`rules` לכל העוזרים, `decisions` רק לדפנה ים, בלי שמות מורים); סבב התיקונים מעדכן אותו אחרי כל הערה. כרטיס "תיקונים של דפנה ים" במסך "אזור אישי" (`openPersonal`, כפתור `data-k="me"` בסרגל התחתון) פותח את עמוד המורה (`dyAdminOpen`, דורש קוד מורה).
 
 קשרים בתלת־ממד (מודול `b3d*`/`B3_*`): three.js r128 מ־cdnjs, נטען רק כשנכנסים (`b3dLoadLib`). סצנות ב־`B3_SCENES`: octet, ionic, covalent (H2/O2/N2), metallic, lewis, vsepr (CH4/NH3/H2O/CO2/BF3), polar (HCl/H2O/CO2), hbond, vdw. מולקולות ב־`B3_MOLS` (נבנות ב־`b3InitMols`). כפתור "🎬 תלת־ממד" ליד נושאים לפי `B3_TOPIC`.
 
