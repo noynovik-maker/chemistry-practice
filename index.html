@@ -2306,7 +2306,7 @@ body.dy-on #dy-fab{display:flex}
     </div>
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="radProgress" style="width:0%"></div></div>
-      <div class="progress-label" id="radProgressLbl">0/30</div>
+      <div class="progress-label" id="radProgressLbl">0/20</div>
     </div>
     <div class="legend-toggle" id="radLegendToggle" onclick="toggleRadiusLegend()">
       <span>📐 מקרא רדיוס – לחץ לפתיחה</span><span class="lt-arrow">▼</span>
@@ -2567,7 +2567,7 @@ body.dy-on #dy-fab{display:flex}
     </div>
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="ionProgress" style="width:0%"></div></div>
-      <div class="progress-label" id="ionProgressLbl">0/30</div>
+      <div class="progress-label" id="ionProgressLbl">0/20</div>
     </div>
     <div class="legend-toggle" id="ionLegendToggle" onclick="toggleIonLegend()">
       <span>⚡ מקרא – לחץ לפתיחה</span><span class="lt-arrow">▼</span>
@@ -2828,7 +2828,7 @@ body.dy-on #dy-fab{display:flex}
     </div>
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="covalProgress" style="width:0%"></div></div>
-      <div class="progress-label" id="covalProgressLbl">0/30</div>
+      <div class="progress-label" id="covalProgressLbl">0/20</div>
     </div>
     <div class="legend-toggle" id="covalLegendToggle" onclick="toggleCovalLegend()">
       <span>🔗 מקרא קשר קוולנטי – לחץ לפתיחה</span><span class="lt-arrow">▼</span>
@@ -3079,7 +3079,7 @@ body.dy-on #dy-fab{display:flex}
     </div>
     <div class="progress-wrap">
       <div class="progress-bar"><div class="progress-fill" id="polarProgress" style="width:0%"></div></div>
-      <div class="progress-label" id="polarProgressLbl">0/30</div>
+      <div class="progress-label" id="polarProgressLbl">0/20</div>
     </div>
     <div class="legend-toggle" id="polarLegendToggle" onclick="togglePolarLegend()">
       <span>δ± מקרא קוטביות וחוזק קשר – לחץ לפתיחה</span><span class="lt-arrow">▼</span>
@@ -3242,6 +3242,7 @@ function goHub(){
 // SHARED UTILS
 // ════════════════════════════════════════════════
 // ערבוב אחיד (Fisher–Yates). sort(()=>Math.random()-.5) מוטה: התשובה הנכונה נשארה לרוב במקום 1 או 4
+function qPlain(t){return String(t||'').replace(/<br\s*\/?>/g,'\n').replace(/<\/?[a-z][^>]*>/gi,'');}
 function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 // ── ערבוב סדר התשובות בשאלה, כולל עדכון הפניות לאותיות (א–ה) בהסבר ובמלכודות ──
 // מחזיר עותק של השאלה; השאלה המקורית אינה משתנה. noShuffle:true בשאלה מבטל ערבוב.
@@ -3349,7 +3350,7 @@ const RQUESTIONS=[
 let rMode='all',rQs=[],rCur=0,rScoreVal=0,rAnswers=[],rDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 function rSelectMode(el,m){rMode=m;document.querySelectorAll('#radio-start .mode-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
 function rStartQuiz(){
-  rQs=shuffle(rMode==='all'?RQUESTIONS:RQUESTIONS.filter(q=>q.difficulty===rMode)).map(qShuffle);
+  rQs=drawBalanced(RQUESTIONS.filter(q=>!q.out&&(rMode==='all'||q.difficulty===rMode)),GAME_ROUND).map(qShuffle);
   rCur=0;rScoreVal=0;rAnswers=[];rDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('radio-start');show('radio-quiz');
   rRender();
@@ -3362,8 +3363,8 @@ function rRender(){
   const badge=document.getElementById('rDiffBadge');
   badge.textContent={easy:'🟢 קל',medium:'🟡 בינוני',hard:'🔴 קשה'}[q.difficulty];
   badge.className='diff-badge '+q.difficulty;
-  document.getElementById('rQText').textContent=q.text;
-  currentQuestion={text:q.text,game:'רדיואקטיביות',num:rCur+1,total:rQs.length};
+  document.getElementById('rQText').innerHTML=q.text;
+  currentQuestion={text:qPlain(q.text),game:'רדיואקטיביות',num:rCur+1,total:rQs.length};
   document.getElementById('rMultiHint').style.display=q.multi?'flex':'none';
   const c=document.getElementById('rOptions');c.innerHTML='';
   const L=['א','ב','ג','ד','ה','ו'];
@@ -4069,7 +4070,7 @@ let radQs=[],radCur=0,radScoreVal=0,radRightV=0,radWrongV=0,radStreakV=0,radAnsw
 let radDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
 function radStartQuiz(){
-  radQs=shuffle(RADIUS_QUESTIONS).map(qShuffle);
+  radQs=drawBalanced(RADIUS_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   radCur=0;radScoreVal=0;radRightV=0;radWrongV=0;radStreakV=0;radAnswers=[];
   radDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('rad-start');show('rad-quiz');
@@ -4083,8 +4084,8 @@ function radRender(){
   const badge=document.getElementById('radDiffBadge');
   badge.textContent={easy:'🟢 קל',medium:'🟡 בינוני',hard:'🔴 קשה'}[q.difficulty];
   badge.className='diff-badge '+q.difficulty;
-  document.getElementById('radQText').textContent=q.text;
-  currentQuestion={text:q.text,game:'רדיוס אטומי ויוני',num:radCur+1,total:radQs.length};
+  document.getElementById('radQText').innerHTML=q.text;
+  currentQuestion={text:qPlain(q.text),game:'רדיוס אטומי ויוני',num:radCur+1,total:radQs.length};
   document.getElementById('radMultiHint').style.display=q.multi?'flex':'none';
   const c=document.getElementById('radOptions');c.innerHTML='';
   const L=['א','ב','ג','ד','ה'];
@@ -4209,7 +4210,7 @@ let ionQs=[],ionCur=0,ionScoreVal=0,ionAnswers=[];
 let ionDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
 function ionStartQuiz(){
-  ionQs=shuffle(ION_QUESTIONS).map(qShuffle);
+  ionQs=drawBalanced(ION_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   ionCur=0;ionScoreVal=0;ionAnswers=[];
   ionDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('ion-start');show('ion-quiz');
@@ -4223,8 +4224,8 @@ function ionRender(){
   const badge=document.getElementById('ionDiffBadge');
   badge.textContent={easy:'🟢 קל',medium:'🟡 בינוני',hard:'🔴 קשה'}[q.difficulty];
   badge.className='diff-badge '+q.difficulty;
-  document.getElementById('ionQText').textContent=q.text;
-  currentQuestion={text:q.text,game:'אנרגיית יינון וזיקה אלקטרונית',num:ionCur+1,total:ionQs.length};
+  document.getElementById('ionQText').innerHTML=q.text;
+  currentQuestion={text:qPlain(q.text),game:'אנרגיית יינון וזיקה אלקטרונית',num:ionCur+1,total:ionQs.length};
   document.getElementById('ionMultiHint').style.display=q.multi?'flex':'none';
   const c=document.getElementById('ionOptions');c.innerHTML='';
   const L=['א','ב','ג','ד','ה'];
@@ -4658,7 +4659,7 @@ let covalQs=[],covalCur=0,covalScoreVal=0,covalAnswers=[];
 let covalDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
 function covalStartQuiz(){
-  covalQs=shuffle(COVAL_QUESTIONS).map(qShuffle);
+  covalQs=drawBalanced(COVAL_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   covalCur=0;covalScoreVal=0;covalAnswers=[];
   covalDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('coval-start');show('coval-quiz');covalRender();
@@ -4672,8 +4673,8 @@ function covalRender(){
   const badge=document.getElementById('covalDiffBadge');
   badge.textContent={easy:'🟢 קל',medium:'🟡 בינוני',hard:'🔴 קשה'}[q.difficulty];
   badge.className='diff-badge '+q.difficulty;
-  document.getElementById('covalQText').textContent=q.text;
-  currentQuestion={text:q.text,game:'הקשר הקוולנטי',num:covalCur+1,total:covalQs.length};
+  document.getElementById('covalQText').innerHTML=q.text;
+  currentQuestion={text:qPlain(q.text),game:'הקשר הקוולנטי',num:covalCur+1,total:covalQs.length};
   const lewisDiv=document.getElementById('covalLewisDiagram');
   if(q.lewis){lewisDiv.style.display='block';lewisDiv.innerHTML=q.lewis;}
   else{lewisDiv.style.display='none';lewisDiv.innerHTML='';}
@@ -4825,7 +4826,7 @@ let polarQs=[],polarCur=0,polarScoreVal=0,polarAnswers=[];
 let polarDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
 function polarStartQuiz(){
-  polarQs=shuffle(POLAR_QUESTIONS).map(qShuffle);
+  polarQs=drawBalanced(POLAR_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   polarCur=0;polarScoreVal=0;polarAnswers=[];
   polarDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('polar-start');show('polar-quiz');polarRender();
@@ -4839,8 +4840,8 @@ function polarRender(){
   const badge=document.getElementById('polarDiffBadge');
   badge.textContent={easy:'🟢 קל',medium:'🟡 בינוני',hard:'🔴 קשה'}[q.difficulty];
   badge.className='diff-badge '+q.difficulty;
-  document.getElementById('polarQText').textContent=q.text;
-  currentQuestion={text:q.text,game:'קוטביות וחוזק הקשר',num:polarCur+1,total:polarQs.length};
+  document.getElementById('polarQText').innerHTML=q.text;
+  currentQuestion={text:qPlain(q.text),game:'קוטביות וחוזק הקשר',num:polarCur+1,total:polarQs.length};
   document.getElementById('polarMultiHint').style.display=q.multi?'flex':'none';
   const c=document.getElementById('polarOptions');c.innerHTML='';
   const L=['א','ב','ג','ד'];
@@ -5735,19 +5736,21 @@ function gqOpen(bankId){
   AI_QUICK_BTNS['gq'] = b.aiQuick || ['לא הבנתי את השאלה','תן לי רמז','הסבר את המושג'];
   initAI('gq');
 }
+// הגרלת סבב מאוזן מתוך מאגר: 35% קל, 40% בינוני, 25% קשה. מה שחסר ברמה אחת מושלם מהאחרות.
+function drawBalanced(pool,n){
+  const all=shuffle(pool); if(!n||all.length<=n) return all;
+  const want={easy:Math.round(n*0.35),medium:Math.round(n*0.4)}; want.hard=n-want.easy-want.medium;
+  const pick=[];
+  for(const d of ['easy','medium','hard']) pick.push(...all.filter(q=>q.difficulty===d).slice(0,want[d]));
+  const rest=all.filter(q=>!pick.includes(q));
+  return shuffle([...pick,...rest.slice(0,Math.max(0,n-pick.length))]);
+}
+const GAME_ROUND=20;   // שאלות בסבב במשחקים הנפרדים (רדיואקטיביות, רדיוס, יינון, קוולנטי, קוטביות)
 function gqStartQuiz(){
   const b = gqBank;
   atomResetTrack();
   const pool=b.questions.filter(q=>!q.out); // q.out – נושא שלא נלמד השנה (נשמר בקוד, לא מוצג)
-  gqQs = b.order==='fixed' ? [...pool] : shuffle(pool);
-  if(b.perSession && gqQs.length>b.perSession && b.order!=='fixed'){ // draw a balanced subset per run
-    const want={easy:Math.round(b.perSession*0.35),medium:Math.round(b.perSession*0.4)};
-    want.hard=b.perSession-want.easy-want.medium;
-    const pick=[];
-    for(const d of ['easy','medium','hard']){ pick.push(...gqQs.filter(q=>q.difficulty===d).slice(0,want[d])); }
-    const rest=gqQs.filter(q=>!pick.includes(q));
-    gqQs=shuffle([...pick, ...rest.slice(0,Math.max(0,b.perSession-pick.length))]);
-  }
+  gqQs = b.order==='fixed' ? [...pool] : drawBalanced(pool,b.perSession);
   if(b.easyFirst){ // 3 easy questions first as warm-up
     const e = gqQs.filter(q=>q.difficulty==='easy').slice(0,3);
     gqQs = [...e, ...gqQs.filter(q=>!e.includes(q))];
@@ -6083,6 +6086,7 @@ function fbRun(){
 // ════ QUESTION BANKS ════
 // ───────── BANK: קבוצות פונקציונליות ואיזומרים ─────────
 GQ_BANKS['func'] = {
+  perSession: 20,
   title: 'תרכובות פחמן, קבוצות פונקציונליות ואיזומרים',
   desc: 'זיהוי קבוצות פונקציונליות לפי נוסחת מבנה, נוסחה מולקולרית ואיזומרים – בסגנון שאלון 37381',
   color: '#10b981', color2: '#6ee7b7',
@@ -15762,6 +15766,8 @@ function m3PolarReveal(q){
 }
 
 </script>
+<!-- מאגר השאלות הנוסף: נטען אחרי המאגרים שבקובץ הזה ומצטרף אליהם. אם הטעינה נכשלת, האפליקציה עובדת עם המאגר הבסיסי -->
+<script src="questions-extra.js?v=1"></script>
 
 <script>
 // ═══════════ תיקון כיווניות (RTL) – חיצים, סימני מינוס ומטענים ═══════════
