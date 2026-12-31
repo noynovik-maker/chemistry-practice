@@ -1176,7 +1176,12 @@ body.dy-on #dy-fab{display:flex}
 .dy-row textarea{flex:1;border-radius:10px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:8px;font-family:inherit;font-size:.9rem;resize:none}
 #dySend{width:44px;border-radius:10px;border:none;background:#0891b2;color:#fff;font-size:1.1rem;cursor:pointer}
 .dy-acts{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}.dy-acts button:disabled{opacity:.4}
-.dy-mine{border-top:1px solid rgba(255,255,255,.1);padding-top:5px;margin-top:5px;font-size:.82rem}.dy-mine-q{opacity:.7}.dy-mine-fix{color:#86efac}
+.dy-mine{border-top:1px solid rgba(255,255,255,.1);padding-top:5px;margin-top:5px;font-size:.82rem}.dy-mine-q{opacity:.7}.dy-mine-fix{color:#86efac}.dy-mine-ask{color:#fde68a}
+.dy-up{display:flex;flex-direction:column;gap:8px}.dy-up label{font-size:.86rem}.dy-up .dy-up-ok{display:flex;gap:6px;align-items:flex-start}
+.dy-up select,.dy-up textarea{width:100%;box-sizing:border-box;margin-top:3px;border-radius:10px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:8px;font-family:inherit;font-size:.88rem;resize:none}
+.dy-up button{border-radius:10px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.14);color:inherit;padding:8px 10px;font-family:inherit;font-weight:700;cursor:pointer}.dy-up button:disabled{opacity:.4}
+.dy-up-f{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:4px 8px}.dy-up-f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dy-up .dy-up-f button{border:none;background:none;padding:0 4px}
+.dy-up-err{color:#fca5a5;font-size:.84rem}
 #dy-admin{position:fixed;inset:0;z-index:9700;background:rgba(5,5,20,.8);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;direction:rtl}
 .dya-box{background:var(--panel,#12122a);color:var(--text,#fff);border:1px solid var(--border,#333);border-radius:16px;padding:14px;width:100%;max-width:720px}
 .dya-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.dya-top button{background:none;border:none;color:inherit;font-size:1.2rem;cursor:pointer}
@@ -14748,12 +14753,12 @@ function drawLeft(){
   const s=document.getElementById('dwSend'); if(s) s.disabled=!DW.img||left<=0||DW.busy;
 }
 // הקטנה בטלפון: הצלע הארוכה עד 1280 פיקסלים, JPEG, ובדרך כלל פחות מ־400KB
-function drawPrep(file){
+function drawPrep(file,side=DRAW_MAX_SIDE){
   return new Promise((res,rej)=>{
     if(!file||!/^image\//.test(file.type||'image/')) return rej(new Error('זה לא קובץ תמונה.'));
     const url=URL.createObjectURL(file), img=new Image();
     img.onload=()=>{
-      const k=Math.min(1,DRAW_MAX_SIDE/Math.max(img.naturalWidth,img.naturalHeight));
+      const k=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight));
       const w=Math.max(1,Math.round(img.naturalWidth*k)), h=Math.max(1,Math.round(img.naturalHeight*k));
       const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d');
       x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
@@ -14971,7 +14976,7 @@ const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותי
 4. לסיים בבקשה ללחוץ "שמור כתיקון" אם התיקון מקובל.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
 אם ההקשר הוא "ניתוח ציור": המורה בודק או בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
-מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
+מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+(DY_UP.on?'\nאם רוצים להעביר לך דף עבודה, מבחן או תשובות: הפני לכפתור "📎 העלאת עבודה" שבתחתית החלון. קובץ שהועלה לא נראה לך בשיחה הזאת, והוא נבדק אחר כך: אל תגידי שקראת אותו.':'')+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
 
 function dyEnsureUI(){
   if(document.getElementById('dy-fab')) return;
@@ -14983,7 +14988,7 @@ function dyEnsureUI(){
    <div class="dy-ctx" id="dyCtx"></div>
    <div class="dy-types" id="dyTypes"></div>
    <div class="dy-row"><textarea id="dyInput" rows="2" placeholder="מה מצאת? (טעות, הזיה, ניסוח, נושא שלא בתוכנית…)"></textarea><button id="dySend" onclick="dySend()">➤</button></div>
-   <div class="dy-acts"><button id="dySave" onclick="dySave()" disabled>💾 שמור כתיקון</button><button onclick="dyNew()">תיקון חדש</button><button onclick="dyMine()">📋 התיקונים שלי</button></div>`;
+   <div class="dy-acts"><button id="dySave" onclick="dySave()" disabled>💾 שמור כתיקון</button><button onclick="dyNew()">תיקון חדש</button><button onclick="dyMine()">📋 התיקונים שלי</button><button id="dyUpBtn" onclick="dyUpForm()" style="display:none">📎 העלאת עבודה</button></div>`;
   document.body.appendChild(p);
   const types=['טעות מדעית','תשובה שגויה','הזיה של הבינה','לא בתוכנית תשפ"ז','ניסוח','תצוגה / תקלה','רעיון פדגוגי'];
   document.getElementById('dyTypes').innerHTML=types.map(t=>`<button class="dy-chip${t===dyType?' on':''}" onclick="dySetType(this,'${t.replace(/"/g,'&quot;')}')">${t}</button>`).join('');
@@ -15012,7 +15017,7 @@ async function dyConsent(){
     dyMsg('תודה, '+dyEsc(dyRev().name||'דפנה')+'. העברתי לנוי.','bot'); }
   catch(e){ dyMsg('⚠️ לא הצלחתי לשלוח: '+dyEsc(e.message),'bot'); }
 }
-function dyOpen(){ dyEnsureUI(); document.getElementById('dy-panel').classList.add('open'); dyRenderCtx(); if(!document.getElementById('dyMsgs').children.length) dyGreeting(); }
+function dyOpen(){ dyEnsureUI(); document.getElementById('dy-panel').classList.add('open'); dyRenderCtx(); if(!document.getElementById('dyMsgs').children.length) dyGreeting(); dyUpProbe(); }
 function dyClose(){ const p=document.getElementById('dy-panel'); if(p) p.classList.remove('open'); }
 function dyNew(){ dyHistory=[]; document.getElementById('dyMsgs').innerHTML=''; document.getElementById('dySave').disabled=true; dyRenderCtx(); dyMsg('תיקון חדש – מה מצאת?','bot'); }
 async function dySend(){
@@ -15042,13 +15047,93 @@ async function dySave(){
   catch(e){ dyMsg('⚠️ השמירה נכשלה: '+dyEsc(e.message)+'. אפשר לנסות שוב.','bot'); b.disabled=false; b.textContent='💾 שמור כתיקון'; }
 }
 
-const DY_ST={'open':'ייכנס תוך שעה','doing':'בטיפול','fixed':'תוקן','rejected':'לא שונה – ההסבר כאן'};
+const DY_ST={'open':'ייכנס תוך שעה','doing':'בטיפול','fixed':'תוקן','rejected':'לא שונה – ההסבר כאן','ask':'מחכה לתשובה שלך'};
 async function dyMine(){
   const w=dyMsg('טוענת את התיקונים שלך…','bot dy-wait');
-  try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code}); w.classList.remove('dy-wait');
+  try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code,reviewerName:dyRev().name}); w.classList.remove('dy-wait');
     const it=d.items||[]; if(!it.length){ w.textContent='עדיין אין תיקונים שמורים.'; return; }
-    w.innerHTML='<b>התיקונים שלך</b>'+it.map(x=>`<div class="dy-mine s-${x.status}"><div>${new Date(x.ts).toLocaleDateString('he-IL')} · ${dyEsc(x.type||'')} · <b>${dyEsc(DY_ST[x.status]||x.status)}</b></div>${x.q?`<div class="dy-mine-q">${dyEsc(x.q)}</div>`:''}${x.fix?`<div class="dy-mine-fix">✓ ${dyEsc(x.fix)}</div>`:''}</div>`).join('');
+    w.innerHTML='<b>התיקונים שלך</b>'+it.map(x=>`<div class="dy-mine s-${x.status}"><div>${new Date(x.ts).toLocaleDateString('he-IL')} · ${dyEsc(x.type||'')} · <b>${dyEsc(x.type===DY_UP_TYPE&&x.status==='open'?'התקבל, בתור לבדיקה':DY_ST[x.status]||x.status)}</b></div>${x.q?`<div class="dy-mine-q">${dyEsc(x.q)}</div>`:''}${x.fix?`<div class="${x.status==='ask'?'dy-mine-ask':'dy-mine-fix'}">${x.status==='ask'?'❓':'✓'} ${dyEsc(x.fix).replace(/\n/g,'<br>')}</div>`:''}${x.status==='ask'&&x.mine?dyAskBox(x):''}</div>`).join('');
   }catch(e){ w.classList.remove('dy-wait'); w.textContent='⚠️ '+e.message; }
+}
+
+// ── העלאת עבודות של מורים ──
+// הקובץ נשלח בחלקים קטנים לשרת, ונשמר רק במאגר הפרטי. הכפתור מופיע רק כשהשרת תומך (up_info).
+const DY_UP_TYPE='חומר מהמורה', DY_UP_MAX=12*1048576, DY_UP_FILES=8, DY_UP_PART=900000; // בתים לחלק; מתחלק ב־3 כדי שכל חלק יקודד לבד
+const DY_UP_EXT=['pdf','docx','doc','pptx','jpg','jpeg','png','webp','heic','heif'];
+const DY_UP={on:false,probed:false,files:[],busy:false};
+async function dyUpProbe(){
+  if(DY_UP.probed||!dyRev().code) return; DY_UP.probed=true;
+  try{ const d=await dyApi({action:'up_info',reviewerCode:dyRev().code}); DY_UP.on=!!d.on; }catch(e){ if(!/unknown action|REVIEWER_CODE/.test(e.message)) DY_UP.probed=false; return; }
+  if(!DY_UP.on) return;
+  const b=document.getElementById('dyUpBtn'); if(b) b.style.display='';
+  try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code,reviewerName:dyRev().name});
+    const n=(d.items||[]).filter(x=>x.status==='ask'&&x.mine).length;
+    if(n) dyMsg(`יש לי ${n===1?'שאלה אליך':n+' שאלות אליך'} על חומר שהעלית.<div class="dy-up" style="margin-top:6px"><button onclick="dyMine()">לראות ולענות</button></div>`,'bot'); }catch(e){}
+}
+function dyUpForm(){
+  if(DY_UP.busy) return;
+  const old=document.getElementById('dyUpForm'); if(old) old.closest('.dy-msg').remove();
+  DY_UP.files=[];
+  dyMsg(`<div class="dy-up" id="dyUpForm"><div><b>העלאת דף עבודה או מבחן, עם התשובות</b><br>PDF, Word, מצגת או צילום. עד ${DY_UP_FILES} קבצים, 12MB יחד. אפשר לצרף את התשובות כקובץ נפרד.</div>
+    <input type="file" id="dyUpInp" multiple accept=".pdf,.doc,.docx,.pptx,image/*" style="display:none" onchange="dyUpPick(this)">
+    <button id="dyUpAdd" onclick="document.getElementById('dyUpInp').click()">בחירת קבצים</button><div id="dyUpList" class="dy-up"></div>
+    <label>מאיפה החומר?<select id="dyUpSrc" onchange="dyUpState()"><option value="">לבחור…</option><option>כתבתי בעצמי</option><option>מבחן בגרות</option><option>ספר, אתר או מורה אחר</option><option>לא ידוע</option></select></label>
+    <label>הערות (לא חובה)<textarea id="dyUpNote" rows="2" maxlength="1500" placeholder="נושא, כיתה, איפה התשובות…"></textarea></label>
+    <label class="dy-up-ok"><input type="checkbox" id="dyUpOk" onchange="dyUpState()"> אין בקבצים שמות, ציונים או פרטים של תלמידים</label>
+    <div class="dy-up-err" id="dyUpErr"></div><button id="dyUpGo" onclick="dyUpSend()" disabled>שליחה לדפנה ים</button></div>`,'bot');
+}
+const dyUpExt=n=>(String(n).match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'';
+async function dyUpPick(inp){
+  const list=[...inp.files], errs=[]; inp.value='';
+  for(const f of list){
+    const ext=dyUpExt(f.name), pic=/^image\//.test(f.type)||/^(jpe?g|png|webp|hei[cf])$/.test(ext);
+    if(!DY_UP_EXT.includes(ext)&&!pic){ errs.push(f.name+': סוג קובץ שלא נתמך. אפשר לשמור כ-PDF.'); continue; }
+    if(!f.size){ errs.push(f.name+': הקובץ ריק.'); continue; }
+    if(DY_UP.files.length>=DY_UP_FILES){ errs.push('אפשר עד '+DY_UP_FILES+' קבצים בכל פעם.'); break; }
+    try{
+      let blob=f, name=f.name, e=ext;
+      if(pic){ const p=await drawPrep(f,2000); blob=await (await fetch(p.url)).blob(); e='jpg'; name=name.replace(/\.[^.]+$/,'')+'.jpg'; } // הקטנה, וגם הסרת מיקום ופרטי צילום
+      if(DY_UP.files.reduce((s,x)=>s+x.blob.size,0)+blob.size>DY_UP_MAX){ errs.push(f.name+': יחד זה יותר מ-12MB. אפשר לשלוח בכמה פעמים.'); continue; }
+      DY_UP.files.push({name,ext:e,blob});
+    }catch(x){ errs.push(f.name+': '+x.message); }
+  }
+  dyUpList(); const er=document.getElementById('dyUpErr'); if(er) er.textContent=errs.join(' ');
+}
+function dyUpList(){
+  const el=document.getElementById('dyUpList'); if(!el) return;
+  el.innerHTML=DY_UP.files.map((f,i)=>`<div class="dy-up-f"><span dir="auto">${dyEsc(f.name)}</span><button aria-label="הסרה" onclick="DY_UP.files.splice(${i},1);dyUpList()">✕</button></div>`).join(''); dyUpState();
+}
+function dyUpState(){ const g=document.getElementById('dyUpGo'); if(g) g.disabled=DY_UP.busy||!DY_UP.files.length||!document.getElementById('dyUpSrc').value||!document.getElementById('dyUpOk').checked; }
+function dyUpB64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]||''); r.onerror=()=>rej(new Error('קריאת הקובץ נכשלה')); r.readAsDataURL(blob); }); }
+async function dyUpTry(payload){ // ניסיון חוזר לחיבור חלש; חלק שכבר נשמר לא נשמר פעמיים
+  for(let i=0;;i++){ try{ return await dyApi({reviewerCode:dyRev().code,reviewerName:dyRev().name,...payload}); }catch(e){ if(i>=2||/REVIEWER_CODE|UP_(BAD|LIMIT|OFF)/.test(e.message)) throw e; await new Promise(r=>setTimeout(r,800*(i+1))); } }
+}
+async function dyUpSend(){
+  const go=document.getElementById('dyUpGo'); if(DY_UP.busy||!go||go.disabled) return;
+  const form=document.getElementById('dyUpForm'), er=document.getElementById('dyUpErr'), files=[...DY_UP.files], src=document.getElementById('dyUpSrc').value, note=document.getElementById('dyUpNote').value.trim();
+  DY_UP.busy=true; er.textContent=''; form.querySelectorAll('button,select,textarea,input').forEach(x=>x.disabled=true);
+  const total=files.reduce((s,f)=>s+Math.ceil(f.blob.size/DY_UP_PART),0); let done=0;
+  try{
+    go.textContent='שולחת… 0%';
+    const {id}=await dyUpTry({action:'up_start'}), meta=[];
+    for(let n=0;n<files.length;n++){ const f=files[n], parts=Math.ceil(f.blob.size/DY_UP_PART);
+      for(let p=0;p<parts;p++){ await dyUpTry({action:'up_part',id,file:n+1,ext:f.ext,part:p+1,data:await dyUpB64(f.blob.slice(p*DY_UP_PART,(p+1)*DY_UP_PART))}); go.textContent='שולחת… '+Math.round(++done/total*100)+'%'; }
+      meta.push({name:f.name,ext:f.ext,parts,size:f.blob.size}); }
+    await dyUpTry({action:'up_done',id,files:meta,source:src,note});
+    form.closest('.dy-msg').remove(); DY_UP.files=[];
+    dyMsg(`✓ ${files.length===1?'הקובץ התקבל':'הקבצים התקבלו ('+files.length+')'}. ד"ר אטום ואני נפתור כל שאלה, כל אחד בנפרד, ונשווה לתשובות שלך. שאלה ששלושתנו מסכימים עליה תיכנס לאפליקציה. אם תהיה אי־הסכמה, השאלה תחכה, ואשאל אותך כאן. אפשר לעקוב ב"התיקונים שלי".`,'bot');
+  }catch(e){
+    form.querySelectorAll('button,select,textarea,input').forEach(x=>x.disabled=false); go.textContent='שליחה לדפנה ים';
+    er.textContent='השליחה נכשלה: '+e.message.replace(/^UP_\w+: /,'')+' הקבצים עדיין כאן, ואפשר לנסות שוב.';
+  }
+  DY_UP.busy=false; dyUpState();
+}
+// תשובה של המורה לשאלה של דפנה ים על חומר שהועלה – נשמרת כפריט רגיל שמפנה למקור
+function dyAskBox(x){ const id=String(x.id).replace(/\W/g,''); return `<div class="dy-up" style="margin-top:6px"><textarea rows="2" maxlength="1900" placeholder="התשובה שלך"></textarea><button onclick="dyAnswer(this,'${id}')">שליחת התשובה</button></div>`; }
+async function dyAnswer(b,id){
+  const box=b.parentNode, t=box.querySelector('textarea').value.trim(); if(!t) return; b.disabled=true;
+  try{ await dyApi({action:'fb_add',reviewerCode:dyRev().code,reviewerName:dyRev().name,item:{type:'תשובה על חומר',text:t,ctx:{where:DY_UP_TYPE,id,text:t.slice(0,80)},chat:[]}}); box.textContent='✓ התשובה התקבלה.'; }
+  catch(e){ b.disabled=false; dyMsg('⚠️ לא נשלח: '+dyEsc(e.message),'bot'); }
 }
 
 // כניסת סוקרת ידנית (מהאזור האישי)
@@ -15077,7 +15162,7 @@ function dyAdminRender(){
     <div class="dya-meta">${new Date(it.ts).toLocaleString('he-IL')} · ${dyEsc(it.reviewer)} · <b>${dyEsc(it.type||'')}</b>${it.ctx?' · '+dyEsc(it.ctx.where)+(it.ctx.id!==''?' #'+dyEsc(it.ctx.id):''):''}</div>
     ${it.text?`<div>${dyEsc(it.text)}</div>`:''}
     ${(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>`<div class="dya-d">${dyEsc(dyUserText(m.t))}</div>`).join('')}
-    ${it.fix?`<div class="dya-fix">✓ מה תוקן: ${dyEsc(it.fix)}</div>`:''}
+    ${it.fix?`<div class="dya-fix">${it.status==='ask'?'❓ השאלה למורה: ':'✓ מה תוקן: '}${dyEsc(it.fix)}</div>`:''}
     ${it.proposal?`<details><summary>הצעת דפנה ים</summary><div class="dya-p">${dyEsc(it.proposal).replace(/\n/g,'<br>')}</div></details>`:''}
     <div class="dya-row"><select onchange="dyAdminSet(${i},this.value)">${Object.entries(S).map(([k,v])=>`<option value="${k}"${it.status===k?' selected':''}>${v}</option>`).join('')}</select>
 ${it.lesson?`<div class="dya-p">לקח מוצע: ${dyEsc(it.lesson)}</div>`:''}</div></div>`).join('');
