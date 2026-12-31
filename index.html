@@ -15071,7 +15071,11 @@ async function dyUpProbe(){
   if(!DY_UP.on) return;
   const b=document.getElementById('dyUpBtn'); if(b) b.style.display='';
   try{ const d=await dyApi({action:'fb_mine',reviewerCode:dyRev().code,reviewerName:dyRev().name});
-    const n=(d.items||[]).filter(x=>x.status==='ask'&&x.mine).length;
+    const mine=(d.items||[]).filter(x=>x.mine&&x.type===DY_UP_TYPE); let seen={}; try{ seen=JSON.parse(localStorage.getItem('dy_up_seen')||'{}'); }catch(e){}
+    // תוצאה של חומר שהעלית: מוצגת פעם אחת, ואחר כך נשארת ב"התיקונים שלי"
+    mine.filter(x=>(x.status==='fixed'||x.status==='rejected')&&x.fix&&seen[x.id]!==x.fix).reverse().forEach(x=>{ dyMsg(`<b>${dyEsc(x.q||DY_UP_TYPE)}</b><br>${dyEsc(x.fix).replace(/\n/g,'<br>')}`,'bot'); seen[x.id]=x.fix; });
+    try{ localStorage.setItem('dy_up_seen',JSON.stringify(seen)); }catch(e){}
+    const n=mine.filter(x=>x.status==='ask').length;
     if(n) dyMsg(`יש לי ${n===1?'שאלה אליך':n+' שאלות אליך'} על חומר שהעלית.<div class="dy-up" style="margin-top:6px"><button onclick="dyMine()">לראות ולענות</button></div>`,'bot'); }catch(e){}
 }
 function dyUpForm(){
@@ -15125,7 +15129,7 @@ async function dyUpSend(){
       meta.push({name:f.name,ext:f.ext,parts,size:f.blob.size}); }
     await dyUpTry({action:'up_done',id,files:meta,source:src,note});
     form.closest('.dy-msg').remove(); DY_UP.files=[];
-    dyMsg(`✓ ${files.length===1?'הקובץ התקבל':'הקבצים התקבלו ('+files.length+')'}. ד"ר אטום ואני נפתור כל שאלה, כל אחד בנפרד, ונשווה לתשובות שלך. שאלה ששלושתנו מסכימים עליה תיכנס לאפליקציה. אם תהיה אי־הסכמה, השאלה תחכה, ואשאל אותך כאן. אפשר לעקוב ב"התיקונים שלי".`,'bot');
+    dyMsg(`✓ ${files.length===1?'הקובץ התקבל':'הקבצים התקבלו ('+files.length+')'}. ד"ר אטום ואני נפתור כל שאלה, כל אחד בנפרד, ונשווה לתשובות שלך. אם שאלה כבר נמצאת במאגר, אומר לך ולא אוסיף אותה שוב. שאלה חדשה ששלושתנו מסכימים עליה תיכנס לאפליקציה. אם תהיה אי־הסכמה, השאלה תחכה, ואשאל אותך כאן. אפשר לעקוב ב"התיקונים שלי".`,'bot');
   }catch(e){
     form.querySelectorAll('button,select,textarea,input').forEach(x=>x.disabled=false); go.textContent='שליחה לדפנה ים';
     er.textContent='השליחה נכשלה: '+e.message.replace(/^UP_\w+: /,'')+' הקבצים עדיין כאן, ואפשר לנסות שוב.';
