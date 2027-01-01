@@ -15056,9 +15056,10 @@ function dyKey(p){ return p.where+'|'+p.label; }
 function dySeen(el,max=700){
   if(!el) return '';
   const nav=document.querySelector('.bottom-nav'), bot=Math.min(innerHeight,nav&&nav.getClientRects().length?nav.getBoundingClientRect().top:innerHeight);
-  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), r=document.createRange(); let out='', n;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), r=document.createRange(); let out='', n, y=0;
   while(out.length<max&&(n=w.nextNode())){ const t=n.nodeValue.replace(/\s+/g,' ').trim(); if(!t||n.parentNode.closest('script,style,.back-nav')) continue;
-    r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(!b.width||b.bottom<46||b.top>bot) continue; out+=(out?' ':'')+t; }
+    r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(!b.width||b.bottom<46||b.top>bot) continue; if(/^[‹›←→✕]$/.test(t)) continue;
+    out+=(!out?'':Math.abs(b.top-y)>8?'\n':' ')+t; y=b.top; } // שורה חדשה במסך = שורה חדשה בטקסט, כדי שכרטיסים לא יידבקו זה לזה
   return out.slice(0,max);
 }
 const dyTalk=h=>(h||[]).slice(-4).map(m=>(m.role==='user'?'משתמש: ':'עוזר: ')+String(typeof m.content==='string'?m.content:'').slice(0,800)).join('\n');
@@ -15106,7 +15107,7 @@ const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותי
 4. לסיים בבקשה ללחוץ "שמור כתיקון" אם התיקון מקובל.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
 אם ההקשר הוא "ניתוח ציור": המורה בודק או בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
-אם ההקשר הוא מסך או כלי ולא שאלה (ד"ר אטום, גלי-בוט, תלת־ממד, מיקוד, משאבים ועוד): עזרי לנסח במדויק מה לא תקין או מה כדאי לשפר ואיפה במסך, והציעי שינוי. אל תמציאי פרטים על המסך שלא הופיעו בהקשר.
+אם ההקשר הוא מסך או כלי ולא שאלה (ד"ר אטום, גלי-בוט, תלת־ממד, מיקוד, משאבים ועוד): עזרי לנסח במדויק מה לא תקין או מה כדאי לשפר ואיפה במסך, והציעי שינוי. אל תמציאי פרטים על המסך שלא הופיעו בהקשר. טקסט המסך נאסף אוטומטית, ורק ממה שנראה בחלון באותו רגע: הוא יכול להיקטע בסוף, ומספר או שורה שחסרים בו, או מילים שנדבקו, הם לא תקלה באפליקציה. אל תעירי עליהם, והתייחסי רק למה שהמורה כתב.
 מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+(DY_UP.on?'\nמורים יכולים להעלות לך דפי עבודה, מבחנים ומשימות, כדי שהשאלות ייכנסו למאגר: הפני לכפתור "📎 העלאת חומר לדפנה" שבתחתית החלון. את לא בודקת עבודות של תלמידים ולא נותנת ציונים. קובץ שהועלה לא נראה לך בשיחה הזאת, והוא נבדק אחר כך: אל תגידי שקראת אותו.':'')+dyTaskBlock()+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
 
 function dyEnsureUI(){
@@ -15230,9 +15231,13 @@ async function dySend(){
   dyHistory.push({role:'user',content}); dyHistory.saved=false; if(first) dyRenderCtx(); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
   dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
   try{
-    const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
-    const d=await res.json(); if(d.error){ throw new Error(aiErrMsg(d)); }
-    const txt=aiText(d).replace(/\*\*/g,''); dyHistory.push({role:'assistant',content:txt});
+    const ask=async more=>{ const msgs=dyHistory.map(m=>({role:m.role,content:m.content})); if(more) msgs[msgs.length-1].content+=more;
+      const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:1500,system:DY_SYSTEM(),messages:msgs},'review'))});
+      const d=await res.json(); if(d.error) throw new Error(aiErrMsg(d)); return {t:aiText(d).replace(/\*\*/g,''),cut:d.stop_reason==='max_tokens'}; };
+    // תשובה שנחתכה באמצע: מבקשים פעם אחת תשובה קצרה ושלמה. נחתכה שוב: אומרים זאת, ולא מציגים חצי משפט כאילו הוא שלם
+    let a=await ask(); if(a.cut){ const b=await ask('\n\n(לענות בקצרה, עד 80 מילים, כולל ההצעה והשורה "לקח כללי:")').catch(()=>null); if(b&&b.t&&(!b.cut||!a.t)) a=b; }
+    if(!a.t) throw new Error('התשובה לא הגיעה במלואה. אפשר לשלוח שוב.');
+    const txt=a.t+(a.cut?'…\n(התשובה נקטעה. אפשר לכתוב "המשך".)':''); dyHistory.push({role:'assistant',content:txt});
     w.classList.remove('dy-wait'); w.innerHTML=dyEsc(txt).replace(/\n/g,'<br>');
     document.getElementById('dySave').disabled=false;
   }catch(e){ w.classList.remove('dy-wait'); w.innerHTML='⚠️ '+dyEsc(e.message||'שגיאה'); dyHistory.pop(); if(!dyHistory.length) dyRenderCtx(); }
