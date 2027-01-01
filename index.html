@@ -1219,7 +1219,7 @@ body.dy-on .ops-top{padding-top:6px}
 .ops-login{display:flex;flex-direction:column;gap:10px}.ops-login label{font-weight:700}.ops-login input{min-height:46px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:inherit;padding:8px 12px;font-size:16px}
 .ops-login button,.ops-b{display:block;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:700 14px/1.4 Heebo,sans-serif;padding:11px;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}.ops-login button{background:var(--accent);color:#06202e;margin:0}
 .ops-it{border-top:1px solid rgba(255,255,255,.1)}.ops-it summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.ops-it summary::-webkit-details-marker{display:none}
-.ops-it>div{padding:0 0 10px;overflow-wrap:anywhere}.ops-l{flex:1;min-width:0;font-size:14px}.ops-s{flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.ops-it[open] .ops-s{display:block}
+.ops-it>div{padding:0 0 10px;overflow-wrap:anywhere}.ops-l{flex:1;min-width:0;font-size:14px}.ops-l i{font-style:normal}.ops-s{flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.ops-it[open] .ops-s{display:block}
 .ops-st{order:2;font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 9px;background:rgba(255,255,255,.12)}.s-fixed .ops-st{background:#155e3b}.s-rejected .ops-st{background:#5b4a1c}.s-open .ops-st,.s-doing .ops-st{background:#0e5f78}.s-ask .ops-st{background:#8a3d12}
 .ops-it.s-ask>summary:not(:has(.ops-st))::after{content:'‹';color:var(--muted);transition:transform .15s}.ops-it[open]>summary::after{transform:rotate(-90deg)}
 .ops-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ops-f button{min-height:38px;border-radius:20px;border:1px solid var(--border);background:none;color:inherit;padding:4px 12px;font:600 13.5px Heebo,sans-serif;cursor:pointer}.ops-f button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06202e}
@@ -15378,7 +15378,7 @@ function opsData(){
 }
 function opsNote(it){
   const q=it.ctx&&it.ctx.text, said=it.text||(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>dyUserText(m.t)).join('');
-  return `<details class="ops-it s-${dyEsc(it.status).replace(/\W/g,'')}"><summary><span class="ops-st">${dyEsc(OPS_ST[it.status]||it.status)}</span><span class="ops-l"><b>${dyEsc(it.reviewer||'')}</b> · ${opsDay(it.ts)}${(w=>w?' · '+dyEsc(w):'')(String(it.ctx&&it.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,'').trim())}</span><span class="ops-s">${dyEsc(said||it.type||'')}</span></summary>
+  return `<details class="ops-it s-${dyEsc(it.status).replace(/\W/g,'')}"><summary><span class="ops-st">${dyEsc(OPS_ST[it.status]||it.status)}</span><span class="ops-l"><b>${dyEsc(it.reviewer||'')}</b><i> · </i><span>${opsDay(it.ts)}</span>${(w=>w?' · '+dyEsc(w):'')(String(it.ctx&&it.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,'').trim())}</span><span class="ops-s">${dyEsc(said||it.type||'')}</span></summary>
     ${q?`<div><small>המקום:</small> ${dyEsc(q)}</div>`:''}${it.fix?`<div class="ops-fix"><small>${it.status==='ask'?'מה שאלנו את המורה:':it.status==='rejected'?'למה לא שונה:':'מה נעשה:'}</small> ${dyEsc(it.fix).replace(/\n/g,'<br>')}</div>`:'<div>עוד לא טופל.</div>'}</details>`;
 }
 function opsNotesHtml(d){
