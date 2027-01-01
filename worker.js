@@ -82,6 +82,34 @@ async function ghDoc(env, name){
   const r = await gh(env, `reports/${name}.pdf`, { headers: { 'Accept': 'application/vnd.github.raw+json' } });
   return r.ok ? b64bytes(new Uint8Array(await r.arrayBuffer())) : null;
 }
+// המייל שמלווה דוח: reports/<שם>-mail.json במאגר הפרטי – subject, html, text, images
+async function ghMail(env, name){
+  const r = await gh(env, `reports/${name}-mail.json`, { headers: { 'Accept': 'application/vnd.github.raw+json' } });
+  return r.ok ? await r.json() : null;
+}
+// שליחת דוח במייל מה־Gmail של נוי, דרך סקריפט בחשבון שלו (MAIL_URL, Secret). הכתובת נלקחת מ־ops.json ולא מהבקשה, והסקריפט שולח רק לכתובות שרשומות בו
+async function mailDoc(env, body, origin){
+  const name = String(body.doc || ''), id = String(body.id || '');
+  if (!/^https:\/\/script\.google\.com\//.test(String(env.MAIL_URL || '').trim())) return err('השליחה הישירה עוד לא הוגדרה בשרת.', 500, origin);
+  if (!/^[a-z0-9]{8,40}$/.test(id)) return err('בקשה לא תקינה.', 400, origin);
+  const ops = await ghOps(env), l = ((ops && ops.links) || []).find(x => x.doc === name && x.to && x.to.email);
+  if (!l) return err('לדוח הזה אין נמען.', 404, origin);
+  const [pdf, mail] = await Promise.all([ghDoc(env, name), ghMail(env, name)]);
+  if (!pdf || !mail) return err('הקובץ או תוכן המייל לא נמצאו.', 404, origin);
+  if (mail.at !== l.at) return err('תוכן המייל לא מעודכן לתאריך של הדוח, ולכן הוא לא נשלח.', 409, origin);
+  const test = body.test === true, to = test ? l.from : l.to.email;
+  let d = null;
+  try {
+    const r = await fetch(String(env.MAIL_URL).trim(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, to, subject: (test ? 'ניסיון: ' : '') + mail.subject, html: mail.html, text: mail.text,
+      images: mail.images || [], files: [{ name: (l.file || name) + '.pdf', type: 'application/pdf', b64: pdf }] }) });
+    d = JSON.parse(await r.text());
+  } catch {}
+  if (!d) return err('לא התקבלה תשובה מ־Gmail. לפני שמנסים שוב, כדאי לבדוק אם הגיע אליך עותק של המייל.', 502, origin);
+  if (!d.ok) return err('המייל לא נשלח: ' + String(d.error || '').slice(0, 200), 502, origin);
+  const sent = { to, at: Date.now() };
+  if (!test) { try { await env.LIMITS.put('sent:' + name, JSON.stringify(sent)); } catch {} }   // המייל כבר יצא, כישלון ברישום לא הופך אותו לכישלון
+  return json({ ok: true, sent }, 200, origin);
+}
 async function allItems(env){
   const out = []; let cursor;
   do { const l = await env.LIMITS.list({ prefix: 'fb:', cursor }); for (const k of l.keys) { const v = await env.LIMITS.get(k.name); if (v) { try { out.push(JSON.parse(v)); } catch {} } } cursor = l.list_complete ? null : l.cursor; } while (cursor);
@@ -160,7 +188,7 @@ async function feedback(body, env, origin, ip){
   const isAdmin = env.ADMIN_CODE && String(body.adminCode || '').trim() === String(env.ADMIN_CODE).trim();
 
   // הגנה מניחוש הקוד של נוי: אחרי 10 קודים שגויים מאותו חיבור, חסימה של שעה (גם לקוד נכון)
-  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer' || a === 'ops_doc') {
+  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer' || a === 'ops_doc' || a === 'ops_mail') {
     const k = 'adm:' + ip, bad = parseInt(await env.LIMITS.get(k) || '0', 10);
     if (bad >= ADMIN_TRIES) return err('TRY_LATER: יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.', 429, origin);
     if (!isAdmin && body.adminCode) await env.LIMITS.put(k, String(bad + 1), { expirationTtl: 3600 });
@@ -209,8 +237,15 @@ async function feedback(body, env, origin, ip){
   }
   if (a === 'ops_doc') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
-    const pdf = await ghDoc(env, String(body.doc || ''));
-    return pdf ? json({ pdf }, 200, origin) : err('הקובץ לא נמצא.', 404, origin);
+    const name = String(body.doc || ''), pdf = await ghDoc(env, name);
+    if (!pdf) return err('הקובץ לא נמצא.', 404, origin);
+    let mail = null, sent = null;
+    if (env.MAIL_URL) { try { mail = await ghMail(env, name); sent = JSON.parse(await env.LIMITS.get('sent:' + name)); } catch {} }
+    return json({ pdf, mail, sent }, 200, origin);
+  }
+  if (a === 'ops_mail') {
+    if (!isAdmin) return err('ADMIN_CODE', 401, origin);
+    return mailDoc(env, body, origin);
   }
   // תשובה של נוי להחלטה שמחכה לו. admin:true נכתב רק כאן, אחרי בדיקת הקוד, ולפיו הסבב יודע שזו באמת החלטה של נוי
   if (a === 'ops_answer') {
