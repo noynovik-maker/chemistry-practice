@@ -1,7 +1,7 @@
 # תירגול אינטרקטיבי בכימיה – הנחיות לעבודה בפרויקט
 
 אפליקציית תרגול לכימיה 5 יח"ל, כיתות י'–י"ב, בעברית ומימין לשמאל, מותאמת לטלפון. פיתוח: נוי נוביק.
-אתר: https://noynovik-maker.github.io/chemistry-practice/ (GitHub Pages מענף main, תיקייה ראשית; כל דחיפה מתפרסמת תוך כדקה).
+אתר: https://noviqedu.com/ (הדומיין של נוי, בקובץ `CNAME`; הכתובת הישנה https://noynovik-maker.github.io/chemistry-practice/ מפנה אליו עם הפרמטרים. GitHub Pages מענף main, תיקייה ראשית; כל דחיפה מתפרסמת תוך כדקה).
 
 ## כללים מחייבים
 
@@ -45,7 +45,7 @@
 
 ## השרת
 
-`worker.js` רץ ב־Cloudflare בשם chem-proxy, בכתובת https://chem.noviqedu.com (Custom Domain). הכתובת הישנה https://chem-proxy.noynovik.workers.dev נשארת פעילה כגיבוי, כי רשתות של בתי ספר חוסמות את workers.dev. כל פנייה לשרת עוברת ב־`aiFetch`: היא בודקת ב־GET איזו כתובת עונה (405), מנסה את הראשית עד שלוש פעמים, ובוחרת כתובת. הפנייה עצמה נשלחת פעם אחת בלבד (חוץ מ־`fb_list`, `fb_mine`, `up_info`, שרק קוראות נתונים), כ־`text/plain` כדי שלא תישלח לפניה בקשת OPTIONS. משתנים: `ANTHROPIC_API_KEY` (Secret), `CLASS_CODES`, `REVIEWER_CODES`, `ADMIN_CODE`, `GITHUB_TOKEN` (Secret), `FEEDBACK_REPO` (ברירת מחדל noynovik-maker/chemistry-feedback), ו־KV בשם `LIMITS`. הערכים לא נכתבים במאגר הציבורי.
+`worker.js` רץ ב־Cloudflare בשם chem-proxy, בכתובת https://chem.noviqedu.com (Custom Domain). מי שמשנה את כתובת הלומדה מוסיף אותה גם ל־`ALLOWED_ORIGINS`. ב־Cloudflare, HTTP/3 ו־TLS 1.3 של noviqedu.com חייבים להישאר כבויים, אחרת החיבור נכשל ברשת של בית ספר. הכתובת הישנה https://chem-proxy.noynovik.workers.dev נשארת פעילה כגיבוי, כי רשתות של בתי ספר חוסמות את workers.dev. כל פנייה לשרת עוברת ב־`aiFetch`: היא בודקת ב־GET איזו כתובת עונה (405), מנסה את הראשית עד שלוש פעמים, ובוחרת כתובת. הפנייה עצמה נשלחת פעם אחת בלבד (חוץ מ־`fb_list`, `fb_mine`, `up_info`, שרק קוראות נתונים), כ־`text/plain` כדי שלא תישלח לפניה בקשת OPTIONS. משתנים: `ANTHROPIC_API_KEY` (Secret), `CLASS_CODES`, `REVIEWER_CODES`, `ADMIN_CODE`, `GITHUB_TOKEN` (Secret), `FEEDBACK_REPO` (ברירת מחדל noynovik-maker/chemistry-feedback), ו־KV בשם `LIMITS`. הערכים לא נכתבים במאגר הציבורי.
 מכסות: 25 פניות לתלמיד ו־600 לכיתה ביום. פעולות דפנה ים: `lessons`, `fb_add`, `fb_mine`, `fb_list`, `fb_update`, והעלאת עבודות: `up_info`, `up_start`, `up_part`, `up_done`.
 עדכון השרת ידני: נוי מדביק את הקוד ב־Edit code ולוחץ Deploy. כששולחים לו קוד, שולחים קובץ טקסט שמכיל רק קוד.
 
