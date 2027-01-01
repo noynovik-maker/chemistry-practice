@@ -16062,7 +16062,7 @@ function m3PolarReveal(q){
 
 </script>
 <!-- מאגר השאלות הנוסף: נטען אחרי המאגרים שבקובץ הזה ומצטרף אליהם. אם הטעינה נכשלת, האפליקציה עובדת עם המאגר הבסיסי -->
-<script src="questions-extra.js?v=2"></script>
+<script src="questions-extra.js?v=3"></script>
 
 <script>
 // ═══════════ תיקון כיווניות (RTL) – חיצים, סימני מינוס ומטענים ═══════════
@@ -16078,7 +16078,7 @@ function m3PolarReveal(q){
   const MARKS=/[⁦⁩‏‎]/g;
   const HEB=/[֐-׿]/;
   const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹', SUBS='₀₁₂₃₄₅₆₇₈₉';
-  const SPECIES=new RegExp('^['+SUPS+SUBS+']*(?:\\d+|½)?(?:[A-Z][a-z]?|[\\[\\]()]|['+SUBS+']|\\d)+(?:['+SUPS+']*[⁺⁻])?(?:\\((?:s|l|g|aq)\\))?$');
+  const SPECIES=new RegExp('^['+SUPS+SUBS+']*(?:\\d+|½)?(?:[A-Z][a-z]?|[\\[\\]()]|['+SUBS+']|\\d)+(?:['+SUPS+']*[⁺⁻])?(?:[(₍](?:s|l|g|aq|ℓ|ₛ|ₗ)[)₎])?$');
   const PARTICLE=/^(?:[enp][⁰⁺⁻]|[αβγ])$/;
   const done=new WeakMap();
 
@@ -16131,6 +16131,7 @@ function m3PolarReveal(q){
     if(!bal('(',')')||!bal('[',']')) return null;
     return fixBasic(run.slice(0,a))+LRI+core+PDI+fixBasic(run.slice(e));
   }
+  const PARENF=/(?<![A-Za-z₀-₉⁰-⁹⁺⁻)\]][–=≡·-]*)\((?:[A-Z][a-z]?[₀-₉]*)+[⁰¹²³⁴-⁹]*[⁺⁻]?\)[₀-₉]+(?:[A-Z][a-z]?[₀-₉]*|[=≡–·\u200b-]+(?=[A-Z(])|\((?:[A-Z][a-z]?[₀-₉]*)+\)[₀-₉]*)*[⁰¹²³⁴-⁹]*[⁺⁻]?(?:[(₍](?:s|l|g|aq|ℓ|ₛ|ₗ)[)₎]|[–=≡](?=\s|$))?/g;
   function fixPlain(seg){
     return seg.split(/([^\u0590-\u05FF]+)/).map((part,i)=>{
       if(i%2===0) return part;                                       // עברית
@@ -16149,6 +16150,9 @@ function m3PolarReveal(q){
     }).join('');
   }
   function fixBasic(seg){
+    // נוסחה שמתחילה בסוגריים ("(NH₄)₃PO₄(s)", "(CH₃)₂CHOH"): הסוגר הפותח ניטרלי ולכן נצמד לעברית,
+    // והנוסחה מוצגת הפוך. עוטפים את כל הנוסחה כיחידה אחת משמאל לימין. (לא כשהסוגריים באמצע נוסחה: Ca(OH)₂)
+    seg=seg.replace(PARENF, m=>LRI+m+PDI);
     // מספרים שליליים ומטענים – מחוץ לניסוחים כימיים
     seg=seg.replace(/−\d[\d.,]*\d(?:\s?°C)?|−\d(?:\s?°C)?/g, m=>LRI+m+PDI);
     // מספרים עם סימן פלוס (דרגות חמצון, מטענים: "+3 ו-+1") – אחרת ה-+ קופץ לצד הלא נכון
@@ -16167,7 +16171,7 @@ function m3PolarReveal(q){
 
     if(!hasHeb&&!arrowsOnly){
       // קטע ללא עברית: נוסחה / מספר / ניסוח – יחידת LTR אחת
-      if(/[\d−⁺⁻→⇌⇒+=<>]/.test(body)) return lead+isolateCore(body)+trail;
+      if(/[\d−⁺⁻→⇌⇒+=<>]|\)[₀-₉]/.test(body)) return lead+isolateCore(body)+trail;
       return v;
     }
 
@@ -16207,8 +16211,8 @@ function m3PolarReveal(q){
         e++;
       }
       // קיצוץ רווחים, מקפים וסוגריים לא מאוזנים בקצוות
-      while(s<a.i&&/[\s\-–—,;:.]/.test(body[s])) s++;
-      while(e>a.i+1&&/[\s\-–—,;:.]/.test(body[e-1])) e--;
+      while(s<a.i&&/[\s\-–—,;:.)]/.test(body[s])) s++;
+      while(e>a.i+1&&/[\s\-–—,;:.(]/.test(body[e-1])) e--;
       let seg=body.slice(s,e);
       let o=(seg.match(/\(/g)||[]).length, c=(seg.match(/\)/g)||[]).length;
       while(o>c&&body[s]==='('){s++;o--;while(s<a.i&&/\s/.test(body[s]))s++;}
@@ -16235,7 +16239,7 @@ function m3PolarReveal(q){
   function fixNode(n){
     const v=n.nodeValue;
     if(!v||done.get(n)===v) return;
-    if(!/[→⇒←⇐−⁺⁻⇌]|\d/.test(v)){done.set(n,v);return;}
+    if(!/[→⇒←⇐−⁺⁻⇌]|\d|\)[₀-₉]/.test(v)){done.set(n,v);return;}
     const p=n.parentElement;
     if(!p||p.closest('script,style,textarea,select,svg,code,pre,[contenteditable],.no-bidi-fix,.ckb,.chem-input')) return;
     if(getComputedStyle(p).direction!=='rtl'){done.set(n,v);return;}
