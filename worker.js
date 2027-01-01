@@ -67,6 +67,11 @@ async function ghStatus(env){
   await env.LIMITS.put('cache:status', JSON.stringify(st), { expirationTtl: 120 });
   return st;
 }
+// ops.json במאגר הפרטי – נתוני מסך התפעול: כיסוי הבדיקה ומה מחכה להחלטה. מוחזר רק עם קוד המנהל
+async function ghOps(env){
+  if (!env.GITHUB_TOKEN) return null;
+  try { const r = await gh(env, 'ops.json', { headers: { 'Accept': 'application/vnd.github.raw+json' } }); return r.ok ? await r.json() : null; } catch { return null; }
+}
 async function allItems(env){
   const out = []; let cursor;
   do { const l = await env.LIMITS.list({ prefix: 'fb:', cursor }); for (const k of l.keys) { const v = await env.LIMITS.get(k.name); if (v) { try { out.push(JSON.parse(v)); } catch {} } } cursor = l.list_complete ? null : l.cursor; } while (cursor);
@@ -159,7 +164,8 @@ async function feedback(body, env, origin){
   }
   if (a === 'fb_list') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
-    return json({ items: await allItems(env) }, 200, origin);
+    const [items, ops] = await Promise.all([allItems(env), ghOps(env)]);
+    return json({ items, ops }, 200, origin);
   }
   if (a === 'fb_update') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);

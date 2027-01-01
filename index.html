@@ -1205,6 +1205,33 @@ body.dy-on .formula-box{height:min(calc(96vh - var(--dyh) - 32px),900px)}
 .dya-meta{font-size:.76rem;opacity:.75;margin-bottom:4px}.dya-d{margin:4px 0}.dya-p{font-size:.82rem;opacity:.9}.dya-fix{color:#86efac;margin:4px 0}
 .dya-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.dya-row select,.dya-row input{border-radius:8px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:6px;font-family:inherit}.dya-row input{flex:1;min-width:180px}
 
+/* ── נוי נוביק – תפעול ── */
+body.ops-on{overflow:hidden}
+#ops{position:fixed;inset:0;z-index:9690;overflow-y:auto;direction:rtl;background:linear-gradient(180deg,#27557a,#14475f 40%,#0c3346);color:var(--text)}
+body.dy-on #ops{top:var(--dyh)}
+.ops-wrap{max-width:640px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom));font-size:15px;line-height:1.5}
+.ops-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -12px 12px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;background:#123c53;border-bottom:1px solid var(--border)}
+body.dy-on .ops-top{padding-top:6px}
+.ops-top b{font-size:16px}.ops-top button{min-width:64px;min-height:44px;background:none;border:none;color:var(--accent);font:700 14px Heebo,sans-serif;cursor:pointer}#opsRe{font-size:22px}#opsRe:disabled{opacity:.4}
+.ops-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.ops-card h3{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:900;margin-bottom:8px}.ops-card h3 span{color:var(--muted);font-size:14px;font-weight:700}
+#ops small{color:var(--muted);font-size:13px}.ops-none{color:var(--muted)}.ops-bad{color:#ffc2b0}
+.ops-login{display:flex;flex-direction:column;gap:10px}.ops-login label{font-weight:700}.ops-login input{min-height:46px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:inherit;padding:8px 12px;font-size:16px}
+.ops-login button,.ops-b{display:block;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:700 14px/1.4 Heebo,sans-serif;padding:11px;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}.ops-login button{background:var(--accent);color:#06202e;margin:0}
+.ops-it{border-top:1px solid rgba(255,255,255,.1)}.ops-it summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}.ops-it summary::-webkit-details-marker{display:none}
+.ops-it>div{padding:0 0 10px;overflow-wrap:anywhere}.ops-l{flex:1;min-width:0;font-size:14px}.ops-s{flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.ops-it[open] .ops-s{display:block}
+.ops-st{order:2;font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 9px;background:rgba(255,255,255,.12)}.s-fixed .ops-st{background:#155e3b}.s-rejected .ops-st{background:#5b4a1c}.s-open .ops-st,.s-doing .ops-st{background:#0e5f78}.s-ask .ops-st{background:#8a3d12}
+.ops-it.s-ask>summary:not(:has(.ops-st))::after{content:'‹';color:var(--muted);transition:transform .15s}.ops-it[open]>summary::after{transform:rotate(-90deg)}
+.ops-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ops-f button{min-height:38px;border-radius:20px;border:1px solid var(--border);background:none;color:inherit;padding:4px 12px;font:600 13.5px Heebo,sans-serif;cursor:pointer}.ops-f button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06202e}
+.ops-pulse.bad b{color:#ffb39a}.ops-pulse.ok b{color:#7ee2a8}
+.ops-tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13.5px}.ops-tiles div{display:flex;align-items:baseline;gap:7px;background:none!important}.ops-tiles b{font-size:24px;min-width:1.3em}
+.ops-tiles .t-done b{color:#3ddc84}.ops-tiles .t-work b{color:#3fe0ff}.ops-tiles .t-by b{color:#a9b8ff}.ops-tiles .t-none b{color:#ffb020}
+.ops-bar{display:flex;gap:2px;height:10px;margin:8px 0;border-radius:6px;overflow:hidden}i.t-done{background:#3ddc84}i.t-work{background:#3fe0ff}i.t-by{background:#a9b8ff}i.t-none{background:#ffb020}
+.ops-ch{border-top:1px solid rgba(255,255,255,.1);margin-top:6px}.ops-ch summary{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;cursor:pointer;list-style:none}.ops-ch summary::-webkit-details-marker{display:none}.ops-ch summary span{color:var(--muted);font-size:13px;flex:none}
+.ops-t{display:flex;gap:10px;padding:6px 0}.ops-t i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}.ops-t small{display:block}
+.ops-le{padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}.ops-le:first-of-type{border:none;padding-top:0}.ops-le small{display:block}
+.ops-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.ops-foot button{min-height:44px;background:none;border:none;color:var(--accent);font:700 14px Heebo,sans-serif;cursor:pointer}
+
 /* ── קשרים בתלת־ממד ── */
 #b3d-screen{display:none}#b3d-screen.active{display:block}
 .b3d-wrap{max-width:640px;margin:0 auto;padding:8px 12px 110px;direction:rtl}
@@ -1403,17 +1430,21 @@ body.dy-on .formula-box{height:min(calc(96vh - var(--dyh) - 32px),900px)}
     <span class="nav-title">אזור אישי</span>
   </div>
   <div class="res-list">
-    <div class="res-card" style="cursor:pointer" onclick="smShow()">
+    <div class="res-card" style="cursor:pointer;display:none" onclick="smShow()"><!-- מוסתר בשלב הזה לפי החלטת נוי. להחזיר (למחוק display:none) לפני שתלמידים מתחילים -->
       <div class="res-icon" style="background:linear-gradient(135deg,#f47b3a,#0ea5e9);">🧠</div>
       <div class="res-body"><div class="res-title">מה ד"ר אטום זוכר עליי</div><div class="res-desc">הסבבים, המלכודות והציורים שד"ר אטום זוכר כדי להמשיך איתך מאיפה שעצרת. נשמר רק בטלפון הזה, ואפשר למחוק.</div></div>
     </div>
-    <div class="res-card" style="cursor:pointer" onclick="dyLogin()"><!-- כניסת סוקרת: דפנה מקלידה כאן את הקוד שלה -->
+    <div class="res-card" style="cursor:pointer" onclick="dyLogin()"><!-- כניסת סוקר: כאן מקלידים את הקוד -->
       <div class="res-icon" style="background:linear-gradient(135deg,#0891b2,#1e40af);">🌊</div>
-      <div class="res-body"><div class="res-title">כניסת סוקרת – דפנה ים</div><div class="res-desc">לסוקרות תוכן בלבד. לוחצים כאן ומקלידים את הקוד האישי.</div></div>
+      <div class="res-body"><div class="res-title">כניסת סוקר – דפנה ים</div><div class="res-desc">לסוקרי תוכן בלבד. לוחצים כאן ומקלידים את הקוד האישי.</div></div>
     </div>
     <div class="res-card" style="cursor:pointer" onclick="dyAdminOpen()">
       <div class="res-icon" style="padding:0;overflow:hidden;background:#0891b2;border-radius:50%"><img src="data:image/jpeg;base64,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" alt="דפנה ים" style="width:100%;height:100%;object-fit:cover"></div>
       <div class="res-body"><div class="res-title">תיקונים של דפנה ים</div><div class="res-desc">רשימת התיקונים, מה תוקן ומה לא שונה ולמה. דורש קוד מורה.</div></div>
+    </div>
+    <div class="res-card" style="cursor:pointer" onclick="opsOpen()"><!-- מסך המנהל: הנתונים מהשרת בלבד, אחרי קוד -->
+      <div class="res-icon" style="background:linear-gradient(135deg,#0ea5e9,#1e3a8a);">📊</div>
+      <div class="res-body"><div class="res-title">נוי נוביק – תפעול</div><div class="res-desc">הערות המורים, כיסוי הבדיקה ומה מחכה להחלטה. לנוי בלבד, עם קוד.</div></div>
     </div>
   </div>
 </div>
@@ -5701,7 +5732,7 @@ function openResources(){
   show('resources-screen'); setBottomNav('res');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function openPersonal(){ // אזור אישי: זיכרון ד"ר אטום, כניסת סוקרת, תיקוני דפנה ים
+function openPersonal(){ // אזור אישי: כניסת סוקר, תיקוני דפנה ים, תפעול
   ['b3d-screen','radio-screen','mol-screen','radius-screen','ion-screen','coval-screen','polar-screen','galiq-screen','chapter-screen','hub-screen','gq-screen','diag-screen','resources-screen','focus-screen','exam-screen'].forEach(hide);
   ['radioNav','molNav','radNav','ionNav','covalNav','polarNav','galiqNav','gqNav'].forEach(n=>{const e=document.getElementById(n); if(e) e.classList.remove('show');});
   show('personal-screen'); setBottomNav('me');
@@ -8170,7 +8201,7 @@ function aiHeaders(){
 }
 // מודלים: שיחה = מהיר וזול, בדיקת בגרות = מדויק. מול השרת המתווך – השרת בוחר את המודל לפי purpose.
 const AI_MODEL_CHAT='claude-haiku-5-5', AI_MODEL_GRADE='claude-sonnet-5-5';
-function aiClass(){try{const r=localStorage.getItem('chem_reviewer_code'); if(r) return {code:r,student:localStorage.getItem('chem_reviewer_name')||'סוקרת'}; return {code:localStorage.getItem('chem_class_code')||'',student:localStorage.getItem('chem_student')||''};}catch(e){return {code:'',student:''};}}
+function aiClass(){try{const r=localStorage.getItem('chem_reviewer_code'); if(r) return {code:r,student:localStorage.getItem('chem_reviewer_name')||'סוקר'}; return {code:localStorage.getItem('chem_class_code')||'',student:localStorage.getItem('chem_student')||''};}catch(e){return {code:'',student:''};}}
 function aiBody(o,purpose){
   // לקחים מאושרים מתיקוני דפנה ים נכנסים להנחיות של כל עוזרי הבינה
   if(typeof o.system==='string'&&typeof dyLessonsBlock==='function') o={...o,system:o.system+dyLessonsBlock()};
@@ -14909,7 +14940,7 @@ document.addEventListener('DOMContentLoaded',()=>{ smRenderResume(); if(aiContex
 
 // ════════════════════════════════════════════════
 // דפנה ים – סוכנת סקירת תוכן (גלויה רק לסוקרת, במצב סוקרת)
-// כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקרת" באזור האישי.
+// כניסה: קישור עם ?r=<קוד סוקרת>, או "כניסת סוקר" באזור האישי.
 // התיקונים נשמרים בשרת (Cloudflare KV); נוי רואה אותם בעמוד "תיקוני דפנה ים" עם קוד מורה.
 // ════════════════════════════════════════════════
 const DY_PHOTO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7LooooAKz/EGtaToGmyalrWoW9haRD5pZn2j6D1PsOa4f42fFvQvhrpe2Urfa1OubWwR8H/fc/wAK/qe1fFHjrx34m8ca0+p+IdQkuG3HyoAdsMC/3UXoB79T3JralQc9ehlOqo6H0b8QP2nLaJpLTwVpf2gjIF7egqn1WMcn8SK8U8T/ABW8deIHf+0fE18EfP7m3fyY8HthMZH1zXBxvJM4iiVmZjhQB1NLFJCNQjtBJGJN22RmYDafSuu1OktjJc9Rmtp7y3d4I8vJK2cE8/rXrfhf4c215psV3qNxMjONxVcLj8TXJ+FrTQtOmhnk1OyWZOXieXP6+tT6v4vm+3NA8x8lWyphkyu2pUubU2cUtEd4fAWh28yPDqskQXjZJhske4q/E/ifQLVbvQvFN9DGp4ikJaNvorZGPwryvT/iDp1ldtPcO8oB+475A/3fert58YzqeIbCzhjKDaDIRgCsY3k7WNnZLc9j8PftA3Wm3a2XjDTkmjBwbq0GGHuUPB/A17Z4U8T6F4p04X+hajDeQn7wU4ZD6Mp5FfAWr+Io72b99HAzYwTGcGpfB3i3VPDOsJfaTqc9pMCMENj8D2YexrKUUnYLJ7H6I0V5f8GvizZeM7ePT9UEVlrQX7gOI7j3TPf/AGa9QrNqxNrBRRRQAV5z8evihYfDPwobshLjV7vMen2pP3m7u3+wvf8AAd67vWtSstH0m71XUZ1gtLSFpppG6KqjJNfnJ8XPHF98QfHl94ivGdYXPlWcJPEMCk7VHv3PqSa0pw5nqROVloY+t6zqOv6zc6xq93JdX11IZJZXOSSe3sB2Haq0bfOAvJzgVWjOTitnw5aSS6jEzriGNw8mR2B5ruUkkcyi2a/iWS38GaAPPSOTVrlAzKG/1St0Hsf1rzK18RTreyTC3t/n427M49+ec1a+KOsHVfFt3IJN0QchABxgdKi8J+HZtUcMobGe1cNeur3Z20KLeiEN9PNMZH6t1xxWpYz3KW0rs7YK4HNdfYfD2Z1UldpqTV/Ck1uqwxISKzp4m7N54ZpHmt3OxkYnOQMCqv21oUIUDPuOTXqNt8Nrq4jEzDbkcZrK1b4d3FuGJUnFdSm1qYuk2cLBrE6yLkIAO2K6C31KK4UbhtUj7rHI+orB1nSJtLJ3qQwPGR2qvbXDeRuK4JPaplJT2IUXFnsHg3X5Iylks7+bERJDMpwy+nPqK+y/gV8RR4u0v+y9UkC61aIN5P8Ay8ION49/X86+HPhHrWnJqKWGo2kTrNx5uMMD2JPpXrtheX/h3W7XVNLuNkltIHhZTw3qD6gjg+xrOpDljzGkGqj5ep9q0VkeDtdtfEvhuz1m04S4jBZM5KP/ABKfoaKzTuS1Y8I/bl8avpXg+w8G2cpWfWHMtzj/AJ4Rkcfi2Pyr42Q8c16n+1jr51/43aziTfDp2yxi9BsHzf8Aj5avK1OR0rpp6IyabZKp5FbNldT2uhX0yDcNoy3dTz0rGgAMihiQM1f8TX62fg+806aMCYyBkcHPB7cVcpaCjFpnnEfmXepDcSzSSfjya+hPAOkRWGnwLtG/GWPvXhfguMTa/bgjPzA19I6LGVt0x6CvnswquMkke7l1NNNs6mySPyx0zSzW1u7hnRWx0zUFip4OasyocgA0oVpyR1ypRTFM0adQMCs7VJYJYiOCasXEJPG4Cs+4tTzg5+lelSq1ZRsclWlBann/AIw0W3uVeTywT9K8g11BZP5cY24Y9q9715CsLAjtXifjuBhcFscZ9Kak4y1OKrG6uil4f1Jo7qMHJO4Yr6L8FTPrXh7c+DPD2HPy18uWjGKdSCQQe1fWH7J3i3TYLeTStQtUlWZyCQmXX3+lLE1ZRpuxnh4pzTZ7H+zZrr2mp3nhi4YiOdTcW4PZhww/EYP4Gis3xCIfDvxE0zV7AhYo5klYoOqE4b81JFFcmGxKlD3jfE0Hz3ifIvjS/bVfFeram+d13ezTnP8AtOT/AFrLU5FSXgIuXDcncc1F0r1ovQ4Wi3p6q10gdkVM8lugqh8RDCLZEt5k2BvurnnjrzV6zASUM6qe4BNcz41meS9wWyBWU3dlRjoSfDaPzPFNsvua+grK7uvJC2durBf4nOM14h8ILUS+JElb+EH+Vem6tb6vc3Yht5jbWigjAOGY+teNjJfvT2cEmqRvrr+qw3HlzW0KgHna3NbtnfS3Fu0voK8utdG1C3nJe9kmlYjByTivT/CFuY9PlSY7uOM1jCnUqVVFM7OeMad2jIv9fuBKY7ZA8g45PSoLfUtackyTWaL6bxmsfW7C4F/dvG7qHbgqM8Vz9/oRuLgTC7kQf3ORziu6KqUZWucdRxqK9jqNZ1J5B5c6Lnsy15145t91pI+OQM10ui6Nqol8szNNBngydR9DUXjqySKxdDjO3mt3OUtWckopaI8ZiPz5z3r1b4DX1xbeM7MQNh2YY54z7+1eVsm2Uj0NdP4J1N9M1i2ukYho2zwausuaFjnpJqR+juleFdO8RQxaheREIIgixqeAe5orK+GHjdD4O0p7vbG8tsGCk8496K8qnOlFWOmoqzeh8P8AjvTm0nxnrWlkYNpfzQ/grkf0rEPHWvYf2u/D76D8adSuFj22+qRpexEDgkja/wCO5Sfxrx0nJwa9uMjgZNahmf5c8VznieN31BiR8o4rprOdYA58tWLLgZ7VkalCZHJxnJzUTZrE2fhFE0WrpIchSf6V71bQW9xGMqpOO4rxrwDGImCgDfjNeqaReYjGa8LE1+Wtqj38HTUqWhrfYLeFTIFXP06Vb0iMfZ5GDDD5xWLeXrzt5MfQctz+lUjr00FtICjRbSQM1phsdThVUpLQuthZOFkTXE1vb6gYZXAJOMnpV77Dathyin8K8/XUrzU7maGSFlV2yHJ/WujstQlhiEMrZKjg+tenVxKtzW0ZyUqF9G9TXvbmG2hIWNRjpXlfj++adXVT1rqde1HMZAY/nXAeIZR5Mksh+UCsVW9psTXpxgcLd27CQttIX19aNPuDDdRuP4XBq3qd1asiJA+8n9KZoGmXGpalHBEvJbJPpXQm+XU8+SV9D6S8A6/c3Hh+CSZiu1dqDPQUVL8I/DU2r+I9F0TG9GuE87ngxqdz/wDjoIorzoUFNtnRUrclkex/ts+CH13wFb+KbKLfeaG5MwAyWt3wG/I4P518Sn7tfqpf2lvf2U9leQpNbXEbRSxsMh0YYIPsQa/OX48/D28+G/j+60d45Dps5M+mzkcSwk9M/wB5fun6Z6EV63U82JxFs0QY+arMD6HpVlYYZgcZGOlZykA1oWhwN2cZFTNXRvBmdc6jPpsTz27sk0LFQQeme9elfDnVm1fQ4p5X3TDKyfWvK/FkUnl7owTv++B7VN8M/EZ0XVPs87EW05AP+yfWuDF4b2lJtLU7MJiXSq2b0PcvtcNtIVkdUJPUmql9dWMylTPH1zUrCC9jy6q4Ydazb3R7fYcxK49xyK8WgoXtM+hvzK5Xk1LS7dz5cy8e1VLTVFvr8RwEuM9ccU99NiUbVhRV74FSWscdpKjIgXac9K9uc4zpKMTy5R5KlxNdgEcjKxrzzxxciOwaJTyx2112vaiXkds5ZuAK8+8aMfJiUn5ixJqsNGxxYupdGHpUHn3Sp6nFemeCtN+yXSOYzkZyxFeZaVO8F3FJGcMrg896+gvhfpN34y1nT9H0eENc3JG9u0aj7zt6ADmtsQpdDnwrgr8x9Gfsp+GyVvfFE8eEANta579C5/kKK9q8LaLZ+HfD9no1gm23tYgik9WPdj7k5P40VrTgoRsc1WpzybNOuH+NHw30j4meEZNH1ACG7izJY3YHzQS46+6noR3FdxRWhmflv428M6z4O8TXXh7XrN7a9tnwQR8rr2dT3UjkGsxHIAr9IfjF8L/DfxM0H7DrEPk3sIP2S/iUebA39V9VPFfCXxZ+Ffi34a6o0GtWTTWDNi21GFSYJh25/hb1U88cZHNBrCV9DzjxLK0dvE6MQQx/GsXTVBu4pM/vBKuEx79a2dZcLbJIVDbXztPSs6wt5pdbgjhxJJKwIWPnr2pWu7BLTU9Z8C61JNI9pcHIUZRj/KvQYWtWiy+M1434WEtvqkiyPgxfKyjsfevQi8zW6ukpAxmvmMelSr6H0WAm50tTU1KSzjQ/dyK4TxJrscTGOEgt047VY1aS7nAAlIBrCj0Ke9vwgOAPmYnvXVh8WlHUVek5PQr2zTXL+fKeOw9K53xahlY45KjNdxe2Qs02EjIqv4L8CeJ/H/imPSfDelS3jFh58xUrDAp/ikfoo/U9ga9DDVOfU8zEx5VY4PwnpV5qurWmn2FpLeXl1MscFvChZ5GJwAAK/SL9m74SwfDLwtvvhHN4gvlDXsqnIiHURKfQdz3P4VD+z58CfDfwqtGvRs1LxFOpE9+6cRA9UiB+6vv1Pf0r16u++h5t+wUUUUhBRRRQAVX1Kxs9SsZbHULWC7tZl2yQzIHRx6EHg0UUAfPHxW/ZO8J+Iop7jwjfSeHrt+RCwMttnPpncv4Gvn5/2eviz4E1a5uz4dGrRRwN5d3psgmxnjhOH3fRT9aKKqEmndA9TzO0svE2k+IXt9W0fU7KSZ8st1bPG3Xr8wFeo2ZY2WxgQwX0oor57N4KVRM9zL6jULFS00q+vZBFbWd1cSE8LFEzE/gBXe+CfhN461PLQ+Hbm2Dnb5t6PIVR7hvmx9AaKKww+GhN2ZtisVOEbo9P8H/syacL0X/jPVnv8EEWVoDHH9GY8n8MV7z4e0PR/DumR6Zoem22n2cf3YoECjPqfU+55oor6GlTjTjaJ4NSpKo7yZo0UUVqZhRRRQB//9k=';
@@ -14989,6 +15020,7 @@ function dyPlace(){
   const b=dyBasePlace(), $=id=>document.getElementById(id), from=` (מתוך: ${b.where})`;
   const over=(t,el)=>({label:t,where:t+from,el,q:false});
   if($('classIdOv')) return over('חלון קוד כיתה',$('classIdOv'));
+  if($('ops')) return over('עמוד התפעול',null);
   if($('dy-admin')) return over('עמוד המורה',null);
   const dw=$('drawOv'); if(dw){ const t=dyStrip((dw.querySelector('.dw-head span')||{}).innerHTML)||'ניתוח ציור'; return {...over(t,dw),q:drawIsOpen()}; }
   if($('formula-modal')&&$('formula-modal').classList.contains('open')) return over('דף נוסחאות',$('formula-modal'));
@@ -15256,7 +15288,7 @@ async function dyAnswer(b,id){
   catch(e){ b.disabled=false; dyMsg('⚠️ לא נשלח: '+dyEsc(e.message),'bot'); }
 }
 
-// כניסת סוקרת ידנית (מהאזור האישי)
+// כניסת סוקר ידנית (מהאזור האישי)
 function dyLogin(){
   const code=(prompt('הקוד האישי שקיבלת:')||'').trim(); if(!code) return;
   const name='דפנה';
@@ -15294,6 +15326,92 @@ function dyAdminCopy(){
   const md=open.map((it,k)=>`## ${k+1}. ${it.type||''} – ${it.ctx?it.ctx.where+(it.ctx.id!==''?' #'+it.ctx.id:''):'כללי'}\n${it.ctx?dyCtxText(it.ctx)+'\n':''}${(it.chat||[]).map(m=>(m.r==='user'?(it.reviewer||'דפנה'):'דפנה ים')+': '+dyUserText(m.t)).join('\n')}\n${it.lesson?'לקח: '+it.lesson:''}`).join('\n\n');
   const txt='תיקוני תוכן מדפנה (סוקרת) לאפליקציה "תירגול אינטרקטיבי בכימיה" – לבדוק כל אחד ולתקן ב-index.html:\n\n'+md;
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('הועתק ('+open.length+' תיקונים)'),()=>prompt('העתק:',txt));
+}
+
+// ── נוי נוביק – תפעול: מסך למנהל בלבד. כל הנתונים מגיעים מהשרת אחרי קוד המנהל (fb_list).
+// במאגר הציבורי אין כאן שמות, הערות או נתוני כיסוי: הם ב־ops.json במאגר הפרטי. אין כאן נתוני תלמידים.
+const OPS_ST={open:'בתור לסבב',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
+let OPS={items:[],ops:null,filter:'all',more:false};
+function opsEl(){ return document.getElementById('opsBody'); }
+function opsCode(){ try{ return localStorage.getItem('chem_admin_code')||''; }catch(e){ return ''; } }
+function opsOpen(){
+  let ov=document.getElementById('ops'); if(!ov){ ov=document.createElement('div'); ov.id='ops'; document.body.appendChild(ov); }
+  ov.innerHTML=`<div class="ops-wrap"><div class="ops-top"><button onclick="opsClose()">← חזרה</button><b>נוי נוביק – תפעול</b><button id="opsRe" onclick="opsLoad()" aria-label="רענון">⟳</button></div><div id="opsBody"></div></div>`;
+  document.body.classList.add('ops-on'); opsCode()?opsLoad():opsAsk('');
+}
+function opsClose(){ const o=document.getElementById('ops'); if(o) o.remove(); document.body.classList.remove('ops-on'); OPS={items:[],ops:null,filter:'all',more:false}; }
+function opsExit(){ try{ localStorage.removeItem('chem_admin_code'); }catch(e){} opsClose(); }
+function opsAsk(msg){
+  document.getElementById('opsRe').style.visibility='hidden';
+  opsEl().innerHTML=`<form class="ops-card ops-login" onsubmit="event.preventDefault();opsLoad(document.getElementById('opsCode').value.trim())"><label for="opsCode">הקוד שלך</label><input id="opsCode" type="password" autocomplete="current-password" dir="ltr">${msg?`<div class="ops-bad" role="alert">${dyEsc(msg)}</div>`:''}<button>כניסה</button><small>המסך הזה לנוי בלבד. הקוד נשמר בטלפון הזה עד שלוחצים "יציאה".</small></form>`;
+}
+async function opsLoad(typed){
+  const code=typed||opsCode(); if(!code) return opsAsk('');
+  const re=document.getElementById('opsRe'); re.style.visibility=''; re.disabled=true; if(!OPS.items.length) opsEl().innerHTML='<div class="ops-card">טוען…</div>';
+  try{
+    const d=await dyApi({action:'fb_list',adminCode:code});
+    if(typed) try{ localStorage.setItem('chem_admin_code',code); }catch(e){}
+    await dyLoadLessons();
+    if(!opsEl()) return;
+    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
+  }catch(e){
+    if(!opsEl()) return;
+    if(/ADMIN_CODE/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} OPS.items=[]; return opsAsk('הקוד לא נכון. אם החלפת אותו בשרת, צריך להקליד כאן את החדש.'); }
+    opsEl().innerHTML=`<div class="ops-card"><b>אין חיבור לשרת</b><div>אם הטלפון מחובר לרשת של בית ספר, ייתכן שהיא חוסמת את השרת. נסה בנתונים סלולריים.</div><small>${dyEsc(e.message)}</small></div>`;
+  }finally{ if(re) re.disabled=false; }
+}
+const opsDay=t=>{ const d=new Date(t); return isNaN(d)?'':d.getDate()+'.'+(d.getMonth()+1); };
+const opsBank=it=>{ const m=String(it.ctx&&it.ctx.where||'').match(/\(([a-z0-9]+)\)/); return m?m[1]:''; };
+// כמה שעות פעילות (8 עד 23, שעון הטלפון) עברו מאז שההערה נשמרה. הסבב רץ כל שעה בשעות האלה
+function opsWaited(ts,now=Date.now()){ let n=0; for(let t=ts;t<now&&n<50;t+=3600000){ const h=new Date(t).getHours(); if(h>=8&&h<23) n++; } return n; }
+function opsData(){
+  const o=OPS.ops||{}, skip=new Set(o.skip||[]), all=OPS.items.filter(i=>!skip.has(i.id)&&i.type!=='אישור');
+  const isUp=i=>i.type===DY_UP_TYPE, ups=all.filter(isUp), notes=all.filter(i=>!isUp(i)&&i.type!=='תשובה על חומר');
+  const n=s=>notes.filter(i=>s.includes(i.status)).length;
+  const pend=OPS.items.filter(i=>i.status==='open'||i.status==='doing');
+  const stuck=pend.filter(i=>opsWaited(i.ts)>(isUp(i)?8:2));
+  const last=OPS.items.map(i=>i.fixedAt||'').sort().pop()||'';
+  const T=o.topics||{}, topics=CHAPTERS.flatMap(c=>c.topics.map(t=>{
+    const r=T[t.id]||{}, mine=notes.filter(i=>opsBank(i)===(t.game||t.id)), c0=(r.notes||0)+mine.length, f0=(r.fixed||0)+mine.filter(i=>i.status==='fixed').length;
+    return {ch:c.num,title:t.title,by:r.by||'',plan:r.plan||'',done:r.done||'',notes:c0,fixed:f0,st:r.done?'done':r.by?(c0?'work':'by'):'none'}; }));
+  return {o,ups,notes,n,pend,stuck,last,topics,cnt:s=>topics.filter(t=>t.st===s).length,wait:Array.isArray(o.waiting)?o.waiting:[]};
+}
+function opsNote(it){
+  const q=it.ctx&&it.ctx.text, said=it.text||(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>dyUserText(m.t)).join('');
+  return `<details class="ops-it s-${dyEsc(it.status).replace(/\W/g,'')}"><summary><span class="ops-st">${dyEsc(OPS_ST[it.status]||it.status)}</span><span class="ops-l"><b>${dyEsc(it.reviewer||'')}</b> · ${opsDay(it.ts)}${(w=>w?' · '+dyEsc(w):'')(String(it.ctx&&it.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,'').trim())}</span><span class="ops-s">${dyEsc(said||it.type||'')}</span></summary>
+    ${q?`<div><small>המקום:</small> ${dyEsc(q)}</div>`:''}${it.fix?`<div class="ops-fix"><small>${it.status==='ask'?'מה שאלנו את המורה:':it.status==='rejected'?'למה לא שונה:':'מה נעשה:'}</small> ${dyEsc(it.fix).replace(/\n/g,'<br>')}</div>`:'<div>עוד לא טופל.</div>'}</details>`;
+}
+function opsNotesHtml(d){
+  const F=[['all','הכול',d.notes.length],['open','חדשות',d.n(['open','doing'])],['fixed','תוקנו',d.n(['fixed'])],['rejected','לא שונו',d.n(['rejected'])]];
+  const on=d.notes.filter(i=>OPS.filter==='all'||i.status===OPS.filter||(OPS.filter==='open'&&i.status==='doing')), cut=OPS.more?on:on.slice(0,5);
+  return `<div class="ops-f">${F.map(([k,t,c])=>`<button aria-pressed="${OPS.filter===k}" onclick="opsFilter('${k}')">${t} ${c}</button>`).join('')}</div>${cut.map(opsNote).join('')||'<div class="ops-none">אין הערות להצגה.</div>'}${on.length>cut.length?`<button class="ops-b" onclick="OPS.more=true;opsNotes()">עוד ${on.length-cut.length}</button>`:''}`;
+}
+function opsNotes(){ document.getElementById('opsNotes').innerHTML=opsNotesHtml(opsData()); }
+function opsFilter(k){ OPS.filter=k; OPS.more=false; opsNotes(); }
+function opsRender(){
+  const d=opsData(), o=d.o, sec=(t,h,c)=>`<section class="ops-card"><h3>${t}${c!=null?` <span>${c}</span>`:''}</h3>${h}</section>`;
+  const none=t=>`<div class="ops-none">${t}</div>`, cov=OPS.ops&&o.topics;
+  const day=s=>{ const m=String(s||'').match(/^\d{4}-(\d\d)-(\d\d)/); return m?(+m[2])+'.'+(+m[1]):''; };
+  const S={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
+  const pulse=d.stuck.length?`<div class="ops-pulse bad"><b>${d.stuck.length===1?'פריט אחד מחכה':d.stuck.length+' פריטים מחכים'} יותר מהרגיל.</b> ייתכן שהסבב של דפנה עצר. כדאי לבדוק.</div>`
+    :d.pend.length?`<div class="ops-pulse"><b>${d.pend.length===1?'פריט אחד בתור':d.pend.length+' פריטים בתור'}</b> לסבב הקרוב.</div>`
+    :`<div class="ops-pulse ok"><b>הכול טופל.</b>${d.last?' הטיפול האחרון: '+day(d.last)+'.':''} כשאין הערות חדשות, אי אפשר לראות מכאן אם הסבב רץ.</div>`;
+  const learned=d.o&&OPS.items.filter(i=>i.lesson&&i.status==='fixed').sort((a,b)=>String(b.fixedAt||'').localeCompare(String(a.fixedAt||''))).slice(0,4);
+  const links=(o.links||[]).filter(l=>/^https:\/\/[^\s"'<>]+$/.test(l.url||''));
+  opsEl().innerHTML=
+    (OPS.ops?'':'<div class="ops-card ops-bad">השרת לא החזיר את נתוני הכיסוי ואת מה שמחכה לך. צריך להדביק ב־Cloudflare את קוד השרת המעודכן. שאר הנתונים כאן מלאים.</div>')
+    +(OPS.ops?sec('מחכה להחלטה שלך',d.wait.map(w=>`<details class="ops-it s-ask"><summary><span class="ops-l"><b>${dyEsc(w.title)}</b>${w.since?' · מ־'+day(w.since):''}</span></summary><div>${dyEsc(w.text||'')}</div></details>`).join('')||none('אין כרגע החלטות פתוחות.'),d.wait.length):'')
+    +sec('הסבב של דפנה ים',pulse)
+    +sec('הערות המורים',`<div id="opsNotes">${opsNotesHtml(d)}</div>`,d.notes.length)
+    +sec('חומר שמורים העלו',d.ups.map(u=>opsNote({...u,ctx:null,text:(u.upload&&u.upload.files||[]).map(f=>f.name).join(', ')||(u.ctx&&u.ctx.text)||''})).join('')||none('עוד לא הועלה חומר.'),d.ups.length)
+    +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נגמרו',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
+      <div class="ops-bar" aria-hidden="true">${['done','work','by','none'].map(s=>`<i class="t-${s}" style="flex:${d.cnt(s)}"></i>`).join('')}</div>
+      ${o.rounds&&o.rounds.a?`<small>סבב א' מסתיים ב־${day(o.rounds.a)}. נושא נחשב גמור רק כשהמורה כתב שסיים לבדוק את כולו.</small>`:''}
+      ${CHAPTERS.map(c=>{ const L=d.topics.filter(t=>t.ch===c.num); return `<details class="ops-ch"><summary><b>${dyEsc(c.title)}</b><span>${L.filter(t=>t.by).length} מתוך ${L.length} אצל מורה</span></summary>${L.map(t=>`<div class="ops-t"><i class="t-${t.st}"></i><div>${dyEsc(t.title)}<small>${S[t.st]}${t.by?' · '+dyEsc(t.by):t.plan?' · הצעה: '+dyEsc(t.plan):''}${t.done?' · '+day(t.done):''}${t.notes?` · ${t.notes===1?'הערה אחת'+(t.fixed?', תוקנה':''):t.notes+' הערות, '+(t.fixed===t.notes?'כולן תוקנו':t.fixed+' תוקנו')}`:''}</small></div></div>`).join('')}</details>`; }).join('')}
+      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים, סבב ב'</b><span>${o.rounds&&o.rounds.b?'עד '+day(o.rounds.b):''}</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נגמר · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
+    +sec('מה דפנה למדה לאחרונה',(learned.map(i=>`<div class="ops-le">${dyEsc(i.lesson)}<small>${day(i.fixedAt)}</small></div>`).join('')||none('עוד אין לקחים.'))+`<small>בסך הכול היא עובדת לפי ${DY_LESSONS.length} כללים.</small>`)
+    +(links.length?sec('מסמכים',links.map(l=>`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
+    +`<div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
 }
 
 document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()) dyStart(); });
