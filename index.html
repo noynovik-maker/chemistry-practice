@@ -398,6 +398,7 @@ header p::before{content:'⚗';font-size:14px;opacity:.6;}
   box-shadow:0 0 22px rgba(239,68,68,.3),0 6px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(248,113,113,.1);
 }
 .shape-btn.disabled{cursor:default;}
+.shape-btn.picked:not(.disabled){border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf24;}
 .shape-icon{font-size:20px;}
 .shape-svg-wrap{display:flex;align-items:center;justify-content:center;width:100%;padding:10px 4px 6px;border-radius:12px;margin-bottom:2px;}
 .shape-svg-wrap svg{width:100%;max-width:80px;height:auto;display:block;}
@@ -1781,7 +1782,9 @@ body.dy-on .ops-top{padding-top:6px}
       <div class="options" id="rOptions"></div>
       <div class="feedback" id="rFeedback"></div>
       <div class="actions">
-        <button class="btn btn-check" id="rBtnCheck" onclick="rCheck()" disabled>בדוק תשובה</button>
+        <div class="conf-wrap" id="rConfRow"><div class="conf-q">כמה אתה בטוח בתשובה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="rBtnSure" onclick="rCheck('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="rBtnGuess" onclick="rCheck('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
         <button class="btn btn-next show" id="rBtnNext" onclick="rNext()" style="display:none">שאלה הבאה ←</button>
       </div>
     </div>
@@ -1806,7 +1809,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר אטום על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -2107,6 +2110,9 @@ body.dy-on .ops-top{padding-top:6px}
         <div class="mol-step" id="mStep1">
           <div class="mol-step-title active" id="mStep1Title">① בחר מבנה מרחבי</div>
           <div class="shapes-grid" id="mShapesGrid"></div>
+          <div class="conf-wrap" id="mConfRow" style="margin-top:12px"><div class="conf-q">כמה אתה בטוח במבנה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="mBtnSure" onclick="mAnswerShape('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="mBtnGuess" onclick="mAnswerShape('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
           <div class="mol-feedback" id="mShapeFb"></div>
         </div>
         <div class="mol-step" id="mStep2" style="opacity:.4;pointer-events:none;">
@@ -2143,7 +2149,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר מולקולה על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -2412,7 +2418,9 @@ body.dy-on .ops-top{padding-top:6px}
       <div class="options" id="radOptions"></div>
       <div class="feedback" id="radFeedback"></div>
       <div class="actions">
-        <button class="btn btn-check" id="radBtnCheck" onclick="radCheck()" disabled>בדוק תשובה</button>
+        <div class="conf-wrap" id="radConfRow"><div class="conf-q">כמה אתה בטוח בתשובה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="radBtnSure" onclick="radCheck('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="radBtnGuess" onclick="radCheck('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
         <button class="btn btn-next" id="radBtnNext" onclick="radNext()" style="display:none">שאלה הבאה ←</button>
       </div>
     </div>
@@ -2441,7 +2449,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר אטום על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -2663,7 +2671,9 @@ body.dy-on .ops-top{padding-top:6px}
       <div class="options" id="ionOptions"></div>
       <div class="feedback" id="ionFeedback"></div>
       <div class="actions">
-        <button class="btn btn-check" id="ionBtnCheck" onclick="ionCheck()" disabled>בדוק תשובה</button>
+        <div class="conf-wrap" id="ionConfRow"><div class="conf-q">כמה אתה בטוח בתשובה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="ionBtnSure" onclick="ionCheck('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="ionBtnGuess" onclick="ionCheck('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
         <button class="btn btn-next" id="ionBtnNext" onclick="ionNext()" style="display:none">שאלה הבאה ←</button>
       </div>
     </div>
@@ -2692,7 +2702,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר אטום על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -2917,7 +2927,9 @@ body.dy-on .ops-top{padding-top:6px}
       <div class="options" id="covalOptions"></div>
       <div class="feedback" id="covalFeedback"></div>
       <div class="actions">
-        <button class="btn btn-check" id="covalBtnCheck" onclick="covalCheck()" disabled>בדוק תשובה</button>
+        <div class="conf-wrap" id="covalConfRow"><div class="conf-q">כמה אתה בטוח בתשובה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="covalBtnSure" onclick="covalCheck('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="covalBtnGuess" onclick="covalCheck('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
         <button class="btn btn-next" id="covalBtnNext" onclick="covalNext()" style="display:none">שאלה הבאה ←</button>
       </div>
       <div class="m3-box" id="covalM3"><div class="m3-stage"></div><div class="m3-cap"></div></div>
@@ -2947,7 +2959,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר אטום על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -3161,7 +3173,9 @@ body.dy-on .ops-top{padding-top:6px}
       <div class="options" id="polarOptions"></div>
       <div class="feedback" id="polarFeedback"></div>
       <div class="actions">
-        <button class="btn btn-check" id="polarBtnCheck" onclick="polarCheck()" disabled>בדוק תשובה</button>
+        <div class="conf-wrap" id="polarConfRow"><div class="conf-q">כמה אתה בטוח בתשובה?</div><div class="conf-btns">
+          <button class="btn btn-check conf-sure" id="polarBtnSure" onclick="polarCheck('sure')" disabled>✓ בטוח – בדוק</button>
+          <button class="btn btn-check conf-guess" id="polarBtnGuess" onclick="polarCheck('guess')" disabled>🤔 מנחש – בדוק</button></div></div>
         <button class="btn btn-next" id="polarBtnNext" onclick="polarNext()" style="display:none">שאלה הבאה ←</button>
       </div>
       <div class="m3-box" id="polarM3"><div class="m3-stage"></div><div class="m3-cap"></div></div>
@@ -3190,7 +3204,7 @@ body.dy-on .ops-top{padding-top:6px}
 </svg></span>
           <div>
             <div class="formative-header-title">הערכה מעצבת</div>
-            <div class="formative-header-sub">משוב אישי מד"ר אטום על הביצועים שלך</div>
+            <div class="formative-header-sub">איפה אתה עומד, מה מכשיל אותך, ומה הצעד הבא</div>
           </div>
         </div>
         <div class="formative-body">
@@ -3402,8 +3416,9 @@ const RQUESTIONS=[
 ];
 let rMode='all',rQs=[],rCur=0,rScoreVal=0,rAnswers=[],rDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 function rSelectMode(el,m){rMode=m;document.querySelectorAll('#radio-start .mode-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
-function rStartQuiz(){
-  rQs=drawBalanced(RQUESTIONS.filter(q=>!q.out&&(rMode==='all'||q.difficulty===rMode)),GAME_ROUND).map(qShuffle);
+function rStartQuiz(qs){
+  gmRound(qs);
+  rQs=qs||drawBalanced(RQUESTIONS.filter(q=>!q.out&&(rMode==='all'||q.difficulty===rMode)),GAME_ROUND).map(qShuffle);
   rCur=0;rScoreVal=0;rAnswers=[];rDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('radio-start');show('radio-quiz');
   rRender();
@@ -3427,8 +3442,7 @@ function rRender(){
     d.onclick=()=>rToggle(d,q);c.appendChild(d);
   });
   const fb=document.getElementById('rFeedback');fb.className='feedback';fb.textContent='';
-  document.getElementById('rBtnCheck').disabled=true;
-  document.getElementById('rBtnCheck').style.display='block';
+  gmAsk('r');
   document.getElementById('rBtnNext').style.display='none';
   const card=document.getElementById('rQCard');card.style.animation='none';void card.offsetWidth;card.style.animation='slideUp .35s ease both';
 }
@@ -3436,9 +3450,9 @@ function rToggle(div,q){
   if(div.classList.contains('disabled'))return;
   if(!q.multi){document.querySelectorAll('#rOptions .opt').forEach(o=>o.classList.remove('selected'));}
   div.classList.toggle('selected');
-  document.getElementById('rBtnCheck').disabled=![...document.querySelectorAll('#rOptions .opt.selected')].length;
+  gmConf('r',[...document.querySelectorAll('#rOptions .opt.selected')].length);
 }
-function rCheck(){
+function rCheck(conf){
   const q=rQs[rCur];
   const sel=[...document.querySelectorAll('#rOptions .opt.selected')].map(o=>+o.dataset.idx);
   document.querySelectorAll('#rOptions .opt').forEach(o=>{
@@ -3452,16 +3466,16 @@ function rCheck(){
   if(ok)rScoreVal+=pts;
   rDiff[q.difficulty].t++;
   if(ok)rDiff[q.difficulty].c++;
-  rAnswers.push({q,sel,ok});
+  rAnswers.push({q,sel,ok,...gmMeta(conf)});
   const fb=document.getElementById('rFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+gmTrapBox(q,sel);}
   document.getElementById('rScore').textContent=rScoreVal;
   const de=rDiff.easy,dm=rDiff.medium,dh=rDiff.hard;
   document.getElementById('rEasy').textContent=de.c+'/'+de.t;
   document.getElementById('rMed').textContent=dm.c+'/'+dm.t;
   document.getElementById('rHard').textContent=dh.c+'/'+dh.t;
-  document.getElementById('rBtnCheck').style.display='none';
+  document.getElementById('rConfRow').style.display='none';
   document.getElementById('rBtnNext').style.display='block';
 }
 function rNext(){
@@ -3489,7 +3503,7 @@ function rShowResult(){
   document.getElementById('rBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
   if(!rAnswers.filter(a=>!a.ok).length);
 
-  generateFormative('r','רדיואקטיביות',rAnswers);}
+  gmFeedback('radio',rAnswers);}
 function rRestart(){hide('radio-result');document.getElementById('r-formative').style.display='none';show('radio-start');}
 function toggleRadioLegend(){
   const t=document.getElementById('rLegendToggle'),c=document.getElementById('rLegendCollapse');
@@ -3679,15 +3693,16 @@ const SHAPE_TEXT={'קווי':'#a5b4fc','זוויתי':'#fda4af','משולש מי
 
 let mQueue=[],mIdx=0,mScoreVal=0,mRight=0,mWrong=0,mStreak=0,mMaxStreak=0;
 let mShapeDone=false,mPolarDone=false,mShapeOk=false,mPolarOk=false;
-let mErrors=[];
+let mErrors=[],mAns=[],mPick='';
 
-function mStartGame(){
+function mStartGame(qs){
+  gmRound(qs);
   // 5 easy molecules first (simple, well-known)
   const easyFirst = ['H₂O','CO₂','CH₄','NH₃','HCl'];
   const easy5 = MOLECULES.filter(m=>!m.out&&easyFirst.includes(m.f));
   const aspirin = MOLECULES.filter(m=>m.f&&m.f.includes('אספירין'));
   const rest = shuffle(MOLECULES.filter(m=>!m.out&&!easyFirst.includes(m.f)&&(!m.f||!m.f.includes('אספירין'))));
-  mQueue=[...easy5,...rest,...aspirin];mIdx=0;mScoreVal=0;mRight=0;mWrong=0;mStreak=0;mMaxStreak=0;mErrors=[];
+  mQueue=qs||[...easy5,...rest,...aspirin]; mAns=[];mIdx=0;mScoreVal=0;mRight=0;mWrong=0;mStreak=0;mMaxStreak=0;mErrors=[];
   hide('mol-start');show('mol-quiz');
   mRender();
 }
@@ -3706,7 +3721,7 @@ function mRender(){
   const imgEl=document.getElementById('mMolImgEl');
   if(mol.img){imgEl.src=mol.img;imgWrap.style.display='block';}
   else{imgWrap.style.display='none';imgEl.src='';}
-  mShapeDone=false;mPolarDone=false;mShapeOk=false;mPolarOk=false;
+  mShapeDone=false;mPolarDone=false;mShapeOk=false;mPolarOk=false;mPick='';gmAsk('m');
 
   // step 1
   const step1=document.getElementById('mStep1');
@@ -3722,7 +3737,7 @@ function mRender(){
     const shapeColors={'קווי':'#a5b4fc','זוויתי':'#fda4af','משולש מישורי':'#86efac','פירמידה משולשת':'#fde68a','טטראדר':'#67e8f9'};
     const im=m3ShapeImg(s);
     b.innerHTML=`<div class="shape-svg-wrap">${im?`<img class="m3-img" src="${im}" alt="">`:SHAPE_SVGS[s]}</div><span style="color:${shapeColors[s]};font-size:13px;font-weight:800;letter-spacing:.3px;">${s}</span>`;
-    b.onclick=()=>mAnswerShape(s,mol);
+    b.onclick=()=>{ if(mShapeDone) return; mPick=s; grid.querySelectorAll('.shape-btn').forEach(x=>x.classList.toggle('picked',x===b)); gmConf('m',true); };
     grid.appendChild(b);
   });
 
@@ -3746,9 +3761,11 @@ function mRender(){
 
   const card=document.getElementById('mQCard');card.style.animation='none';void card.offsetWidth;card.style.animation='slideUp .3s ease both';
 }
-function mAnswerShape(chosen,mol){
-  if(mShapeDone)return;mShapeDone=true;
+function mAnswerShape(conf){
+  if(mShapeDone||!mPick)return;mShapeDone=true;
+  const mol=mQueue[mIdx],chosen=mPick; document.getElementById('mConfRow').style.display='none';
   mShapeOk=(chosen===mol.s);
+  mAns.push({mol,shape:chosen,polar:null,...gmMeta(conf)});
   const btns=document.querySelectorAll('#mShapesGrid .shape-btn');
   btns.forEach(b=>{
     b.classList.add('disabled');
@@ -3758,7 +3775,7 @@ function mAnswerShape(chosen,mol){
   });
   const fb=document.getElementById('mShapeFb');
   if(mShapeOk){fb.textContent='✅ נכון! מבנה '+mol.s;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
+  else{fb.textContent='❌ לא נכון. המבנה הנכון: '+mol.s+'. '+mol.r;fb.className='mol-feedback bad';fb.insertAdjacentHTML('beforeend',gmTrapBox({traps:{x:gmTrapText('mol',gmMolTrap(mol,chosen,null))}},['x'])+drawTipWrongHTML('mol'));}
   document.getElementById('mStep1Title').className='mol-step-title done';
   // unlock step 2
   const step2=document.getElementById('mStep2');
@@ -3769,14 +3786,14 @@ function mAnswerShape(chosen,mol){
 function mAnswerPolar(chosen){
   if(mPolarDone)return;mPolarDone=true;
   const mol=mQueue[mIdx];
-  mPolarOk=(chosen===mol.p);
+  mPolarOk=(chosen===mol.p); if(mAns.length) mAns[mAns.length-1].polar=chosen;
   const yes=document.getElementById('mPolarYes'),no=document.getElementById('mPolarNo');
   yes.classList.add('disabled');no.classList.add('disabled');
   if(mol.p){yes.classList.add('selected-ok');if(!mPolarOk)no.classList.add('selected-bad');}
   else{no.classList.add('selected-ok');if(!mPolarOk)yes.classList.add('selected-bad');}
   const fb=document.getElementById('mPolarFb');
   if(mPolarOk){fb.textContent='✅ נכון! '+(mol.p?'קוטבי':'לא קוטבי')+'. '+mol.r;fb.className='mol-feedback ok';}
-  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';if(mShapeOk)fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
+  else{fb.textContent='❌ לא נכון. '+mol.r;fb.className='mol-feedback bad';fb.insertAdjacentHTML('beforeend',gmTrapBox({traps:{x:gmTrapText('mol',gmMolTrap(mol,null,chosen))}},['x']));if(mShapeOk)fb.insertAdjacentHTML('beforeend',drawTipWrongHTML('mol'));}
   document.getElementById('mStep2Title').className='mol-step-title done';
   // scoring: 2 pts for shape + 1 for polar
   const pts=(mShapeOk?2:0)+(mPolarOk?1:0);
@@ -3816,16 +3833,7 @@ function mShowResult(early){
   document.getElementById('mBkR').textContent=mRight+'/'+(total||'?');
   document.getElementById('mBkW').textContent=mWrong;
   document.getElementById('mBkS').textContent=mMaxStreak;
-  // build synthetic answers array for formative
-  const molAnswers=[];
-  for(let i=0;i<Math.min(mIdx+1,mQueue.length);i++){
-    const answered=i<mIdx||(i===mIdx&&mShapeDone);
-    if(answered){
-      const isRight=!mErrors.find(e=>e===mQueue[i]);
-      molAnswers.push({q:{text:mQueue[i].f+' – '+mQueue[i].n,difficulty:i<10?'easy':i<25?'medium':'hard'},ok:isRight});
-    }
-  }
-  if(molAnswers.length>0) generateFormative('m','מבנה מולקולות',molAnswers);
+  if(mAns.length) gmFeedback('mol',mAns.map(gmMolAnswer));
 }
 function mRestart(){hide('mol-result');document.getElementById('m-formative').style.display='none';show('mol-start');}
 function toggleMolLegend(){
@@ -3910,7 +3918,7 @@ async function sendAI(){
   const text=input.value.trim();if(!text)return;
   document.getElementById('quickBtns').style.display='none';
   addMsg(text,'user');
-  {const qz=document.getElementById('gq-quiz'); if(qz&&qz.classList.contains('active')) gqHelpN++;}
+  {const qz=document.getElementById('gq-quiz'); if((qz&&qz.classList.contains('active'))||gmPlaying()) gqHelpN++;}
   aiHistory.push({role:'user',content:text});
   input.value='';input.style.height='auto';
   aiLoading=true;document.getElementById('aiSend').disabled=true;showTyping();
@@ -4122,8 +4130,9 @@ const RADIUS_QUESTIONS = [
 let radQs=[],radCur=0,radScoreVal=0,radRightV=0,radWrongV=0,radStreakV=0,radAnswers=[];
 let radDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
-function radStartQuiz(){
-  radQs=drawBalanced(RADIUS_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
+function radStartQuiz(qs){
+  gmRound(qs);
+  radQs=qs||drawBalanced(RADIUS_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   radCur=0;radScoreVal=0;radRightV=0;radWrongV=0;radStreakV=0;radAnswers=[];
   radDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('rad-start');show('rad-quiz');
@@ -4148,8 +4157,7 @@ function radRender(){
     d.onclick=()=>radToggle(d,q);c.appendChild(d);
   });
   const fb=document.getElementById('radFeedback');fb.className='feedback';fb.textContent='';
-  document.getElementById('radBtnCheck').disabled=true;
-  document.getElementById('radBtnCheck').style.display='block';
+  gmAsk('rad');
   document.getElementById('radBtnNext').style.display='none';
   document.getElementById('radScore').textContent=radScoreVal;
   document.getElementById('radRight').textContent=radRightV;
@@ -4161,9 +4169,9 @@ function radToggle(div,q){
   if(div.classList.contains('disabled'))return;
   if(!q.multi){document.querySelectorAll('#radOptions .opt').forEach(o=>o.classList.remove('selected'));}
   div.classList.toggle('selected');
-  document.getElementById('radBtnCheck').disabled=![...document.querySelectorAll('#radOptions .opt.selected')].length;
+  gmConf('rad',[...document.querySelectorAll('#radOptions .opt.selected')].length);
 }
-function radCheck(){
+function radCheck(conf){
   const q=radQs[radCur];
   const sel=[...document.querySelectorAll('#radOptions .opt.selected')].map(o=>+o.dataset.idx);
   document.querySelectorAll('#radOptions .opt').forEach(o=>{
@@ -4176,15 +4184,15 @@ function radCheck(){
   const pts={easy:1,medium:2,hard:3}[q.difficulty];
   if(ok){radScoreVal+=pts;radRightV++;radStreakV++;}else{radWrongV++;radStreakV=0;}
   radDiff[q.difficulty].t++;if(ok)radDiff[q.difficulty].c++;
-  radAnswers.push({q,sel,ok});
+  radAnswers.push({q,sel,ok,...gmMeta(conf)});
   const fb=document.getElementById('radFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+gmTrapBox(q,sel);}
   document.getElementById('radScore').textContent=radScoreVal;
   document.getElementById('radRight').textContent=radRightV;
   document.getElementById('radWrong').textContent=radWrongV;
   document.getElementById('radStreak').textContent=radStreakV;
-  document.getElementById('radBtnCheck').style.display='none';
+  document.getElementById('radConfRow').style.display='none';
   document.getElementById('radBtnNext').style.display='block';
 }
 function radNext(){
@@ -4211,7 +4219,7 @@ function radShowResult(){
   document.getElementById('radBkM').textContent=dm.t?dm.c+'/'+dm.t:'—';
   document.getElementById('radBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
 
-  generateFormative('rad','רדיוס אטומי ויוני',radAnswers);}
+  gmFeedback('radius',radAnswers);}
 function radRestart(){hide('rad-result');document.getElementById('rad-formative').style.display='none';show('rad-start');}
 function toggleRadiusLegend(){
   const t=document.getElementById('radLegendToggle'),c=document.getElementById('radLegendCollapse');
@@ -4262,8 +4270,9 @@ const ION_QUESTIONS = [
 let ionQs=[],ionCur=0,ionScoreVal=0,ionAnswers=[];
 let ionDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
-function ionStartQuiz(){
-  ionQs=drawBalanced(ION_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
+function ionStartQuiz(qs){
+  gmRound(qs);
+  ionQs=qs||drawBalanced(ION_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   ionCur=0;ionScoreVal=0;ionAnswers=[];
   ionDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('ion-start');show('ion-quiz');
@@ -4288,8 +4297,7 @@ function ionRender(){
     d.onclick=()=>ionToggle(d,q);c.appendChild(d);
   });
   const fb=document.getElementById('ionFeedback');fb.className='feedback';fb.textContent='';
-  document.getElementById('ionBtnCheck').disabled=true;
-  document.getElementById('ionBtnCheck').style.display='block';
+  gmAsk('ion');
   document.getElementById('ionBtnNext').style.display='none';
   const de=ionDiff.easy,dm=ionDiff.medium,dh=ionDiff.hard;
   document.getElementById('ionEasy').textContent=de.c+'/'+de.t;
@@ -4301,9 +4309,9 @@ function ionToggle(div,q){
   if(div.classList.contains('disabled'))return;
   if(!q.multi){document.querySelectorAll('#ionOptions .opt').forEach(o=>o.classList.remove('selected'));}
   div.classList.toggle('selected');
-  document.getElementById('ionBtnCheck').disabled=![...document.querySelectorAll('#ionOptions .opt.selected')].length;
+  gmConf('ion',[...document.querySelectorAll('#ionOptions .opt.selected')].length);
 }
-function ionCheck(){
+function ionCheck(conf){
   const q=ionQs[ionCur];
   const sel=[...document.querySelectorAll('#ionOptions .opt.selected')].map(o=>+o.dataset.idx);
   document.querySelectorAll('#ionOptions .opt').forEach(o=>{
@@ -4316,16 +4324,16 @@ function ionCheck(){
   const pts={easy:1,medium:2,hard:3}[q.difficulty];
   if(ok)ionScoreVal+=pts;
   ionDiff[q.difficulty].t++;if(ok)ionDiff[q.difficulty].c++;
-  ionAnswers.push({q,sel,ok});
+  ionAnswers.push({q,sel,ok,...gmMeta(conf)});
   const fb=document.getElementById('ionFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`;}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+gmTrapBox(q,sel);}
   document.getElementById('ionScore').textContent=ionScoreVal;
   const de=ionDiff.easy,dm=ionDiff.medium,dh=ionDiff.hard;
   document.getElementById('ionEasy').textContent=de.c+'/'+de.t;
   document.getElementById('ionMed').textContent=dm.c+'/'+dm.t;
   document.getElementById('ionHard').textContent=dh.c+'/'+dh.t;
-  document.getElementById('ionBtnCheck').style.display='none';
+  document.getElementById('ionConfRow').style.display='none';
   document.getElementById('ionBtnNext').style.display='block';
 }
 function ionNext(){
@@ -4352,7 +4360,7 @@ function ionShowResult(){
   document.getElementById('ionBkM').textContent=dm.t?dm.c+'/'+dm.t:'—';
   document.getElementById('ionBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
 
-  generateFormative('ion','אנרגיית יינון וזיקה אלקטרונית',ionAnswers);}
+  gmFeedback('ion',ionAnswers);}
 function ionRestart(){hide('ion-result');document.getElementById('ion-formative').style.display='none';show('ion-start');}
 function toggleIonLegend(){
   const t=document.getElementById('ionLegendToggle'),c=document.getElementById('ionLegendCollapse');
@@ -4683,8 +4691,9 @@ const COVAL_QUESTIONS=[
 let covalQs=[],covalCur=0,covalScoreVal=0,covalAnswers=[];
 let covalDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
-function covalStartQuiz(){
-  covalQs=drawBalanced(COVAL_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
+function covalStartQuiz(qs){
+  gmRound(qs);
+  covalQs=qs||drawBalanced(COVAL_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   covalCur=0;covalScoreVal=0;covalAnswers=[];
   covalDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('coval-start');show('coval-quiz');covalRender();
@@ -4729,8 +4738,7 @@ function covalRender(){
 
   document.getElementById('covalFeedback').className='feedback';
   m3Hide(document.getElementById('covalM3'));
-  document.getElementById('covalBtnCheck').disabled=true;
-  document.getElementById('covalBtnCheck').style.display='block';
+  gmAsk('coval');
   document.getElementById('covalBtnNext').style.display='none';
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
@@ -4745,9 +4753,9 @@ function covalToggle(div,q){
     document.querySelectorAll(isText?'#covalOptions .opt':'#covalOptions .svg-opt').forEach(o=>o.classList.remove('selected'));
   }
   div.classList.toggle('selected');
-  document.getElementById('covalBtnCheck').disabled=![...document.querySelectorAll(isText?'#covalOptions .opt.selected':'#covalOptions .svg-opt.selected')].length;
+  gmConf('coval',[...document.querySelectorAll(isText?'#covalOptions .opt.selected':'#covalOptions .svg-opt.selected')].length);
 }
-function covalCheck(){
+function covalCheck(conf){
   const q=covalQs[covalCur];
   const isText=!q.svgOptions;
   const selector=isText?'#covalOptions .opt':'#covalOptions .svg-opt';
@@ -4762,16 +4770,16 @@ function covalCheck(){
   const pts={easy:1,medium:2,hard:3}[q.difficulty];
   if(ok)covalScoreVal+=pts;
   covalDiff[q.difficulty].t++;if(ok)covalDiff[q.difficulty].c++;
-  covalAnswers.push({q,sel,ok});
+  covalAnswers.push({q,sel,ok,...gmMeta(conf)});
   const fb=document.getElementById('covalFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+drawTipWrongHTML('coval',q);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+gmTrapBox(q,sel)+drawTipWrongHTML('coval',q);}
   document.getElementById('covalScore').textContent=covalScoreVal;
   const de=covalDiff.easy,dm=covalDiff.medium,dh=covalDiff.hard;
   document.getElementById('covalEasy').textContent=de.c+'/'+de.t;
   document.getElementById('covalMed').textContent=dm.c+'/'+dm.t;
   document.getElementById('covalHard').textContent=dh.c+'/'+dh.t;
-  document.getElementById('covalBtnCheck').style.display='none';
+  document.getElementById('covalConfRow').style.display='none';
   document.getElementById('covalBtnNext').style.display='block';
   try{ m3CovalReveal(q); }catch(e){}
 }
@@ -4799,7 +4807,7 @@ function covalShowResult(){
   document.getElementById('covalBkM').textContent=dm.t?dm.c+'/'+dm.t:'—';
   document.getElementById('covalBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
 
-  generateFormative('coval','הקשר הקוולנטי',covalAnswers);}
+  gmFeedback('coval',covalAnswers);}
 function covalRestart(){hide('coval-result');document.getElementById('coval-formative').style.display='none';show('coval-start');}
 function toggleCovalLegend(){
   const t=document.getElementById('covalLegendToggle'),c=document.getElementById('covalLegendCollapse');
@@ -4850,8 +4858,9 @@ const POLAR_QUESTIONS=[
 let polarQs=[],polarCur=0,polarScoreVal=0,polarAnswers=[];
 let polarDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
 
-function polarStartQuiz(){
-  polarQs=drawBalanced(POLAR_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
+function polarStartQuiz(qs){
+  gmRound(qs);
+  polarQs=qs||drawBalanced(POLAR_QUESTIONS.filter(q=>!q.out),GAME_ROUND).map(qShuffle);
   polarCur=0;polarScoreVal=0;polarAnswers=[];
   polarDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
   hide('polar-start');show('polar-quiz');polarRender();
@@ -4877,8 +4886,7 @@ function polarRender(){
   });
   document.getElementById('polarFeedback').className='feedback';
   m3Hide(document.getElementById('polarM3'));
-  document.getElementById('polarBtnCheck').disabled=true;
-  document.getElementById('polarBtnCheck').style.display='block';
+  gmAsk('polar');
   document.getElementById('polarBtnNext').style.display='none';
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
@@ -4890,9 +4898,9 @@ function polarToggle(div,q){
   if(div.classList.contains('disabled'))return;
   if(!q.multi)document.querySelectorAll('#polarOptions .opt').forEach(o=>o.classList.remove('selected'));
   div.classList.toggle('selected');
-  document.getElementById('polarBtnCheck').disabled=![...document.querySelectorAll('#polarOptions .opt.selected')].length;
+  gmConf('polar',[...document.querySelectorAll('#polarOptions .opt.selected')].length);
 }
-function polarCheck(){
+function polarCheck(conf){
   const q=polarQs[polarCur];
   const sel=[...document.querySelectorAll('#polarOptions .opt.selected')].map(o=>+o.dataset.idx);
   document.querySelectorAll('#polarOptions .opt').forEach(o=>{
@@ -4905,16 +4913,16 @@ function polarCheck(){
   const pts={easy:1,medium:2,hard:3}[q.difficulty];
   if(ok)polarScoreVal+=pts;
   polarDiff[q.difficulty].t++;if(ok)polarDiff[q.difficulty].c++;
-  polarAnswers.push({q,sel,ok});
+  polarAnswers.push({q,sel,ok,...gmMeta(conf)});
   const fb=document.getElementById('polarFeedback');
   if(ok){fb.className='feedback correct show';fb.innerHTML=`<strong>✅ נכון! +${pts}</strong><br>${fmtExplain(q)}`;spawnParticles(true);}
-  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+drawTipWrongHTML('polar',q);}
+  else{fb.className='feedback wrong show';fb.innerHTML=`<strong>❌ לא נכון</strong>${fmtCorrectLine(q)||'<br>'}${fmtExplain(q)}`+gmTrapBox(q,sel)+drawTipWrongHTML('polar',q);}
   document.getElementById('polarScore').textContent=polarScoreVal;
   const de=polarDiff.easy,dm=polarDiff.medium,dh=polarDiff.hard;
   document.getElementById('polarEasy').textContent=de.c+'/'+de.t;
   document.getElementById('polarMed').textContent=dm.c+'/'+dm.t;
   document.getElementById('polarHard').textContent=dh.c+'/'+dh.t;
-  document.getElementById('polarBtnCheck').style.display='none';
+  document.getElementById('polarConfRow').style.display='none';
   document.getElementById('polarBtnNext').style.display='block';
   try{ m3PolarReveal(q); }catch(e){}
 }
@@ -4942,7 +4950,7 @@ function polarShowResult(){
   document.getElementById('polarBkM').textContent=dm.t?dm.c+'/'+dm.t:'—';
   document.getElementById('polarBkH').textContent=dh.t?dh.c+'/'+dh.t:'—';
 
-  generateFormative('polar','קוטביות וחוזק הקשר',polarAnswers);}
+  gmFeedback('polar',polarAnswers);}
 function polarRestart(){hide('polar-result');document.getElementById('polar-formative').style.display='none';show('polar-start');}
 function togglePolarLegend(){
   const t=document.getElementById('polarLegendToggle'),c=document.getElementById('polarLegendCollapse');
@@ -5010,73 +5018,6 @@ function drawTipEndHTML(key,answers){
 }
 function drawTipFillStatic(){ document.querySelectorAll('[data-draw]').forEach(el=>{ el.innerHTML=drawTipStartHTML(el.dataset.draw); }); }
 drawTipFillStatic();
-
-async function generateFormative(prefix, gameName, answers){
-  const panel = document.getElementById(prefix+'-formative');
-  const loading = document.getElementById(prefix+'-formative-loading');
-  const content = document.getElementById(prefix+'-formative-content');
-  if(!panel) return;
-  panel.style.display='block';
-  loading.style.display='flex';
-  content.style.display='none';
-  { const old=panel.querySelector('.draw-tip-end'); if(old) old.remove();
-    const tip=drawTipEndHTML(prefix==='m'?'mol':prefix, answers);
-    if(tip) content.insertAdjacentHTML('afterend', tip); }
-
-  { const key=DRAW_PREFIX[prefix]||prefix; drawRound={key,title:gameName,answers};
-    const n=answers.length, c=answers.filter(a=>a.ok).length;
-    if(n) smAddRound({bank:key,title:gameName,pct:Math.round(c/n*100),n,traps:{},rec:''}); }
-  // Build summary of wrong answers for AI
-  const total = answers.length;
-  const correct = answers.filter(a=>a.ok).length;
-  const pct = Math.round(correct/total*100);
-  const wrong = answers.filter(a=>!a.ok);
-  const byDiff = {easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
-  answers.forEach(a=>{
-    const d = a.q.difficulty||'medium';
-    if(byDiff[d]) byDiff[d].t++;
-    if(a.ok && byDiff[d]) byDiff[d].c++;
-  });
-
-  const wrongSummary = wrong.slice(0,8).map(a=>
-    `• [${a.q.difficulty==='easy'?'קל':a.q.difficulty==='medium'?'בינוני':'קשה'}] ${a.q.text}`
-  ).join('\n');
-
-  const prompt = `אתה מורה כימיה מנוסה. תלמיד סיים לתרגל את נושא "${gameName}".
-
-תוצאות:
-- ציון: ${pct}% (${correct}/${total} נכון)
-- קל: ${byDiff.easy.c}/${byDiff.easy.t} | בינוני: ${byDiff.medium.c}/${byDiff.medium.t} | קשה: ${byDiff.hard.c}/${byDiff.hard.t}
-${wrong.length>0 ? `\nשאלות שנענו שגוי:\n${wrongSummary}` : '\nהתלמיד ענה נכון על הכל!'}
-
-כתוב הערכה מעצבת קצרה ואישית בעברית (5-8 שורות):
-1. **חוזקות** — מה התלמיד שולט בו טוב
-2. **נקודות לחיזוק** — מה דורש עוד תרגול (על סמך השאלות השגויות)
-3. **המלצה** — צעד אחד קונקרטי לשיפור
-
-כתוב בגוף שני (אתה/את), חם ומעודד, ללא כוכביות או formatים מורכבים. קצר וממוקד.`;
-
-  try {
-    if(AI_PROXY_URL && !(aiClass().code&&aiClass().student)) throw {noCode:true};
-    const res = await aiFetch({
-      method:'POST', headers:aiHeaders(),
-      body: JSON.stringify(aiBody({ max_tokens:400,
-        system:'אתה מורה כימיה ישראלי חם ומעודד. כותב הערכות מעצבות קצרות בעברית לתלמידי כיתה י.',
-        messages:[{role:'user',content:prompt}]
-      },'feedback'))
-    });
-    const data = await res.json();
-    if(data.error) aiCheckErr(data);
-    const reply = aiText(data);
-    loading.style.display='none';
-    content.style.display='block';
-    content.textContent = reply || `ענית נכון על ${correct} מתוך ${total} (${pct}%). קל ${byDiff.easy.c}/${byDiff.easy.t}, בינוני ${byDiff.medium.c}/${byDiff.medium.t}, קשה ${byDiff.hard.c}/${byDiff.hard.t}.\n${pct>=85?'הנושא יושב טוב – אפשר להתקדם לנושא הבא.':wrong.length?'הצעד הבא: לעבור שוב על השאלות שטעית בהן, ולשאול את ד"ר אטום על מה שלא ברור.':''}${data.error?'\n(למשוב אישי מד"ר אטום צריך קוד כיתה – אפשר להזין אותו במשאבים.)':''}`;
-  } catch(e) {
-    loading.style.display='none';
-    content.style.display='block';
-    content.textContent = `ענית נכון על ${correct} מתוך ${total} (${pct}%). קל ${byDiff.easy.c}/${byDiff.easy.t}, בינוני ${byDiff.medium.c}/${byDiff.medium.t}, קשה ${byDiff.hard.c}/${byDiff.hard.t}.\n${pct>=85?'הנושא יושב טוב – אפשר להתקדם לנושא הבא.':'הצעד הבא: לעבור שוב על השאלות שטעית בהן, ולשאול את ד"ר אטום על מה שלא ברור.'}`+(e&&e.noCode?'\n(למשוב אישי מד"ר אטום צריך קוד כיתה – מזינים אותו בפעם הראשונה שפונים לד"ר אטום.)':'');
-  }
-}
 
 // ════════════════════════════════════════════════
 // GALIBOT — Build Your Own Question
@@ -5733,7 +5674,7 @@ let gqBankId='', gqBank=null, gqQs=[], gqCur=0, gqScoreVal=0, gqAnswers=[], gqDi
 
 function gqOpen(bankId){
   const b = GQ_BANKS[bankId]; if(!b) return;
-  gqBank = b; gqBankId = bankId;
+  gqBank = b; gqBankId = bankId; fbGame=''; gmClear();
   const scr = document.getElementById('gq-screen');
   scr.style.setProperty('--gqc', b.color); scr.style.setProperty('--gqc2', b.color2||b.color);
   document.getElementById('gqNavTitle').textContent = b.title;
@@ -5912,9 +5853,11 @@ function fbAnalyze(){
   const traps={};
   A.forEach(a=>{
     if(a.ok||!a.q.traps) return;
-    const raw=a.sel.map(s=>a.q.traps[s]).filter(Boolean)[0]; if(!raw) return;
-    const title=fbTrapTitle(raw); const r=traps[title]=traps[title]||{title,n:0,sure:0};
-    r.n++; if(a.conf!=='guess') r.sure++;
+    const hit=a.sel.map(s=>a.q.traps[s]).filter(Boolean);
+    (fbGame==='mol'?hit:hit.slice(0,1)).forEach(raw=>{   // במולקולה אחת אפשר לטעות גם במבנה וגם בקוטביות
+      const title=fbTrapTitle(raw); const r=traps[title]=traps[title]||{title,n:0,sure:0};
+      r.n++; if(a.conf!=='guess') r.sure++;
+    });
   });
   const trapList=Object.values(traps).sort((x,y)=>(y.n*2+y.sure)-(x.n*2+x.sure));
   const exp=a=>FB_EXPECT[a.q.difficulty]||60;
@@ -5980,7 +5923,7 @@ function fbProgressHTML(r){
 }
 
 function fbRender(r){
-  const panel=document.getElementById('gq-formative'), loading=document.getElementById('gq-formative-loading'), content=document.getElementById('gq-formative-content');
+  const host=fbHost(), panel=document.getElementById(host), loading=document.getElementById(host+'-loading'), content=document.getElementById(host+'-content');
   panel.style.display='block'; loading.style.display='none'; content.style.display='block'; content.style.whiteSpace='normal';
   const cf=r.conf;
   const cell=(n,ico,t,s,cls)=>`<div class="fb-cell ${cls}"><div class="fb-n">${n}</div><div class="fb-t">${ico} ${t}</div><div class="fb-s">${s}</div></div>`;
@@ -6062,13 +6005,15 @@ function fbRecord(r){
 
 function fbDo(i){
   const s=fbSteps[i]; if(!s) return;
+  const leave=()=>{ if(fbGame){ const g=GM[fbGame]; hide((g.scr||g.s)+'-screen'); document.getElementById(g.n+'Nav').classList.remove('show'); } else { hide('gq-screen'); document.getElementById('gqNav').classList.remove('show'); } };
   if(i===0){ const h=fbHistLoad(); if(h[0]){ h[0].done=true; fbHistSave(h); } }
   if(s.kind==='trap'){ gqStartWith(shuffle(fbTagged(s.title)).slice(0,6),'תרגול ממוקד – '+s.title); }
   else if(s.kind==='wrong'){ gqStartWith(shuffle([...fbLast.wrong]),'חזרה על שאלות שטעית בהן'); }
+  else if(s.kind==='retry'&&fbGame){ gmStart(); }
   else if(s.kind==='retry'){ document.getElementById('gq-formative').style.display='none'; hide('gq-result'); gqStartQuiz(); }
   else if(s.kind==='dav'){ window.open(DAV_BASE+gqBank.dav,'_blank','noopener'); }
-  else if(s.kind==='diag'){ const ch=fbChapter(); if(ch){ hide('gq-screen'); document.getElementById('gqNav').classList.remove('show'); openDiag(ch.id); } }
-  else if(s.kind==='next'){ hide('gq-screen'); document.getElementById('gqNav').classList.remove('show'); enterGame(s.game); }
+  else if(s.kind==='diag'){ const ch=fbChapter(); if(ch){ leave(); openDiag(ch.id); } }
+  else if(s.kind==='next'){ leave(); enterGame(s.game); }
   else if(s.kind==='exam'){ openExam(); }
   else if(s.kind==='ask'){
     if(!aiOpen){ aiOpen=true; document.getElementById('ai-panel').classList.add('open'); const fb=document.getElementById('fabBadge'); if(fb) fb.style.display='none'; }
@@ -6078,6 +6023,7 @@ function fbDo(i){
 
 function gqStartWith(qs,label){
   if(!qs||!qs.length) return;
+  if(fbGame){ gmStart(qs,label); return; }
   atomResetTrack();
   gqQs=qs.map(q=>qShuffle(q._src||q)); gqFocusLabel=label||'';
   gqCur=0; gqScoreVal=0; gqAnswers=[]; gqDiff={easy:{c:0,t:0},medium:{c:0,t:0},hard:{c:0,t:0}};
@@ -6107,6 +6053,65 @@ function fbRun(){
   fbRender(r); fbRecord(r); fbAI(r);
 }
 
+
+// ── אותה הערכה מעצבת גם בשישה הנושאים שהם משחקים נפרדים ──
+// המשחק אוסף תשובות, וכאן הן נכנסות למנוע של fb* דרך מאגר זמני. המלכודות עצמן ב־game-traps.js.
+const GM={                                   // p: קידומת הפונקציות והשדות; s: קידומת המסכים; n: שורת הניווט
+  radio:{p:'r',s:'radio',n:'radio',dav:'06/2b-radioactivity.pdf',qs:()=>RQUESTIONS},
+  radius:{p:'rad',s:'rad',scr:'radius',n:'rad',dav:'06/6b-periodic_properties2.pdf',qs:()=>RADIUS_QUESTIONS},
+  ion:{p:'ion',s:'ion',n:'ion',dav:'06/7b-periodic_properties3.pdf',qs:()=>ION_QUESTIONS},
+  coval:{p:'coval',s:'coval',n:'coval',dav:'06/2c-covalent_lewis.pdf',qs:()=>COVAL_QUESTIONS},
+  polar:{p:'polar',s:'polar',n:'polar',dav:'06/3c-covalent_strength_length_electronegativity.pdf',qs:()=>POLAR_QUESTIONS},
+  mol:{p:'m',s:'mol',n:'mol',dav:'06/4c-molecule_geometry.pdf',qs:()=>MOLECULES.filter(Boolean).map(gmMolQ)}};
+let fbGame='', gmFocus='', gmT0=0, gmHelp0=0;
+function fbHost(){ return (fbGame?GM[fbGame].p:'gq')+'-formative'; }
+function gmPlaying(){ return Object.values(GM).some(g=>{ const e=document.getElementById(g.s+'-quiz'), c=document.getElementById((g.scr||g.s)+'-screen'); return e&&c&&e.classList.contains('active')&&c.classList.contains('active'); }); }
+function gmConf(p,on){ ['Sure','Guess'].forEach(k=>document.getElementById(p+'Btn'+k).disabled=!on); }
+function gmAsk(p){ document.getElementById(p+'ConfRow').style.display='block'; gmConf(p,false); gmT0=Date.now(); gmHelp0=gqHelpN; }
+function gmMeta(conf){ return {conf:conf||'sure',t:(Date.now()-gmT0)/1000,help:gqHelpN-gmHelp0}; }
+function gmTrapBox(q,sel){ const t=q.traps&&sel.map(i=>q.traps[i]).filter(Boolean)[0]; return t?`<div class="trap-box">🪤 <b>מלכודת נפוצה:</b> ${t}</div>`:''; }
+function gmTrapText(key,k){ const t=k&&typeof GAME_TRAPS!=='undefined'&&GAME_TRAPS[key].traps[k]; return t?t[0]+': '+t[2]:''; }
+function gmRound(qs){ if(!qs) gmFocus=''; }
+// סוגרים משוב קודם: המזהים שבתוכו קבועים, ושני משובים פתוחים היו מתערבבים
+function gmClear(){ Object.values(GM).forEach(g=>{ const e=document.getElementById(g.p+'-formative'); if(e){ e.style.display='none'; document.getElementById(g.p+'-formative-content').innerHTML=''; } }); }
+function gmStart(qs,label){
+  const g=GM[fbGame], mol=fbGame==='mol'; gmFocus=label||''; gmClear(); hide(g.s+'-result'); hide(g.s+'-start');
+  const set=qs&&qs.map(q=>mol?(q._src||q).mol:qShuffle(q._src||q));
+  (mol?mStartGame:{radio:rStartQuiz,radius:radStartQuiz,ion:ionStartQuiz,coval:covalStartQuiz,polar:polarStartQuiz}[fbGame])(set);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gmFeedback(key,answers){
+  const g=GM[key], t=dyTopicByGame(key), T=typeof GAME_TRAPS!=='undefined'?GAME_TRAPS[key]:null;
+  gmClear(); document.getElementById('gq-formative-content').innerHTML='';
+  fbGame=key; gqBankId=key; gqFocusLabel=gmFocus; gqAnswers=answers;
+  gqBank={title:t?t.title:key,dav:g.dav,questions:g.qs(),traps:T?Object.values(T.traps).map(x=>({title:x[0],wrong:'"'+x[1]+'"',right:x[2]})):[]};
+  fbRun();
+}
+function dyTopicByGame(key){ for(const c of CHAPTERS){ const t=c.topics.find(t=>t.game===key); if(t) return t; } return null; }
+// מולקולות: המלכודת נקבעת לפי המבנה שנבחר לעומת הנכון, ולפי הקוטביות
+const GM_TWO=/^(F₂|Cl₂|Br₂|I₂|O₂|N₂|H₂|HF|HCl|HBr|HI|ClF|ICl)$/;
+function gmMolTrap(mol,shape,polar){
+  if(shape!=null&&shape!==mol.s){
+    if(GM_TWO.test(mol.f)) return 'd';
+    const pair={'זוויתי':1,'פירמידה משולשת':1};
+    if(pair[mol.s]) return shape==='טטראדר'?'t':pair[shape]?'c':'l';
+    return pair[shape]?'z':'c';
+  }
+  if(polar!=null&&polar!==mol.p){
+    if(mol.p) return GM_TWO.test(mol.f)?'':'n';     // בדו־אטומית אין מה לקזז
+    return /^(CO₂|CCl₄|CF₄|CBr₄|CH₄|SiH₄|SiF₄|SiCl₄|C₂H₆|C₂H₄|C₂H₂|C₃H₈|C₆H₆)$/.test(mol.f)?'k':'';
+  }
+  return '';
+}
+function gmMolQ(mol){
+  const traps={}; SHAPES.forEach(s=>{ const k=gmMolTrap(mol,s,null); if(k) traps[s]=gmTrapText('mol',k); });
+  const k=gmMolTrap(mol,null,!mol.p); if(k) traps.polar=gmTrapText('mol',k);
+  return {mol,out:mol.out,text:mol.f+' – '+(mol.q||mol.n),difficulty:mol.q?'hard':GM_TWO.test(mol.f)?'easy':'medium',traps};
+}
+function gmMolAnswer(a){
+  const sel=[]; if(a.shape!==a.mol.s) sel.push(a.shape); if(a.polar!=null&&a.polar!==a.mol.p) sel.push('polar');
+  return {q:gmMolQ(a.mol),sel,ok:!sel.length,conf:a.conf,t:a.t,help:a.help};
+}
 
 // ════ QUESTION BANKS ════
 // ───────── BANK: קבוצות פונקציונליות ואיזומרים ─────────
@@ -15056,9 +15061,10 @@ function dyKey(p){ return p.where+'|'+p.label; }
 function dySeen(el,max=700){
   if(!el) return '';
   const nav=document.querySelector('.bottom-nav'), bot=Math.min(innerHeight,nav&&nav.getClientRects().length?nav.getBoundingClientRect().top:innerHeight);
-  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), r=document.createRange(); let out='', n;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), r=document.createRange(); let out='', n, y=0;
   while(out.length<max&&(n=w.nextNode())){ const t=n.nodeValue.replace(/\s+/g,' ').trim(); if(!t||n.parentNode.closest('script,style,.back-nav')) continue;
-    r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(!b.width||b.bottom<46||b.top>bot) continue; out+=(out?' ':'')+t; }
+    r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(!b.width||b.bottom<46||b.top>bot) continue; if(/^[‹›←→✕]$/.test(t)) continue;
+    out+=(!out?'':Math.abs(b.top-y)>8?'\n':' ')+t; y=b.top; } // שורה חדשה במסך = שורה חדשה בטקסט, כדי שכרטיסים לא יידבקו זה לזה
   return out.slice(0,max);
 }
 const dyTalk=h=>(h||[]).slice(-4).map(m=>(m.role==='user'?'משתמש: ':'עוזר: ')+String(typeof m.content==='string'?m.content:'').slice(0,800)).join('\n');
@@ -15106,7 +15112,7 @@ const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותי
 4. לסיים בבקשה ללחוץ "שמור כתיקון" אם התיקון מקובל.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
 אם ההקשר הוא "ניתוח ציור": המורה בודק או בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
-אם ההקשר הוא מסך או כלי ולא שאלה (ד"ר אטום, גלי-בוט, תלת־ממד, מיקוד, משאבים ועוד): עזרי לנסח במדויק מה לא תקין או מה כדאי לשפר ואיפה במסך, והציעי שינוי. אל תמציאי פרטים על המסך שלא הופיעו בהקשר.
+אם ההקשר הוא מסך או כלי ולא שאלה (ד"ר אטום, גלי-בוט, תלת־ממד, מיקוד, משאבים ועוד): עזרי לנסח במדויק מה לא תקין או מה כדאי לשפר ואיפה במסך, והציעי שינוי. אל תמציאי פרטים על המסך שלא הופיעו בהקשר. טקסט המסך נאסף אוטומטית, ורק ממה שנראה בחלון באותו רגע: הוא יכול להיקטע בסוף, ומספר או שורה שחסרים בו, או מילים שנדבקו, הם לא תקלה באפליקציה. אל תעירי עליהם, והתייחסי רק למה שהמורה כתב.
 מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+(DY_UP.on?'\nמורים יכולים להעלות לך דפי עבודה, מבחנים ומשימות, כדי שהשאלות ייכנסו למאגר: הפני לכפתור "📎 העלאת חומר לדפנה" שבתחתית החלון. את לא בודקת עבודות של תלמידים ולא נותנת ציונים. קובץ שהועלה לא נראה לך בשיחה הזאת, והוא נבדק אחר כך: אל תגידי שקראת אותו.':'')+dyTaskBlock()+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
 
 function dyEnsureUI(){
@@ -15233,9 +15239,13 @@ async function dySend(){
   dyHistory.push({role:'user',content}); dyHistory.saved=false; if(first) dyRenderCtx(); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
   dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
   try{
-    const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
-    const d=await res.json(); if(d.error){ throw new Error(aiErrMsg(d)); }
-    const txt=aiText(d).replace(/\*\*/g,''); dyHistory.push({role:'assistant',content:txt});
+    const ask=async more=>{ const msgs=dyHistory.map(m=>({role:m.role,content:m.content})); if(more) msgs[msgs.length-1].content+=more;
+      const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:1500,system:DY_SYSTEM(),messages:msgs},'review'))});
+      const d=await res.json(); if(d.error) throw new Error(aiErrMsg(d)); return {t:aiText(d).replace(/\*\*/g,''),cut:d.stop_reason==='max_tokens'}; };
+    // תשובה שנחתכה באמצע: מבקשים פעם אחת תשובה קצרה ושלמה. נחתכה שוב: אומרים זאת, ולא מציגים חצי משפט כאילו הוא שלם
+    let a=await ask(); if(a.cut){ const b=await ask('\n\n(לענות בקצרה, עד 80 מילים, כולל ההצעה והשורה "לקח כללי:")').catch(()=>null); if(b&&b.t&&(!b.cut||!a.t)) a=b; }
+    if(!a.t) throw new Error('התשובה לא הגיעה במלואה. אפשר לשלוח שוב.');
+    const txt=a.t+(a.cut?'…\n(התשובה נקטעה. אפשר לכתוב "המשך".)':''); dyHistory.push({role:'assistant',content:txt});
     w.classList.remove('dy-wait'); w.innerHTML=dyEsc(txt).replace(/\n/g,'<br>');
     document.getElementById('dySave').disabled=false;
   }catch(e){ w.classList.remove('dy-wait'); w.innerHTML='⚠️ '+dyEsc(e.message||'שגיאה'); dyHistory.pop(); if(!dyHistory.length) dyRenderCtx(); }
@@ -16178,6 +16188,7 @@ function m3PolarReveal(q){
 </script>
 <!-- מאגר השאלות הנוסף: נטען אחרי המאגרים שבקובץ הזה ומצטרף אליהם. אם הטעינה נכשלת, האפליקציה עובדת עם המאגר הבסיסי -->
 <script src="questions-extra.js?v=3"></script>
+<script src="game-traps.js?v=1"></script>
 
 <script>
 // ═══════════ תיקון כיווניות (RTL) – חיצים, סימני מינוס ומטענים ═══════════

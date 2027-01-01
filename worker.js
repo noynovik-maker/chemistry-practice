@@ -8,7 +8,8 @@
 const ALLOWED_ORIGINS = ['https://app.noviqedu.com', 'https://noynovik-maker.github.io'];   // הכתובת של הלומדה, והכתובת הישנה
 const MODEL_CHAT  = 'claude-haiku-5-5';    // ד"ר אטום וגלי-בוט – זול ומהיר
 const MODEL_GRADE = 'claude-sonnet-5-5';   // בדיקת שאלות פתוחות ודפנה ים – מדויק יותר
-const MAX_TOKENS = 1500;
+const MAX_TOKENS = 1500;     // אורך התשובה עצמה
+const THINK_ROOM = 3000;     // מקום נוסף לחשיבה: המודל חושב לפני שהוא עונה, והחשיבה נספרת באותה מגבלה. בלי זה התשובה נחתכת באמצע
 const DAILY_PER_STUDENT = 25;
 const DAILY_PER_CLASS = 600;
 const DAILY_DRAWINGS_PER_STUDENT = 10;   // ניתוחי ציור לתלמיד ביום (בנוסף, נספרים גם במכסה הרגילה)
@@ -293,7 +294,7 @@ async function handle(req, env) {
     const system = [{ type: 'text', text: String(body.system || '').slice(0, 30000), cache_control: { type: 'ephemeral' } }];
     const payload = {
       model: precise ? MODEL_GRADE : MODEL_CHAT,
-      max_tokens: Math.min(body.max_tokens || 800, MAX_TOKENS),
+      max_tokens: Math.min(body.max_tokens || 800, MAX_TOKENS) + THINK_ROOM,
       system,
       messages
     };
