@@ -3922,7 +3922,7 @@ async function sendAI(){
     const data=await res.json(); aiCheckErr(data);
     const reply=data.error?('⚠️ '+aiErrMsg(data)):(aiText(data)||('מצטער, לא הצלחתי לקבל תשובה. נסה שוב. ['+aiDiag(data)+']'));
     removeTyping();addMsg(reply,'bot');aiHistory.push({role:'assistant',content:reply});
-  }catch(e){removeTyping();addMsg('שגיאת תקשורת. בדוק חיבור לאינטרנט ונסה שוב.','bot');}
+  }catch(e){removeTyping();addMsg(e instanceof TypeError?'שגיאת תקשורת. בדוק חיבור לאינטרנט ונסה שוב.':e.message,'bot');}
   aiLoading=false;document.getElementById('aiSend').disabled=false;input.focus();
 }
 
@@ -8194,21 +8194,37 @@ const EXAM_OPEN = [{"id":"בגרות קיץ תשע\"ז 2017, שאלון 37381|2"
 // אותו שרת בשתי כתובות: הראשית על הדומיין של נוי, והישנה כגיבוי (רשתות של בתי ספר חוסמות את workers.dev).
 const AI_PROXY_URL = 'https://chem.noviqedu.com';
 const AI_PROXY_OLD = 'https://chem-proxy.noynovik.workers.dev';
-// לפני הפנייה הראשונה בודקים בבקשת GET ריקה אם הכתובת הראשית עונה (השרת מחזיר 405), ורק אז בוחרים כתובת.
+// לפני הפנייה הראשונה בודקים בבקשת GET ריקה איזו כתובת עונה (השרת מחזיר 405), ורק אז בוחרים.
 // הפנייה עצמה נשלחת פעם אחת בלבד, לכתובת אחת, כדי שהערה או העלאה של מורה לא יישמרו פעמיים.
 let aiBase=null;
+async function aiProbe(url){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
+  try{ const r=await fetch(url,{cache:'no-store',signal:c.signal}); return r.status===405?'':'התקבלה תשובה שאינה מהשרת (קוד '+r.status+')'; }
+  catch(e){ return c.signal.aborted?'אין תשובה אחרי 5 שניות':'החיבור נכשל'; } finally{ clearTimeout(t); }
+}
 function aiPickBase(){
   return aiBase||(aiBase=(async()=>{
-    const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
-    try{ const r=await fetch(AI_PROXY_URL,{cache:'no-store',signal:c.signal}); return r.status===405?AI_PROXY_URL:AI_PROXY_OLD; }
-    catch(e){ return AI_PROXY_OLD; } finally{ clearTimeout(t); }
-  })());
+    const old=aiProbe(AI_PROXY_OLD); let why='';
+    // חיבור ראשון עלול להיכשל ברשת שחוסמת QUIC, והדפדפן עובר לחיבור רגיל רק בניסיון הבא. לכן מנסים שוב
+    for(const wait of [0,400,1200]){
+      if(wait) await new Promise(r=>setTimeout(r,wait));
+      why=await aiProbe(AI_PROXY_URL); if(!why) return AI_PROXY_URL;
+      if(!await Promise.race([old,new Promise(r=>setTimeout(r,0,'?'))])) return AI_PROXY_OLD;
+    }
+    const why2=await old; if(!why2) return AI_PROXY_OLD;
+    throw new Error(`אין תשובה מהשרת. הכתובת הראשית: ${why}. כתובת הגיבוי: ${why2}.`);
+  })().catch(e=>{ aiBase=null; throw e; }));
 }
 async function aiFetch(init){
   if(!AI_PROXY_URL) return fetch('https://api.anthropic.com/v1/messages',init);
   const base=await aiPickBase();
-  try{ return await fetch(base,init); }
-  catch(e){ aiBase=null; throw e; } // הרשת התחלפה? בפנייה הבאה בוחרים כתובת מחדש
+  // text/plain: הדפדפן שולח ישר, בלי בקשת OPTIONS מקדימה שרשתות מסננות חוסמות לפעמים. השרת קורא את התוכן כ־JSON בכל מקרה
+  try{ return await fetch(base,{...init,headers:{'Content-Type':'text/plain;charset=UTF-8'}}); }
+  catch(e){ aiBase=null; // הרשת התחלפה? בפנייה הבאה בוחרים כתובת מחדש
+    // בקשת בדיקה ריקה מבדילה בין רשת שחוסמת שליחה לבין תקלה בשרת בבקשה המסוימת הזאת
+    const ping=await fetch(base,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:'{"action":"ping"}'}).then(()=>true,()=>false);
+    const x=new Error(ping?'השרת זמין ברשת הזאת, אבל הבקשה הזאת נכשלה: תקלה בשרת או ניתוק רגעי. אפשר לנסות שוב.':`${base===AI_PROXY_URL?'הכתובת הראשית':'כתובת הגיבוי'} של השרת נפתחת, אבל הרשת לא מאפשרת לשלוח אליה נתונים.`);
+    x.sent=true; throw x; }
 }
 function aiHeaders(){
   if(AI_PROXY_URL) return {'Content-Type':'application/json'};
@@ -14978,8 +14994,9 @@ function dyStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<
 }catch(e){} })();
 
 async function dyApi(payload){
-  let res; try{ res=await aiFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); }
-  catch(e){ throw new Error('אין תשובה מהשרת. ייתכן שהרשת חוסמת אותו (כך ברשתות של בתי ספר). נסה בנתונים סלולריים.'); }
+  const send=()=>aiFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  let res; try{ res=await send(); }
+  catch(e){ if(!e.sent||!['fb_list','fb_mine','up_info'].includes(payload.action)) throw e; res=await send(); } // רק בקשות שקוראות נתונים נשלחות שוב
   const d=await res.json().catch(()=>({error:{message:'תשובה לא תקינה מהשרת'}}));
   if(d&&d.error) throw new Error(d.error.message||'שגיאה');
   return d;
