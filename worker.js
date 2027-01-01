@@ -19,6 +19,7 @@ const UP_EXT = ['pdf', 'docx', 'doc', 'pptx', 'jpg'];
 const UP_MAX_FILES = 8, UP_MAX_PARTS = 24, UP_MAX_PART_B64 = 1250000;
 const UP_PER_DAY = 60;                   // העלאות ביום, לכל המורים יחד
 const ADMIN_TRIES = 10;                  // קודים שגויים לשעה מאותו חיבור
+const DECISION_TYPE = 'החלטה של נוי';
 const DEFAULT_FEEDBACK_REPO = 'noynovik-maker/chemistry-feedback';
 
 function cors(origin){
@@ -125,6 +126,24 @@ async function upload(a, body, env, origin, rcode){
   return json({ ok: true, id }, 200, origin);
 }
 
+// ── מה כל מורה בודק: דפנה ים מכוונת את המורה לפי השם שבקישור ──
+// מחזיר רק את השיבוץ של מי ששאל. לא מחזיר הצעות (plan), החלטות פתוחות או שמות של מורים אחרים
+const nameKey = v => [...new Set(String(v || '').normalize('NFKD').replace(/[\u0591-\u05C7'"`´׳״’‘“”.]/g, '').replace(/[-־–_]/g, ' ').toLowerCase().replace(/וו+/g, 'ו').replace(/יי+/g, 'י').split(/\s+/).filter(Boolean))];
+function myTask(ops, who){
+  const split = v => (Array.isArray(v) ? v : String(v || '').split(',')).map(s => String(s).trim()).filter(Boolean);
+  const topics = Object.entries(ops.topics || {}), tools = ops.tools || [];
+  const all = new Map();   // כל השמות המוכרים, גם מההצעה, כדי לדעת מתי שם פרטי מתאים ליותר ממורה אחד
+  for (const n of [...topics.flatMap(([, t]) => [...split(t.by), ...split(t.plan)]), ...tools.flatMap(t => split(t.by))]) all.set([...nameKey(n)].sort().join(' '), nameKey(n));
+  const me = nameKey(who), has = (a, b) => b.every(x => a.includes(x));
+  if (!me.length) return { found: false, many: false };
+  const exact = [...me].sort().join(' ');
+  // שם מלא זהה, ואם אין: שם חלקי (רק פרטי, או עם שם משפחה שלא רשום אצלנו) שמתאים למורה אחד בלבד
+  const hit = all.has(exact) ? [exact] : [...all].filter(([, k]) => has(me, k) || has(k, me)).map(([k]) => k);
+  if (hit.length !== 1) return { found: false, many: hit.length > 1 };
+  const mine = v => split(v).some(n => [...nameKey(n)].sort().join(' ') === hit[0]);
+  return { found: true, topics: topics.filter(([, t]) => mine(t.by)).map(([id]) => id), tools: tools.filter(t => mine(t.by)).map(t => String(t.name)) };
+}
+
 async function feedback(body, env, origin, ip){
   const a = body.action;
   if (!env.LIMITS) return err('חסר KV בשם LIMITS', 500, origin);
@@ -133,7 +152,7 @@ async function feedback(body, env, origin, ip){
   const isAdmin = env.ADMIN_CODE && String(body.adminCode || '').trim() === String(env.ADMIN_CODE).trim();
 
   // הגנה מניחוש הקוד של נוי: אחרי 10 קודים שגויים מאותו חיבור, חסימה של שעה (גם לקוד נכון)
-  if (a === 'fb_list' || a === 'fb_update') {
+  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer') {
     const k = 'adm:' + ip, bad = parseInt(await env.LIMITS.get(k) || '0', 10);
     if (bad >= ADMIN_TRIES) return err('TRY_LATER: יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.', 429, origin);
     if (!isAdmin && body.adminCode) await env.LIMITS.put(k, String(bad + 1), { expirationTtl: 3600 });
@@ -164,6 +183,11 @@ async function feedback(body, env, origin, ip){
     if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
     return upload(a, body, env, origin, rcode);
   }
+  if (a === 'my_task') {
+    if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
+    const ops = await ghOps(env);
+    return json(ops ? myTask(ops, String(body.reviewerName || '').slice(0, 60)) : { off: true }, 200, origin);
+  }
   if (a === 'fb_mine') {
     if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
     const items = (await allItems(env)).filter(i => i.code === rcode).slice(0, 50)
@@ -173,7 +197,21 @@ async function feedback(body, env, origin, ip){
   if (a === 'fb_list') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
     const [items, ops] = await Promise.all([allItems(env), ghOps(env)]);
-    return json({ items, ops }, 200, origin);
+    return json({ items, ops, canAnswer: !!env.GITHUB_TOKEN }, 200, origin);
+  }
+  // תשובה של נוי להחלטה שמחכה לו. admin:true נכתב רק כאן, אחרי בדיקת הקוד, ולפיו הסבב יודע שזו באמת החלטה של נוי
+  if (a === 'ops_answer') {
+    if (!isAdmin) return err('ADMIN_CODE', 401, origin);
+    if (!env.GITHUB_TOKEN) return err('השמירה במאגר לא פעילה.', 500, origin);
+    const s = (v, n) => String(v || '').trim().slice(0, n);
+    const choice = s(body.choice, 120), note = s(body.note, 2000), key = s(body.key, 120);
+    if (!key || (!choice && !note)) return err('חסרה תשובה.', 400, origin);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const rec = { id, ts: Date.now(), reviewer: 'נוי', code: '', admin: true, status: 'open', type: DECISION_TYPE, text: note,
+      choice, does: choice ? s(body.does, 400) : '', ctx: { where: 'החלטה', id: key, text: s(body.title, 200) + '\n' + s(body.text, 1500) }, chat: [], proposal: '', lesson: '' };
+    if (!await ghPut(env, `inbox/${id}.json`, 'החלטה של נוי', b64(JSON.stringify(rec, null, 2)))) return err('התשובה לא נשמרה. אפשר לשלוח שוב.', 502, origin);
+    try { await env.LIMITS.put('fb:' + id, JSON.stringify(rec)); } catch {}   // כבר נשמר במאגר, והסבב קורא משם
+    return json({ ok: true, item: rec }, 200, origin);
   }
   if (a === 'fb_update') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);

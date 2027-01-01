@@ -1233,6 +1233,9 @@ body.dy-on .ops-top{padding-top:6px}
 .ops-t{display:flex;gap:10px;padding:6px 0}.ops-t i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}.ops-t small{display:block}
 .ops-le{padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}.ops-le:first-of-type{border:none;padding-top:0}.ops-le small{display:block}
 .ops-x{margin-top:0}.ops-xn{display:block;text-align:center;margin:4px 0 8px}
+.ops-q{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ops-q label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer}.ops-q label:has(:checked){border-color:var(--accent);background:rgba(63,224,255,.1)}.ops-q input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}.ops-q label small{display:block}.ops-q em{font-style:normal;font-size:12px;font-weight:700;color:#7ee2a8;margin-inline-start:6px}
+.ops-q textarea{min-height:76px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:inherit;padding:10px 12px;font:16px/1.4 Heebo,sans-serif;resize:vertical}.ops-q .ops-send{background:var(--accent);color:#06202e;margin:0}.ops-q .ops-send:disabled{opacity:.5}
+.ops-ok{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.4)}.ops-back{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.45)}
 .ops-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.ops-foot button{min-height:44px;background:none;border:none;color:var(--accent);font:700 14px Heebo,sans-serif;cursor:pointer}
 
 /* ── קשרים בתלת־ממד ── */
@@ -15373,7 +15376,7 @@ async function dyAdminOpen(){
   if(!code){ code=(prompt('הקוד של נוי:')||'').trim(); if(!code) return; }
   let ov=document.getElementById('dy-admin'); if(!ov){ ov=document.createElement('div'); ov.id='dy-admin'; document.body.appendChild(ov); }
   ov.innerHTML='<div class="dya-box"><div class="dya-top"><b>📥 תיקוני דפנה ים</b><button onclick="document.getElementById(\'dy-admin\').remove()">✕</button></div><div id="dyaList">טוען…</div></div>';
-  try{ const d=await dyApi({action:'fb_list',adminCode:code}); try{ localStorage.setItem('chem_admin_code',code); }catch(e){} dyAdminItems=d.items||[]; dyAdminRender(); }
+  try{ const d=await dyApi({action:'fb_list',adminCode:code}); try{ localStorage.setItem('chem_admin_code',code); }catch(e){} dyAdminItems=(d.items||[]).filter(i=>i.type!==OPS_DEC); dyAdminRender(); }
   catch(e){ document.getElementById('dyaList').textContent='⚠️ '+e.message; if(/ADMIN/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} } }
 }
 function dyAdminRender(){
@@ -15399,9 +15402,10 @@ function dyAdminCopy(){
 
 // ── נוי נוביק – תפעול: מסך למנהל בלבד. כל הנתונים מגיעים מהשרת אחרי קוד המנהל (fb_list).
 // במאגר הציבורי אין כאן שמות, הערות או נתוני כיסוי: הם ב־ops.json במאגר הפרטי. אין כאן נתוני תלמידים.
-const OPS_TS={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
+const OPS_TS={done:'נבדק מדגמית',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
 const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
 let OPS={items:[],ops:null,filter:'all',more:false};
+const OPS_DEC='החלטה של נוי', OPS_SENT=[]; // תשובות שנשלחו עכשיו: רשימת השרת מתעדכנת רק אחרי כדקה
 function opsEl(){ return document.getElementById('opsBody'); }
 function opsCode(){ try{ return localStorage.getItem('chem_admin_code')||''; }catch(e){ return ''; } }
 function opsOpen(){
@@ -15423,7 +15427,7 @@ async function opsLoad(typed){
     if(typed) try{ localStorage.setItem('chem_admin_code',code); }catch(e){}
     await dyLoadLessons();
     if(!opsEl()) return;
-    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
+    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.items.unshift(...OPS_SENT.filter(s=>!OPS.items.some(i=>i.id===s.id))); OPS.can=!!d.canAnswer; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
   }catch(e){
     if(!opsEl()) return;
     if(/ADMIN_CODE/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} OPS.items=[]; return opsAsk('הקוד לא נכון. אם החלפת אותו בשרת, צריך להקליד כאן את החדש.'); }
@@ -15436,7 +15440,7 @@ const opsBank=it=>{ const m=String(it.ctx&&it.ctx.where||'').match(/\(([a-z0-9]+
 // כמה שעות פעילות (8 עד 23, שעון הטלפון) עברו מאז שההערה נשמרה. הסבב רץ כל שעה בשעות האלה
 function opsWaited(ts,now=Date.now()){ let n=0; for(let t=ts;t<now&&n<50;t+=3600000){ const h=new Date(t).getHours(); if(h>=8&&h<23) n++; } return n; }
 function opsData(){
-  const o=OPS.ops||{}, skip=new Set(o.skip||[]), all=OPS.items.filter(i=>!skip.has(i.id)&&i.type!=='אישור');
+  const o=OPS.ops||{}, skip=new Set(o.skip||[]), all=OPS.items.filter(i=>!skip.has(i.id)&&i.type!=='אישור'&&i.type!==OPS_DEC);
   const isUp=i=>i.type===DY_UP_TYPE, ups=all.filter(isUp), notes=all.filter(i=>!isUp(i)&&i.type!=='תשובה על חומר');
   const n=s=>notes.filter(i=>s.includes(i.status)).length;
   const pend=OPS.items.filter(i=>i.status==='open'||i.status==='doing');
@@ -15445,7 +15449,38 @@ function opsData(){
   const T=o.topics||{}, topics=CHAPTERS.flatMap(c=>c.topics.map(t=>{
     const r=T[t.id]||{}, mine=notes.filter(i=>opsBank(i)===(t.game||t.id)), c0=(r.notes||0)+mine.length, f0=(r.fixed||0)+mine.filter(i=>i.status==='fixed').length;
     return {ch:c.num,title:t.title,by:r.by||'',plan:r.plan||'',done:r.done||'',notes:c0,fixed:f0,st:r.done?'done':r.by?(c0?'work':'by'):'none'}; }));
-  return {o,ups,notes,n,pend,stuck,last,topics,cnt:s=>topics.filter(t=>t.st===s).length,wait:Array.isArray(o.waiting)?o.waiting:[]};
+  return {o,ups,notes,n,pend,stuck,last,topics,cnt:s=>topics.filter(t=>t.st===s).length,wait:Array.isArray(o.waiting)?o.waiting:[],decs:OPS.items.filter(i=>i.type===OPS_DEC).sort((a,b)=>b.ts-a.ts)};
+}
+// החלטה שמחכה לנוי: אפשרויות, מקום לדעה, ומה קרה לתשובה. הבדיקה השעתית מבצעת ומוחקת את ההחלטה מהרשימה
+const opsKey=w=>String(w.id||w.title||''), opsLast=(d,w)=>d.decs.find(i=>i.ctx&&i.ctx.id===opsKey(w));
+const opsAnswered=(d,w)=>{ const a=opsLast(d,w); return !!a&&a.status!=='ask'; };
+const opsSaid=a=>[a.choice,a.text].filter(Boolean).map(dyEsc).join('<br>');
+function opsWait(d,w,i){
+  const a=opsLast(d,w), done=a&&a.status!=='ask'&&OPS.edit!==opsKey(w), day=w.since?' · מ־'+opsDay(w.since):'';
+  const O=(Array.isArray(w.options)?w.options:[]).filter(o=>o&&o.label);
+  const form=!OPS.can?'<div class="ops-none">כדי לענות מכאן צריך לעדכן פעם אחת את קוד השרת ב־Cloudflare. עד אז אפשר לענות בשיחה.</div>'
+    :`<form class="ops-q" oninput="this.querySelector('.ops-bad').hidden=true" onsubmit="event.preventDefault();opsSend(${i},this)">${O.map((o,k)=>`<label><input type="radio" name="o" value="${k}"><span><b>${dyEsc(o.label)}</b>${o.rec?'<em>מומלץ</em>':''}${o.does?`<small>${dyEsc(o.does)}</small>`:''}</span></label>`).join('')}<textarea name="t" maxlength="2000" aria-label="הדעה שלך" placeholder="${O.length?'רוצה משהו אחר או להוסיף? כתוב כאן':'כתוב כאן מה החלטת'}"></textarea><div class="ops-bad" role="alert" hidden></div><button class="ops-b ops-send">שליחת התשובה</button></form>`;
+  return `<details class="ops-it s-ask" data-k="${dyEsc(opsKey(w)).replace(/"/g,'&quot;')}"><summary>${done?'<span class="ops-st" style="background:#155e3b">ענית</span>':a&&a.status==='ask'?'<span class="ops-st">יש שאלה אליך</span>':''}<span class="ops-l"><b>${dyEsc(w.title)}</b>${day}</span></summary><div>${dyEsc(w.text||'')}
+    ${a&&a.status==='ask'?`<div class="ops-back"><small>ענית:</small> ${opsSaid(a)}<br><b>${dyEsc(a.fix||'').replace(/\n/g,'<br>')}</b></div>`:''}
+    ${done?`<div class="ops-ok" role="status"><b>התשובה שלך נשמרה.</b><br>${opsSaid(a)}<br><small>${a.fix?dyEsc(a.fix):'היא תבוצע בבדיקה השעתית הקרובה, בין 8:00 ל־23:00.'}</small></div>${OPS.can&&a.status==='open'?`<button class="ops-b" onclick="opsEdit(${i})">שינוי התשובה</button>`:''}`:form}</div></details>`;
+}
+function opsWaitHtml(d){
+  const old=d.decs.filter(a=>['fixed','rejected'].includes(a.status)&&!d.wait.some(w=>opsKey(w)===a.ctx?.id)).slice(0,10);
+  return (d.wait.map((w,i)=>opsWait(d,w,i)).join('')||'<div class="ops-none">אין כרגע החלטות פתוחות.</div>')
+    +(old.length?`<details class="ops-ch"><summary><b>החלטות שענית עליהן כאן</b><span>${old.length}</span></summary>${old.map(a=>`<div class="ops-le"><b>${dyEsc(String(a.ctx?.text||'').split('\n')[0])}</b><div>${opsSaid(a)}</div><small>${dyEsc(a.fix||'')}</small></div>`).join('')}</details>`:'');
+}
+function opsWaitShow(k){ const d=opsData(), el=document.getElementById('opsWait'); if(!el) return; el.innerHTML=opsWaitHtml(d); el.parentElement.querySelector('h3 span').textContent=d.wait.filter(w=>!opsAnswered(d,w)).length; el.querySelectorAll('.ops-it').forEach(x=>{ if(x.dataset.k===k) x.open=true; }); }
+function opsEdit(i){ OPS.edit=opsKey(opsData().wait[i]); opsWaitShow(OPS.edit); }
+async function opsSend(i,f){
+  const w=opsData().wait[i], o=(w.options||[]).filter(o=>o&&o.label)[f.querySelector('input:checked')?.value], note=f.t.value.trim(), bad=f.querySelector('.ops-bad'), b=f.querySelector('.ops-send');
+  const say=t=>{ bad.textContent=t; bad.hidden=!t; };
+  if(!o&&!note) return say((w.options||[]).length?'צריך לבחור אפשרות או לכתוב תשובה.':'צריך לכתוב תשובה.');
+  say(''); b.disabled=true; b.textContent='שולח…';
+  try{
+    const r=await dyApi({action:'ops_answer',adminCode:opsCode(),key:opsKey(w),title:w.title,text:w.text||'',choice:o?o.label:'',does:o?o.does||'':'',note});
+    if(!r.item) throw new Error('השרת לא אישר שהתשובה נשמרה.');
+    OPS_SENT.push(r.item); OPS.items.unshift(r.item); OPS.edit=''; opsWaitShow(opsKey(w));
+  }catch(e){ say('התשובה לא נשלחה: '+(e.message==='ADMIN_CODE'?'הקוד לא התקבל. צא מהמסך והיכנס שוב.':e.message==='unknown action'?'קוד השרת לא מעודכן.':e.message.replace(/^[A-Z_]+: ?/,''))); b.disabled=false; b.textContent='שליחה חוזרת'; }
 }
 function opsNote(it){
   const q=it.ctx&&it.ctx.text, said=it.text||dySaid(it,OPS.items);
@@ -15488,6 +15523,7 @@ function opsExport(){
   if(o.topics) S.push(['כיסוי הנושאים',[8,44,20,20,20,10,10,14],[['פרק','נושא','מצב','מורה','הצעה לשיבוץ','הערות','תוקנו','הבדיקה הסתיימה'],...d.topics.map(t=>[t.ch,t.title,OPS_TS[t.st],t.by,t.by?'':t.plan,t.notes,t.fixed,iso(t.done)])]]);
   if((o.tools||[]).length) S.push(['כלים',[34,50,16],[['כלי','מורים','הבדיקה הסתיימה'],...o.tools.map(t=>[t.name,(t.by||[]).join(', '),iso(t.done)])]]);
   if(OPS.ops) S.push(['מחכה להחלטה',[36,80,12],[['נושא','פירוט','ממתין מאז'],...d.wait.map(w=>[w.title,w.text||'',iso(w.since)])]]);
+  if(d.decs.length) S.push(['התשובות שלי',[12,36,40,50,50],[['תאריך','החלטה','מה בחרתי','מה כתבתי','מה נעשה'],...d.decs.map(a=>[dt(a.ts),String(a.ctx?.text||'').split('\n')[0],a.choice||'',a.text||'',a.fix||''])]]);
   if(Array.isArray(o.log)) S.push(['מה נעשה באפליקציה',[12,90],[['תאריך','מה נעשה'],...o.log.map(x=>[iso(x.date),x.text])]]);
   S.push(['מה דפנה למדה',[12,100],[['תאריך','הלקח'],...OPS.items.filter(i=>i.lesson&&i.status==='fixed').map(i=>[iso(i.fixedAt),i.lesson])]]);
   const n=new Date(), a=document.createElement('a'); a.href=URL.createObjectURL(opsXlsx(S)); a.download=`tifuul-${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}.xlsx`;
@@ -15509,17 +15545,17 @@ function opsRender(){
   const links=(o.links||[]).filter(l=>/^https:\/\/[^\s"'<>]+$/.test(l.url||''));
   opsEl().innerHTML=
     (OPS.ops?'':'<div class="ops-card ops-bad">השרת לא החזיר את נתוני הכיסוי ואת מה שמחכה לך. צריך להדביק ב־Cloudflare את קוד השרת המעודכן. שאר הנתונים כאן מלאים.</div>')
-    +(OPS.ops?sec('מחכה להחלטה שלך',d.wait.map(w=>`<details class="ops-it s-ask"><summary><span class="ops-l"><b>${dyEsc(w.title)}</b>${w.since?' · מ־'+day(w.since):''}</span></summary><div>${dyEsc(w.text||'')}</div></details>`).join('')||none('אין כרגע החלטות פתוחות.'),d.wait.length):'')
+    +(OPS.ops?sec('מחכה להחלטה שלך',`<div id="opsWait">${opsWaitHtml(d)}</div>`,d.wait.filter(w=>!opsAnswered(d,w)).length):'')
     +(o.weekly?sec('הסיכום השבועי',`<div>${dyEsc(o.weekly.short||'')}</div><details class="ops-ch"><summary><b>לסיכום המלא</b></summary>${(o.weekly.parts||[]).map(x=>`<div class="ops-le"><b>${dyEsc(x.h)}</b><div>${dyEsc(x.t)}</div></div>`).join('')}</details><small>אותו סיכום שנשלח אליך במייל.</small>`,day(o.weekly.sent)):'')
     +(Array.isArray(o.log)?sec('מה נעשה באפליקציה',`<div id="opsLog">${opsLogHtml()}</div>`):'')
     +sec('הבדיקה השעתית של דפנה ים',pulse)
     +sec('הערות המורים',`<div id="opsNotes">${opsNotesHtml(d)}</div>`,d.notes.length)
     +sec('חומר שמורים העלו',d.ups.map(u=>opsNote({...u,ctx:null,text:(u.upload&&u.upload.files||[]).map(f=>f.name).join(', ')||(u.ctx&&u.ctx.text)||''})).join('')||none('עוד לא הועלה חומר.'),d.ups.length)
-    +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נגמרו',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
+    +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נבדקו מדגמית',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
       <div class="ops-bar" aria-hidden="true">${['done','work','by','none'].map(s=>`<i class="t-${s}" style="flex:${d.cnt(s)}"></i>`).join('')}</div>
-      <small>נושא נחשב גמור רק כשהמורה כתב שסיים לבדוק את כולו.</small>
+      <small>"נבדק מדגמית": המורה כתב שסיים לבדוק 12 שאלות שנבחרו באקראי מהנושא.</small>
       ${CHAPTERS.map(c=>{ const L=d.topics.filter(t=>t.ch===c.num); return `<details class="ops-ch"><summary><b>${dyEsc(c.title)}</b><span>${L.filter(t=>t.by).length} מתוך ${L.length} אצל מורה</span></summary>${L.map(t=>`<div class="ops-t"><i class="t-${t.st}"></i><div>${dyEsc(t.title)}<small>${S[t.st]}${t.by?' · '+dyEsc(t.by):t.plan?' · הצעה: '+dyEsc(t.plan):''}${t.done?' · '+day(t.done):''}${t.notes?` · ${t.notes===1?'הערה אחת'+(t.fixed?', תוקנה':''):t.notes+' הערות, '+(t.fixed===t.notes?'כולן תוקנו':t.fixed+' תוקנו')}`:''}</small></div></div>`).join('')}</details>`; }).join('')}
-      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נגמר · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
+      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נבדק · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
     +sec('מה דפנה למדה לאחרונה',(learned.map(i=>`<div class="ops-le">${dyEsc(i.lesson)}<small>${day(i.fixedAt)}</small></div>`).join('')||none('עוד אין לקחים.'))+`<small>בסך הכול היא עובדת לפי ${DY_LESSONS.length} כללים.</small>`)
     +(links.length?sec('מסמכים',links.map(l=>`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
     +`<button class="ops-b ops-x" onclick="opsExport()">⬇ הורדת הכול כטבלת אקסל</button><small class="ops-xn">הקובץ מכיל שמות של מורים.</small><div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
