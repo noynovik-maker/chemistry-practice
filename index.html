@@ -15335,6 +15335,13 @@ function dyLogin(){
 // ── עמוד המורה: תיקוני דפנה ים ──
 let dyAdminItems=[];
 function dyUserText(t){ return String(t||'').split(/(?:המורה|דפנה): /).pop(); }
+// מה המורה כתב בתיקון הזה. כמה תיקונים יכולים להישמר מאותה שיחה, והשיחה נשמרת בכל אחד מהם מחדש,
+// ולכן מציגים רק הודעות שלא היו בתיקון קודם של אותו מורה. אם אין כאלה, את ההודעה האחרונה.
+function dySaid(it,all){
+  const msgs=x=>(x.chat||[]).filter(m=>m.r==='user').map(m=>dyUserText(m.t).trim()).filter(Boolean);
+  const seen=new Set((all||[]).filter(x=>x.ts<it.ts&&x.reviewer===it.reviewer).flatMap(msgs)), mine=msgs(it), fresh=mine.filter(t=>!seen.has(t));
+  return (fresh.length?fresh:mine.slice(-1)).join('\n\n');
+}
 async function dyAdminOpen(){
   let code=''; try{ code=localStorage.getItem('chem_admin_code')||''; }catch(e){}
   if(!code){ code=(prompt('הקוד של נוי:')||'').trim(); if(!code) return; }
@@ -15349,7 +15356,7 @@ function dyAdminRender(){
   el.innerHTML=`<button class="dya-copy" onclick="dyAdminCopy()">📋 העתק את כל הפתוחים כמשימה לתיקון</button>`+dyAdminItems.map((it,i)=>`<div class="dya-item s-${it.status}">
     <div class="dya-meta">${new Date(it.ts).toLocaleString('he-IL')} · ${dyEsc(it.reviewer)} · <b>${dyEsc(it.type||'')}</b>${it.ctx?' · '+dyEsc(it.ctx.where)+(it.ctx.id!==''?' #'+dyEsc(it.ctx.id):''):''}</div>
     ${it.text?`<div>${dyEsc(it.text)}</div>`:''}
-    ${(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>`<div class="dya-d">${dyEsc(dyUserText(m.t))}</div>`).join('')}
+    ${(t=>t?`<div class="dya-d">${dyEsc(t).replace(/\n/g,'<br>')}</div>`:'')(dySaid(it,dyAdminItems))}
     ${it.fix?`<div class="dya-fix">${it.status==='ask'?'❓ השאלה למורה: ':'✓ מה תוקן: '}${dyEsc(it.fix)}</div>`:''}
     ${it.proposal?`<details><summary>הצעת דפנה ים</summary><div class="dya-p">${dyEsc(it.proposal).replace(/\n/g,'<br>')}</div></details>`:''}
     <div class="dya-row"><select onchange="dyAdminSet(${i},this.value)">${Object.entries(S).map(([k,v])=>`<option value="${k}"${it.status===k?' selected':''}>${v}</option>`).join('')}</select>
@@ -15415,7 +15422,7 @@ function opsData(){
   return {o,ups,notes,n,pend,stuck,last,topics,cnt:s=>topics.filter(t=>t.st===s).length,wait:Array.isArray(o.waiting)?o.waiting:[]};
 }
 function opsNote(it){
-  const q=it.ctx&&it.ctx.text, said=it.text||(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>dyUserText(m.t)).join('');
+  const q=it.ctx&&it.ctx.text, said=it.text||dySaid(it,OPS.items);
   return `<details class="ops-it s-${dyEsc(it.status).replace(/\W/g,'')}"><summary><span class="ops-st">${dyEsc(OPS_ST[it.status]||it.status)}</span><span class="ops-l"><b>${dyEsc(it.reviewer||'')}</b><i> · </i><span>${opsDay(it.ts)}</span>${(w=>w?' · '+dyEsc(w):'')(String(it.ctx&&it.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,'').trim())}</span><span class="ops-s">${dyEsc(said||it.type||'')}</span></summary>
     ${q?`<div><small>המקום:</small> ${dyEsc(q)}</div>`:''}${it.fix?`<div class="ops-fix"><small>${it.status==='ask'?'מה שאלנו את המורה:':it.status==='rejected'?'למה לא שונה:':'מה נעשה:'}</small> ${dyEsc(it.fix).replace(/\n/g,'<br>')}</div>`:'<div>עוד לא טופל.</div>'}</details>`;
 }
@@ -15449,7 +15456,7 @@ function opsXlsx(sheets){ // sheets: [שם, רוחב עמודות, שורות]; 
 }
 function opsExport(){
   const d=opsData(), o=d.o, p2=n=>String(n).padStart(2,'0'), dt=t=>{ const x=new Date(t); return isNaN(x)?'':`${p2(x.getDate())}/${p2(x.getMonth()+1)}/${x.getFullYear()}`; };
-  const iso=s=>String(s||'').replace(/^(\d{4})-(\d\d)-(\d\d).*/,'$3/$2/$1'), said=it=>it.text||(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>dyUserText(m.t)).join('');
+  const iso=s=>String(s||'').replace(/^(\d{4})-(\d\d)-(\d\d).*/,'$3/$2/$1'), said=it=>it.text||dySaid(it,OPS.items);
   const S=[['הערות המורים',[12,18,16,34,44,44,16,50,12],[['תאריך','מורה','סוג','מקום באפליקציה','נוסח השאלה','מה המורה כתב','מצב','מה נעשה או למה לא','טופל ב'],...d.notes.map(i=>[dt(i.ts),i.reviewer||'',i.type||'',String(i.ctx&&i.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,''),i.ctx&&i.ctx.text||'',said(i),OPS_ST[i.status]||i.status,i.fix||'',iso(i.fixedAt)])]],
     ['חומר שהועלה',[12,18,40,40,20,60],[['תאריך','מורה','קבצים','הערת המורה','מצב','מה נעשה'],...d.ups.map(i=>[dt(i.ts),i.reviewer||'',(i.upload&&i.upload.files||[]).map(f=>f.name).join(', '),i.text||'',OPS_ST[i.status]||i.status,i.fix||''])]]];
   if(o.topics) S.push(['כיסוי הנושאים',[8,44,20,20,20,10,10,14],[['פרק','נושא','מצב','מורה','הצעה לשיבוץ','הערות','תוקנו','הבדיקה הסתיימה'],...d.topics.map(t=>[t.ch,t.title,OPS_TS[t.st],t.by,t.by?'':t.plan,t.notes,t.fixed,iso(t.done)])]]);
