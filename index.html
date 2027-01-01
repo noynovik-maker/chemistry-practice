@@ -15430,7 +15430,7 @@ function dyAdminCopy(){
 
 // ── נוי נוביק – תפעול: מסך למנהל בלבד. כל הנתונים מגיעים מהשרת אחרי קוד המנהל (fb_list).
 // במאגר הציבורי אין כאן שמות, הערות או נתוני כיסוי: הם ב־ops.json במאגר הפרטי. אין כאן נתוני תלמידים.
-const OPS_TS={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
+const OPS_TS={done:'נבדק מדגמית',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
 const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
 let OPS={items:[],ops:null,filter:'all',more:false};
 const OPS_DEC='החלטה של נוי', OPS_SENT=[]; // תשובות שנשלחו עכשיו: רשימת השרת מתעדכנת רק אחרי כדקה
@@ -15579,11 +15579,11 @@ function opsRender(){
     +sec('הבדיקה השעתית של דפנה ים',pulse)
     +sec('הערות המורים',`<div id="opsNotes">${opsNotesHtml(d)}</div>`,d.notes.length)
     +sec('חומר שמורים העלו',d.ups.map(u=>opsNote({...u,ctx:null,text:(u.upload&&u.upload.files||[]).map(f=>f.name).join(', ')||(u.ctx&&u.ctx.text)||''})).join('')||none('עוד לא הועלה חומר.'),d.ups.length)
-    +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נגמרו',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
+    +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נבדקו מדגמית',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
       <div class="ops-bar" aria-hidden="true">${['done','work','by','none'].map(s=>`<i class="t-${s}" style="flex:${d.cnt(s)}"></i>`).join('')}</div>
-      <small>נושא נחשב גמור רק כשהמורה כתב שסיים לבדוק את כולו.</small>
+      <small>"נבדק מדגמית": המורה כתב שסיים לבדוק 12 שאלות שנבחרו באקראי מהנושא.</small>
       ${CHAPTERS.map(c=>{ const L=d.topics.filter(t=>t.ch===c.num); return `<details class="ops-ch"><summary><b>${dyEsc(c.title)}</b><span>${L.filter(t=>t.by).length} מתוך ${L.length} אצל מורה</span></summary>${L.map(t=>`<div class="ops-t"><i class="t-${t.st}"></i><div>${dyEsc(t.title)}<small>${S[t.st]}${t.by?' · '+dyEsc(t.by):t.plan?' · הצעה: '+dyEsc(t.plan):''}${t.done?' · '+day(t.done):''}${t.notes?` · ${t.notes===1?'הערה אחת'+(t.fixed?', תוקנה':''):t.notes+' הערות, '+(t.fixed===t.notes?'כולן תוקנו':t.fixed+' תוקנו')}`:''}</small></div></div>`).join('')}</details>`; }).join('')}
-      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נגמר · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
+      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נבדק · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
     +sec('מה דפנה למדה לאחרונה',(learned.map(i=>`<div class="ops-le">${dyEsc(i.lesson)}<small>${day(i.fixedAt)}</small></div>`).join('')||none('עוד אין לקחים.'))+`<small>בסך הכול היא עובדת לפי ${DY_LESSONS.length} כללים.</small>`)
     +(links.length?sec('מסמכים',links.map(l=>`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
     +`<button class="ops-b ops-x" onclick="opsExport()">⬇ הורדת הכול כטבלת אקסל</button><small class="ops-xn">הקובץ מכיל שמות של מורים.</small><div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
