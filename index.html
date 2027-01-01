@@ -1230,6 +1230,7 @@ body.dy-on .ops-top{padding-top:6px}
 .ops-ch{border-top:1px solid rgba(255,255,255,.1);margin-top:6px}.ops-ch summary{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;cursor:pointer;list-style:none}.ops-ch summary::-webkit-details-marker{display:none}.ops-ch summary span{color:var(--muted);font-size:13px;flex:none}
 .ops-t{display:flex;gap:10px;padding:6px 0}.ops-t i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}.ops-t small{display:block}
 .ops-le{padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}.ops-le:first-of-type{border:none;padding-top:0}.ops-le small{display:block}
+.ops-x{margin-top:0}.ops-xn{display:block;text-align:center;margin:4px 0 8px}
 .ops-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.ops-foot button{min-height:44px;background:none;border:none;color:var(--accent);font:700 14px Heebo,sans-serif;cursor:pointer}
 
 /* ── קשרים בתלת־ממד ── */
@@ -15330,7 +15331,8 @@ function dyAdminCopy(){
 
 // ── נוי נוביק – תפעול: מסך למנהל בלבד. כל הנתונים מגיעים מהשרת אחרי קוד המנהל (fb_list).
 // במאגר הציבורי אין כאן שמות, הערות או נתוני כיסוי: הם ב־ops.json במאגר הפרטי. אין כאן נתוני תלמידים.
-const OPS_ST={open:'בתור לסבב',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
+const OPS_TS={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
+const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
 let OPS={items:[],ops:null,filter:'all',more:false};
 function opsEl(){ return document.getElementById('opsBody'); }
 function opsCode(){ try{ return localStorage.getItem('chem_admin_code')||''; }catch(e){ return ''; } }
@@ -15387,6 +15389,42 @@ function opsNotesHtml(d){
   const on=d.notes.filter(i=>OPS.filter==='all'||i.status===OPS.filter||(OPS.filter==='open'&&i.status==='doing')), cut=OPS.more?on:on.slice(0,5);
   return `<div class="ops-f">${F.map(([k,t,c])=>`<button aria-pressed="${OPS.filter===k}" onclick="opsFilter('${k}')">${t} ${c}</button>`).join('')}</div>${cut.map(opsNote).join('')||'<div class="ops-none">אין הערות להצגה.</div>'}${on.length>cut.length?`<button class="ops-b" onclick="OPS.more=true;opsNotes()">עוד ${on.length-cut.length}</button>`:''}`;
 }
+// ייצוא לאקסל: הקובץ נבנה בטלפון או במחשב עצמו, בלי ספרייה חיצונית ובלי לשלוח נתונים לשום מקום
+function opsZip(files){ // קובץ zip בלי דחיסה
+  const enc=new TextEncoder(), T=opsZip.t||(opsZip.t=Array.from({length:256},(_,n)=>{ for(let k=0;k<8;k++) n=n&1?0xEDB88320^(n>>>1):n>>>1; return n>>>0; }));
+  const crc=u=>{ let c=~0; for(const b of u) c=T[(c^b)&255]^(c>>>8); return ~c>>>0; }, le=(...a)=>new Uint8Array(a.flatMap(([v,n])=>Array.from({length:n},(_,i)=>v>>>(8*i)&255)));
+  const out=[], dir=[]; let at=0, dl=0;
+  for(const [name,text] of files){ const n=enc.encode(name), d=enc.encode(text), h=[[20,2],[0,2],[0,2],[0,2],[33,2],[crc(d),4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    const a=le([0x04034b50,4],...h), c=le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]); out.push(a,n,d); dir.push(c,n); at+=a.length+n.length+d.length; dl+=c.length+n.length; }
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[dl,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function opsXlsx(sheets){ // sheets: [שם, רוחב עמודות, שורות]; השורה הראשונה היא הכותרות
+  const X=t=>String(t??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').slice(0,32000).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', N='http://schemas.openxmlformats.org/', M=`xmlns="${N}spreadsheetml/2006/main"`, R=N+'officeDocument/2006/relationships', L=i=>String.fromCharCode(65+i);
+  const cell=(v,r,c)=>typeof v==='number'?`<c r="${L(c)}${r}" s="2"><v>${v}</v></c>`:`<c r="${L(c)}${r}" t="inlineStr" s="${r===1?1:2}"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+  const ws=([,w,rows])=>`${H}<worksheet ${M}><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,c)=>cell(v,i+1,c)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${L(w.length-1)}${rows.length}"/></worksheet>`;
+  const al='<alignment horizontal="right" vertical="top" wrapText="1" readingOrder="2"/>';
+  return opsZip([
+    ['[Content_Types].xml',`${H}<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels',`${H}<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${H}<workbook ${M} xmlns:r="${R}"><sheets>${sheets.map(([n],i)=>`<sheet name="${X(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${N}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`${H}<styleSheet ${M}><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD5EAF2"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1" applyAlignment="1">${al}</xf><xf xfId="0" applyAlignment="1">${al}</xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,ws(s)])]);
+}
+function opsExport(){
+  const d=opsData(), o=d.o, p2=n=>String(n).padStart(2,'0'), dt=t=>{ const x=new Date(t); return isNaN(x)?'':`${p2(x.getDate())}/${p2(x.getMonth()+1)}/${x.getFullYear()}`; };
+  const iso=s=>String(s||'').replace(/^(\d{4})-(\d\d)-(\d\d).*/,'$3/$2/$1'), said=it=>it.text||(it.chat||[]).filter(m=>m.r==='user').slice(0,1).map(m=>dyUserText(m.t)).join('');
+  const S=[['הערות המורים',[12,18,16,34,44,44,16,50,12],[['תאריך','מורה','סוג','מקום באפליקציה','נוסח השאלה','מה המורה כתב','מצב','מה נעשה או למה לא','טופל ב'],...d.notes.map(i=>[dt(i.ts),i.reviewer||'',i.type||'',String(i.ctx&&i.ctx.where||'').replace(/\s*\([a-z0-9]+\)/,''),i.ctx&&i.ctx.text||'',said(i),OPS_ST[i.status]||i.status,i.fix||'',iso(i.fixedAt)])]],
+    ['חומר שהועלה',[12,18,40,40,20,60],[['תאריך','מורה','קבצים','הערת המורה','מצב','מה נעשה'],...d.ups.map(i=>[dt(i.ts),i.reviewer||'',(i.upload&&i.upload.files||[]).map(f=>f.name).join(', '),i.text||'',OPS_ST[i.status]||i.status,i.fix||''])]]];
+  if(o.topics) S.push(['כיסוי הנושאים',[8,44,20,20,20,10,10,14],[['פרק','נושא','מצב','מורה','הצעה לשיבוץ','הערות','תוקנו','הבדיקה הסתיימה'],...d.topics.map(t=>[t.ch,t.title,OPS_TS[t.st],t.by,t.by?'':t.plan,t.notes,t.fixed,iso(t.done)])]]);
+  if((o.tools||[]).length) S.push(['כלים',[34,50,16],[['כלי','מורים','הבדיקה הסתיימה'],...o.tools.map(t=>[t.name,(t.by||[]).join(', '),iso(t.done)])]]);
+  if(OPS.ops) S.push(['מחכה להחלטה',[36,80,12],[['נושא','פירוט','ממתין מאז'],...d.wait.map(w=>[w.title,w.text||'',iso(w.since)])]]);
+  if(Array.isArray(o.log)) S.push(['מה נעשה באפליקציה',[12,90],[['תאריך','מה נעשה'],...o.log.map(x=>[iso(x.date),x.text])]]);
+  S.push(['מה דפנה למדה',[12,100],[['תאריך','הלקח'],...OPS.items.filter(i=>i.lesson&&i.status==='fixed').map(i=>[iso(i.fixedAt),i.lesson])]]);
+  const n=new Date(), a=document.createElement('a'); a.href=URL.createObjectURL(opsXlsx(S)); a.download=`tifuul-${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}.xlsx`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
 function opsLogHtml(all){ const L=OPS.ops.log, by={}; (all?L:L.slice(0,5)).forEach(x=>(by[x.date]=by[x.date]||[]).push(x.text));
   return Object.entries(by).map(([d,t])=>{ const m=d.split('-'); return `<div class="ops-le"><small>${+m[2]}.${+m[1]}</small>${t.map(x=>`<div>${dyEsc(x)}</div>`).join('')}</div>`; }).join('')+(!all&&L.length>5?`<button class="ops-b" onclick="document.getElementById('opsLog').innerHTML=opsLogHtml(1)">עוד ${L.length-5}</button>`:''); }
 function opsNotes(){ document.getElementById('opsNotes').innerHTML=opsNotesHtml(opsData()); }
@@ -15395,10 +15433,10 @@ function opsRender(){
   const d=opsData(), o=d.o, sec=(t,h,c)=>`<section class="ops-card"><h3>${t}${c!=null?` <span>${c}</span>`:''}</h3>${h}</section>`;
   const none=t=>`<div class="ops-none">${t}</div>`, cov=OPS.ops&&o.topics;
   const day=s=>{ const m=String(s||'').match(/^\d{4}-(\d\d)-(\d\d)/); return m?(+m[2])+'.'+(+m[1]):''; };
-  const S={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
-  const pulse=d.stuck.length?`<div class="ops-pulse bad"><b>${d.stuck.length===1?'פריט אחד מחכה':d.stuck.length+' פריטים מחכים'} יותר מהרגיל.</b> ייתכן שהסבב של דפנה עצר. כדאי לבדוק.</div>`
-    :d.pend.length?`<div class="ops-pulse"><b>${d.pend.length===1?'פריט אחד בתור':d.pend.length+' פריטים בתור'}</b> לסבב הקרוב.</div>`
-    :`<div class="ops-pulse ok"><b>הכול טופל.</b>${d.last?' הטיפול האחרון: '+day(d.last)+'.':''} כשאין הערות חדשות, אי אפשר לראות מכאן אם הסבב רץ.</div>`;
+  const S=OPS_TS;
+  const pulse=d.stuck.length?`<div class="ops-pulse bad"><b>${d.stuck.length===1?'פריט אחד מחכה':d.stuck.length+' פריטים מחכים'} יותר מהרגיל.</b> ייתכן שהבדיקה השעתית של דפנה עצרה. כדאי לבדוק.</div>`
+    :d.pend.length?`<div class="ops-pulse"><b>${d.pend.length===1?'פריט אחד בתור':d.pend.length+' פריטים בתור'}</b> לבדיקה הקרובה.</div>`
+    :`<div class="ops-pulse ok"><b>הכול טופל.</b>${d.last?' הטיפול האחרון: '+day(d.last)+'.':''} כשאין הערות חדשות, אי אפשר לראות מכאן אם הבדיקה רצה.</div>`;
   const learned=d.o&&OPS.items.filter(i=>i.lesson&&i.status==='fixed').sort((a,b)=>String(b.fixedAt||'').localeCompare(String(a.fixedAt||''))).slice(0,4);
   const links=(o.links||[]).filter(l=>/^https:\/\/[^\s"'<>]+$/.test(l.url||''));
   opsEl().innerHTML=
@@ -15406,17 +15444,17 @@ function opsRender(){
     +(OPS.ops?sec('מחכה להחלטה שלך',d.wait.map(w=>`<details class="ops-it s-ask"><summary><span class="ops-l"><b>${dyEsc(w.title)}</b>${w.since?' · מ־'+day(w.since):''}</span></summary><div>${dyEsc(w.text||'')}</div></details>`).join('')||none('אין כרגע החלטות פתוחות.'),d.wait.length):'')
     +(o.weekly?sec('הסיכום השבועי',`<div>${dyEsc(o.weekly.short||'')}</div><details class="ops-ch"><summary><b>לסיכום המלא</b></summary>${(o.weekly.parts||[]).map(x=>`<div class="ops-le"><b>${dyEsc(x.h)}</b><div>${dyEsc(x.t)}</div></div>`).join('')}</details><small>אותו סיכום שנשלח אליך במייל.</small>`,day(o.weekly.sent)):'')
     +(Array.isArray(o.log)?sec('מה נעשה באפליקציה',`<div id="opsLog">${opsLogHtml()}</div>`):'')
-    +sec('הסבב של דפנה ים',pulse)
+    +sec('הבדיקה השעתית של דפנה ים',pulse)
     +sec('הערות המורים',`<div id="opsNotes">${opsNotesHtml(d)}</div>`,d.notes.length)
     +sec('חומר שמורים העלו',d.ups.map(u=>opsNote({...u,ctx:null,text:(u.upload&&u.upload.files||[]).map(f=>f.name).join(', ')||(u.ctx&&u.ctx.text)||''})).join('')||none('עוד לא הועלה חומר.'),d.ups.length)
     +(cov?sec('כיסוי הבדיקה',`<div class="ops-tiles">${['done','work','by','none'].map(s=>`<div class="t-${s}"><b>${d.cnt(s)}</b>${{done:'נגמרו',work:'בבדיקה, יש הערות',by:'אצל מורה, בלי הערות',none:'בלי בודק'}[s]}</div>`).join('')}</div>
       <div class="ops-bar" aria-hidden="true">${['done','work','by','none'].map(s=>`<i class="t-${s}" style="flex:${d.cnt(s)}"></i>`).join('')}</div>
-      ${o.rounds&&o.rounds.a?`<small>סבב א' מסתיים ב־${day(o.rounds.a)}. נושא נחשב גמור רק כשהמורה כתב שסיים לבדוק את כולו.</small>`:''}
+      <small>נושא נחשב גמור רק כשהמורה כתב שסיים לבדוק את כולו.</small>
       ${CHAPTERS.map(c=>{ const L=d.topics.filter(t=>t.ch===c.num); return `<details class="ops-ch"><summary><b>${dyEsc(c.title)}</b><span>${L.filter(t=>t.by).length} מתוך ${L.length} אצל מורה</span></summary>${L.map(t=>`<div class="ops-t"><i class="t-${t.st}"></i><div>${dyEsc(t.title)}<small>${S[t.st]}${t.by?' · '+dyEsc(t.by):t.plan?' · הצעה: '+dyEsc(t.plan):''}${t.done?' · '+day(t.done):''}${t.notes?` · ${t.notes===1?'הערה אחת'+(t.fixed?', תוקנה':''):t.notes+' הערות, '+(t.fixed===t.notes?'כולן תוקנו':t.fixed+' תוקנו')}`:''}</small></div></div>`).join('')}</details>`; }).join('')}
-      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים, סבב ב'</b><span>${o.rounds&&o.rounds.b?'עד '+day(o.rounds.b):''}</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נגמר · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
+      ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נגמר · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
     +sec('מה דפנה למדה לאחרונה',(learned.map(i=>`<div class="ops-le">${dyEsc(i.lesson)}<small>${day(i.fixedAt)}</small></div>`).join('')||none('עוד אין לקחים.'))+`<small>בסך הכול היא עובדת לפי ${DY_LESSONS.length} כללים.</small>`)
     +(links.length?sec('מסמכים',links.map(l=>`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
-    +`<div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
+    +`<button class="ops-b ops-x" onclick="opsExport()">⬇ הורדת הכול כטבלת אקסל</button><small class="ops-xn">הקובץ מכיל שמות של מורים.</small><div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
 }
 
 document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()) dyStart(); });
