@@ -34,7 +34,7 @@
 הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש".
 כיווניות: `fixPlain` מבודד נוסחאות ומספרים חתומים בתווי LRI/PDI. נוסחאות כימיות חייבות להישאר משמאל לימין.
 
-בינה מלאכותית: `aiEndpoint`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים מהערות המורים (`dyLessonsBlock`), מתוך `dafna-knowledge.json`.
+בינה מלאכותית: `aiFetch`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים מהערות המורים (`dyLessonsBlock`), מתוך `dafna-knowledge.json`.
 עוזרים: ד"ר אטום (מורה, עוקב ומציע עזרה), גלי־בוט (התלמיד בונה שאלה בחמישה שלבים).
 
 דפנה ים (מודול `dy*`): סוכנת לסוקרת התוכן דפנה ים, שעושה QA לאפליקציה בהתנדבות. נכנסים בקישור `?r=<קוד>&n=דפנה`. כל עוד יש קוד סוקר, היא מופיעה בפס קבוע בראש כל מסך (`#dy-bar`, `dyStart`), והתוכן והחלונות זזים למטה בגובה הפס (`--dyh`). תלמיד בלי קוד לא רואה אותה. `dyPlace` יודע באיזה מסך, שאלה או חלון המורה נמצא: מסך חדש צריך להיכנס ל־`dyBasePlace`, וחלון שמכסה את כל המסך ל־`dyPlace` ולכלל ה־CSS של הפס. הסוכנת מצרפת את השאלה או את המסך (`dyContext`), מציעה תיקון ולקח כללי, ושומרת (`fb_add`). התמונה שלה ב־`DY_PHOTO`. מורים מעלים אליה גם דפי עבודה, מבחנים ומשימות למאגר השאלות, לא לבדיקה (`dyUp*`, כפתור "📎 העלאת חומר לדפנה", מופיע רק כשהשרת עונה ל־`up_info`): הקבצים נשמרים רק במאגר הפרטי ב־`uploads/<id>/`, והסבב בודק אם כל שאלה כבר קיימת (`docs/find-similar.mjs`) ומודה למורה, ומכניס שאלות חדשות אחרי בדיקה כפולה של דפנה ים וד"ר אטום, בלי להמתין לנוי. כשאין תשובות, או כשהן שונות, המורה מאשר או מתקן את התשובות באפליקציה (`dyAskBox`, שורות "לאישור:" ב־`fix`). הזיכרון המצטבר שלה הוא `dafna-knowledge.json` (`rules` לכל העוזרים, `decisions` רק לדפנה ים, בלי שמות מורים); סבב התיקונים מעדכן אותו אחרי כל הערה. כרטיס "תיקונים של דפנה ים" במסך "אזור אישי" (`openPersonal`, כפתור `data-k="me"` בסרגל התחתון) פותח את עמוד המורה (`dyAdminOpen`, דורש `ADMIN_CODE`, שרק נוי מחזיק).
@@ -45,7 +45,7 @@
 
 ## השרת
 
-`worker.js` רץ ב־Cloudflare בשם chem-proxy, בכתובת https://chem-proxy.noynovik.workers.dev. משתנים: `ANTHROPIC_API_KEY` (Secret), `CLASS_CODES`, `REVIEWER_CODES`, `ADMIN_CODE`, `GITHUB_TOKEN` (Secret), `FEEDBACK_REPO` (ברירת מחדל noynovik-maker/chemistry-feedback), ו־KV בשם `LIMITS`. הערכים לא נכתבים במאגר הציבורי.
+`worker.js` רץ ב־Cloudflare בשם chem-proxy, בכתובת https://chem.noviqedu.com (Custom Domain). הכתובת הישנה https://chem-proxy.noynovik.workers.dev נשארת פעילה כגיבוי, כי רשתות של בתי ספר חוסמות את workers.dev. כל פנייה לשרת עוברת ב־`aiFetch`: היא בודקת פעם אחת ב־GET אם הכתובת הראשית עונה (405) ובוחרת כתובת, והפנייה עצמה נשלחת פעם אחת בלבד. משתנים: `ANTHROPIC_API_KEY` (Secret), `CLASS_CODES`, `REVIEWER_CODES`, `ADMIN_CODE`, `GITHUB_TOKEN` (Secret), `FEEDBACK_REPO` (ברירת מחדל noynovik-maker/chemistry-feedback), ו־KV בשם `LIMITS`. הערכים לא נכתבים במאגר הציבורי.
 מכסות: 25 פניות לתלמיד ו־600 לכיתה ביום. פעולות דפנה ים: `lessons`, `fb_add`, `fb_mine`, `fb_list`, `fb_update`, והעלאת עבודות: `up_info`, `up_start`, `up_part`, `up_done`.
 עדכון השרת ידני: נוי מדביק את הקוד ב־Edit code ולוחץ Deploy. כששולחים לו קוד, שולחים קובץ טקסט שמכיל רק קוד.
 
@@ -56,7 +56,7 @@
 
 ## בדיקות
 
-Playwright ברוחב 390×844: אין `pageerror`, בדיקת תחביר לכל בלוק `<script>`, והצגה של מה שהשתנה. את השרת מדמים ב־`page.route('https://chem-proxy.noynovik.workers.dev/**', ...)`, ואת three.js מגישים מעותק מקומי (`npm i three@0.128.0`) דרך `page.route('https://cdnjs.cloudflare.com/**', ...)`. לבדיקת WebGL: `chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']})`.
+Playwright ברוחב 390×844: אין `pageerror`, בדיקת תחביר לכל בלוק `<script>`, והצגה של מה שהשתנה. את השרת מדמים ב־`page.route('https://chem.noviqedu.com/**', ...)` (על GET להחזיר 405, ולכל תשובה להוסיף `Access-Control-Allow-Origin`), ואת three.js מגישים מעותק מקומי (`npm i three@0.128.0`) דרך `page.route('https://cdnjs.cloudflare.com/**', ...)`. לבדיקת WebGL: `chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']})`.
 
 ## Git
 
