@@ -65,7 +65,7 @@ async function ghStatus(env){
   if (cached) { try { return JSON.parse(cached); } catch {} }
   let st = {};
   try { const r = await gh(env, 'status.json', { headers: { 'Accept': 'application/vnd.github.raw+json' } }); if (r.ok) st = await r.json(); } catch {}
-  await env.LIMITS.put('cache:status', JSON.stringify(st), { expirationTtl: 120 });
+  try { await env.LIMITS.put('cache:status', JSON.stringify(st), { expirationTtl: 120 }); } catch {}   // שמירה זמנית בלבד, כישלון שלה לא עוצר את התשובה
   return st;
 }
 // ops.json במאגר הפרטי – נתוני מסך התפעול: כיסוי הבדיקה ומה מחכה להחלטה. מוחזר רק עם קוד המנהל
@@ -188,8 +188,15 @@ async function feedback(body, env, origin, ip){
   return err('unknown action', 400, origin);
 }
 
+// כל תקלה לא צפויה חוזרת כהודעה שהאפליקציה יכולה להציג. בלי זה הדפדפן רואה "אין תשובה מהשרת"
 export default {
   async fetch(req, env) {
+    try { return await handle(req, env); }
+    catch (e) { console.error(e); return err('SERVER_ERROR: תקלה בשרת: ' + String(e && e.message || e).slice(0, 200), 500, req.headers.get('Origin') || ''); }
+  }
+};
+
+async function handle(req, env) {
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     if (req.method !== 'POST') return err('Method not allowed', 405, origin);
@@ -259,5 +266,4 @@ export default {
     });
     if (r.status === 401) return err(`KEY_BAD: המפתח לא תקין (אורך ${key.length}, מתחיל ב-${key.slice(0, 7)})`, 500, origin);
     return new Response(await r.text(), { status: r.status, headers: { ...cors(origin), 'Content-Type': 'application/json' } });
-  }
-};
+}
