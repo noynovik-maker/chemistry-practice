@@ -1229,6 +1229,7 @@ body.dy-on .ops-top{padding-top:6px}
 .ops-st{order:2;font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 9px;background:rgba(255,255,255,.12)}.s-fixed .ops-st{background:#155e3b}.s-rejected .ops-st{background:#5b4a1c}.s-open .ops-st,.s-doing .ops-st{background:#0e5f78}.s-ask .ops-st{background:#8a3d12}
 .ops-it.s-ask>summary:not(:has(.ops-st))::after{content:'‹';color:var(--muted);transition:transform .15s}.ops-it[open]>summary::after{transform:rotate(-90deg)}
 .ops-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ops-f button{min-height:38px;border-radius:20px;border:1px solid var(--border);background:none;color:inherit;padding:4px 12px;font:600 13.5px Heebo,sans-serif;cursor:pointer}.ops-f button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06202e}
+.ops-doc{padding-bottom:10px}#ops .ops-to>summary{list-style:none;display:block;text-align:center}.ops-to>summary::-webkit-details-marker{display:none}.ops-to>div{padding:10px 12px;margin-top:8px;border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}.ops-to small{display:block;margin-top:6px}
 .ops-pulse.bad b{color:#ffb39a}.ops-pulse.ok b{color:#7ee2a8}
 .ops-tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13.5px}.ops-tiles div{display:flex;align-items:baseline;gap:7px;background:none!important}.ops-tiles b{font-size:24px;min-width:1.3em}
 .ops-tiles .t-done b{color:#3ddc84}.ops-tiles .t-work b{color:#3fe0ff}.ops-tiles .t-by b{color:#a9b8ff}.ops-tiles .t-none b{color:#ffb020}
@@ -15002,7 +15003,7 @@ function dyStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<
 async function dyApi(payload){
   const send=()=>aiFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let res; try{ res=await send(); }
-  catch(e){ if(!e.sent||!['fb_list','fb_mine','up_info','my_task'].includes(payload.action)) throw e; res=await send(); } // רק בקשות שקוראות נתונים נשלחות שוב
+  catch(e){ if(!e.sent||!['fb_list','fb_mine','up_info','my_task','ops_doc'].includes(payload.action)) throw e; res=await send(); } // רק בקשות שקוראות נתונים נשלחות שוב
   const d=await res.json().catch(()=>({error:{message:'תשובה לא תקינה מהשרת'}}));
   if(d&&d.error) throw new Error(d.error.message||'שגיאה');
   return d;
@@ -15475,7 +15476,7 @@ async function opsLoad(typed){
     if(typed) try{ localStorage.setItem('chem_admin_code',code); }catch(e){}
     await dyLoadLessons();
     if(!opsEl()) return;
-    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.items.unshift(...OPS_SENT.filter(s=>!OPS.items.some(i=>i.id===s.id))); OPS.can=!!d.canAnswer; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
+    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.items.unshift(...OPS_SENT.filter(s=>!OPS.items.some(i=>i.id===s.id))); OPS.can=!!d.canAnswer; OPS.doc=!!d.canDoc; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
   }catch(e){
     if(!opsEl()) return;
     if(/ADMIN_CODE/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} OPS.items=[]; return opsAsk('הקוד לא נכון. אם החלפת אותו בשרת, צריך להקליד כאן את החדש.'); }
@@ -15579,6 +15580,37 @@ function opsExport(){
 }
 function opsLogHtml(all){ const L=OPS.ops.log, by={}; (all?L:L.slice(0,5)).forEach(x=>(by[x.date]=by[x.date]||[]).push(x.text));
   return Object.entries(by).map(([d,t])=>{ const m=d.split('-'); return `<div class="ops-le"><small>${+m[2]}.${+m[1]}</small>${t.map(x=>`<div>${dyEsc(x)}</div>`).join('')}</div>`; }).join('')+(!all&&L.length>5?`<button class="ops-b" onclick="document.getElementById('opsLog').innerHTML=opsLogHtml(1)">עוד ${L.length-5}</button>`:''); }
+// דוחות כ־PDF: הקובץ מגיע מהשרת רק אחרי הקוד. בטלפון נפתח חלון השיתוף עם הקובץ מצורף, ובמחשב הקובץ יורד ונפתחת הודעה ב־Gmail. שום דבר לא נשלח בלי שנוי לוחץ שליחה במייל עצמו
+const opsLinks=()=>((OPS.ops||{}).links||[]).filter(l=>/^https:\/\/[^\s"'<>]+$/.test(l.url||''));
+const OPS_PDF={};
+const opsPhone=f=>matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[f]});
+async function opsDoc(i){
+  const l=opsLinks()[i], el=()=>document.getElementById('opsDoc'+i), k=l.doc+(l.at||'');
+  if(!OPS_PDF[k]){
+    el().innerHTML='<small>טוען את הקובץ…</small>';
+    try{
+      const d=await dyApi({action:'ops_doc',adminCode:opsCode(),doc:l.doc}), f=new File([Uint8Array.from(atob(d.pdf),c=>c.charCodeAt(0))],(l.file||l.doc)+'.pdf',{type:'application/pdf'});
+      OPS_PDF[k]={f,url:URL.createObjectURL(f)};
+    }catch(e){ if(el()) el().innerHTML=`<div class="ops-bad" role="alert">הקובץ לא נטען. ${dyEsc(e.message)}</div><button class="ops-b" onclick="opsDoc(${i})">לנסות שוב</button>`; return; }
+  }
+  if(!el()) return;
+  const p=OPS_PDF[k], t=l.to, ph=opsPhone(p.f);
+  const send=(who,label)=>ph?`<button class="ops-b" onclick="opsShare(${i},${who})">${label}</button>`:`<a class="ops-b" href="${dyEsc(opsMailUrl(l,who))}" target="_blank" rel="noopener noreferrer" onclick="opsSave(${i})">${label}</a>`;
+  el().innerHTML=`${l.note?`<small>${dyEsc(l.note)}</small>`:''}<button class="ops-b" onclick="opsSave(${i})">⬇ הורדת הקובץ</button>${send(0,'✉ שליחה במייל')}
+    ${t&&t.email?`<details class="ops-to"><summary class="ops-b">✉ שליחה ל${dyEsc(t.name)}</summary><div><small>אל</small><div><bdi dir="ltr">${dyEsc(t.email)}</bdi></div><small>נושא</small><div>${dyEsc(t.subject||'')}</div><small>תוכן ההודעה</small><div>${dyEsc(t.body||'').replace(/\n/g,'<br>')}</div>
+      <small>${ph?'הלחיצה מעתיקה את הכתובת ופותחת את חלון השיתוף עם הקובץ. בוחרים את המייל ומדביקים את הכתובת בשורה "אל". ההודעה נשלחת רק כשתלחץ שם על שליחה.':'הלחיצה מורידה את הקובץ ופותחת הודעה מוכנה ב־Gmail. גוררים אליה את הקובץ שירד. ההודעה נשלחת רק כשתלחץ שם על שליחה.'}</small>${send(1,ph?'העתקת הכתובת ופתיחת המייל':'הורדת הקובץ ופתיחת ההודעה')}</div></details>`:''}<div class="ops-bad" role="status"></div>`;
+}
+function opsMailUrl(l,who){
+  const t=who&&l.to||{}, q={view:'cm',fs:1,to:t.email||'',su:t.subject||l.title,body:t.body||''}; if(l.from) q.authuser=l.from;
+  return 'https://mail.google.com/mail/?'+Object.entries(q).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+}
+function opsSave(i){ const l=opsLinks()[i], p=OPS_PDF[l.doc+(l.at||'')], a=document.createElement('a'); a.href=p.url; a.download=p.f.name; document.body.appendChild(a); a.click(); a.remove(); }
+async function opsShare(i,who){
+  const l=opsLinks()[i], p=OPS_PDF[l.doc+(l.at||'')], t=who&&l.to, m=document.querySelector('#opsDoc'+i+'>.ops-bad'); m.textContent='';
+  if(t) try{ navigator.clipboard.writeText(t.email).catch(()=>{}); }catch(e){}
+  try{ await navigator.share({files:[p.f],title:t?t.subject:l.title,...(t&&t.body?{text:t.body}:{})}); }
+  catch(e){ if(e.name!=='AbortError') m.textContent='חלון השיתוף לא נפתח. אפשר להוריד את הקובץ ולצרף אותו למייל.'; }
+}
 function opsNotes(){ document.getElementById('opsNotes').innerHTML=opsNotesHtml(opsData()); }
 function opsFilter(k){ OPS.filter=k; OPS.more=false; opsNotes(); }
 function opsRender(){
@@ -15590,7 +15622,7 @@ function opsRender(){
     :d.pend.length?`<div class="ops-pulse"><b>${d.pend.length===1?'פריט אחד בתור':d.pend.length+' פריטים בתור'}</b> לבדיקה הקרובה.</div>`
     :`<div class="ops-pulse ok"><b>הכול טופל.</b>${d.last?' הטיפול האחרון: '+day(d.last)+'.':''} כשאין הערות חדשות, אי אפשר לראות מכאן אם הבדיקה רצה.</div>`;
   const learned=d.o&&OPS.items.filter(i=>i.lesson&&i.status==='fixed').sort((a,b)=>String(b.fixedAt||'').localeCompare(String(a.fixedAt||''))).slice(0,4);
-  const links=(o.links||[]).filter(l=>/^https:\/\/[^\s"'<>]+$/.test(l.url||''));
+  const links=opsLinks();
   opsEl().innerHTML=
     (OPS.ops?'':'<div class="ops-card ops-bad">השרת לא החזיר את נתוני הכיסוי ואת מה שמחכה לך. צריך להדביק ב־Cloudflare את קוד השרת המעודכן. שאר הנתונים כאן מלאים.</div>')
     +(OPS.ops?sec('מחכה להחלטה שלך',`<div id="opsWait">${opsWaitHtml(d)}</div>`,d.wait.filter(w=>!opsAnswered(d,w)).length):'')
@@ -15605,7 +15637,7 @@ function opsRender(){
       ${CHAPTERS.map(c=>{ const L=d.topics.filter(t=>t.ch===c.num); return `<details class="ops-ch"><summary><b>${dyEsc(c.title)}</b><span>${L.filter(t=>t.by).length} מתוך ${L.length} אצל מורה</span></summary>${L.map(t=>`<div class="ops-t"><i class="t-${t.st}"></i><div>${dyEsc(t.title)}<small>${S[t.st]}${t.by?' · '+dyEsc(t.by):t.plan?' · הצעה: '+dyEsc(t.plan):''}${t.done?' · '+day(t.done):''}${t.notes?` · ${t.notes===1?'הערה אחת'+(t.fixed?', תוקנה':''):t.notes+' הערות, '+(t.fixed===t.notes?'כולן תוקנו':t.fixed+' תוקנו')}`:''}</small></div></div>`).join('')}</details>`; }).join('')}
       ${(o.tools||[]).length?`<details class="ops-ch"><summary><b>הכלים</b><span>${o.tools.filter(t=>(t.by||[]).length).length} מתוך ${o.tools.length} אצל מורים</span></summary>${o.tools.map(t=>`<div class="ops-t"><i class="t-${t.done?'done':(t.by||[]).length?'by':'none'}"></i><div>${dyEsc(t.name)}<small>${t.done?'נבדק · ':''}${dyEsc((t.by||[]).join(', ')||'בלי בודק')}</small></div></div>`).join('')}</details>`:''}`,d.topics.length+' נושאים'):'')
     +sec('מה דפנה למדה לאחרונה',(learned.map(i=>`<div class="ops-le">${dyEsc(i.lesson)}<small>${day(i.fixedAt)}</small></div>`).join('')||none('עוד אין לקחים.'))+`<small>בסך הכול היא עובדת לפי ${DY_LESSONS.length} כללים.</small>`)
-    +(links.length?sec('מסמכים',links.map(l=>`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
+    +(links.length?sec('מסמכים',links.map((l,i)=>OPS.doc&&l.doc?`<details class="ops-ch" ontoggle="if(this.open)opsDoc(${i})"><summary><b>${dyEsc(l.title)}</b><span>PDF${l.at?' · נכון ל־'+day(l.at):''}</span></summary><div class="ops-doc" id="opsDoc${i}"></div></details>`:`<a class="ops-b" href="${l.url}" target="_blank" rel="noopener noreferrer">${dyEsc(l.title)}</a>`).join('')):'')
     +`<button class="ops-b ops-x" onclick="opsExport()">⬇ הורדת הכול כטבלת אקסל</button><small class="ops-xn">הקובץ מכיל שמות של מורים.</small><div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
 }
 
