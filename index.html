@@ -15357,6 +15357,7 @@ async function opsLoad(typed){
   }catch(e){
     if(!opsEl()) return;
     if(/ADMIN_CODE/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} OPS.items=[]; return opsAsk('הקוד לא נכון. אם החלפת אותו בשרת, צריך להקליד כאן את החדש.'); }
+    if(/^TRY_LATER/.test(e.message)) return opsAsk(e.message.replace(/^TRY_LATER: /,''));
     opsEl().innerHTML=`<div class="ops-card"><b>אין חיבור לשרת</b><div>אם הטלפון מחובר לרשת של בית ספר, ייתכן שהיא חוסמת את השרת. נסה בנתונים סלולריים.</div><small>${dyEsc(e.message)}</small></div>`;
   }finally{ if(re) re.disabled=false; }
 }

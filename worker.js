@@ -18,6 +18,7 @@ const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const UP_EXT = ['pdf', 'docx', 'doc', 'pptx', 'jpg'];
 const UP_MAX_FILES = 8, UP_MAX_PARTS = 24, UP_MAX_PART_B64 = 1250000;
 const UP_PER_DAY = 60;                   // העלאות ביום, לכל המורים יחד
+const ADMIN_TRIES = 10;                  // קודים שגויים לשעה מאותו חיבור
 const DEFAULT_FEEDBACK_REPO = 'noynovik-maker/chemistry-feedback';
 
 function cors(origin){
@@ -124,12 +125,19 @@ async function upload(a, body, env, origin, rcode){
   return json({ ok: true, id }, 200, origin);
 }
 
-async function feedback(body, env, origin){
+async function feedback(body, env, origin, ip){
   const a = body.action;
   if (!env.LIMITS) return err('חסר KV בשם LIMITS', 500, origin);
   const reviewers = list(env.REVIEWER_CODES);
   const rcode = String(body.reviewerCode || '').trim().toUpperCase();
   const isAdmin = env.ADMIN_CODE && String(body.adminCode || '').trim() === String(env.ADMIN_CODE).trim();
+
+  // הגנה מניחוש הקוד של נוי: אחרי 10 קודים שגויים מאותו חיבור, חסימה של שעה (גם לקוד נכון)
+  if (a === 'fb_list' || a === 'fb_update') {
+    const k = 'adm:' + ip, bad = parseInt(await env.LIMITS.get(k) || '0', 10);
+    if (bad >= ADMIN_TRIES) return err('TRY_LATER: יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.', 429, origin);
+    if (!isAdmin && body.adminCode) await env.LIMITS.put(k, String(bad + 1), { expirationTtl: 3600 });
+  }
 
   if (a === 'lessons') {
     const items = await allItems(env);
@@ -190,7 +198,7 @@ export default {
     let body;
     try { body = await req.json(); } catch { return err('bad json', 400, origin); }
 
-    if (body.action) return feedback(body, env, origin);
+    if (body.action) return feedback(body, env, origin, req.headers.get('CF-Connecting-IP') || '');
 
     // קוד כיתה + כינוי (קוד סוקר מתקבל גם הוא)
     const reviewers = list(env.REVIEWER_CODES);
