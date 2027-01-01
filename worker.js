@@ -110,6 +110,52 @@ async function mailDoc(env, body, origin){
   if (!test) { try { await env.LIMITS.put('sent:' + name, JSON.stringify(sent)); } catch {} }   // המייל כבר יצא, כישלון ברישום לא הופך אותו לכישלון
   return json({ ok: true, sent }, 200, origin);
 }
+// ── מיילים מוכנים לשליחה: outbox/ במאגר הפרטי. index.json הוא הרשימה, ו־<id>.json הוא המייל המלא (עם הקבצים, עד כ־1MB) ──
+// המייל עובר כטקסט בלי פענוח, כדי לא לחרוג מזמן העיבוד שמותר בשרת. מזהה של מייל לא חוזר על עצמו גם בסדרה חדשה, כי לפיו נרשם שהוא נשלח
+const OUT_RAW = { headers: { 'Accept': 'application/vnd.github.raw+json' } };
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+async function outbox(a, body, env, origin){
+  if (!env.GITHUB_TOKEN) return err('החיבור למאגר לא פעיל.', 500, origin);
+  const r = await gh(env, 'outbox/index.json', OUT_RAW);
+  if (r.status === 404 && a === 'out_list') return json({ mails: [] }, 200, origin);
+  if (!r.ok) return err('רשימת המיילים לא נטענה.', 502, origin);
+  const mails = await r.json();
+  if (a === 'out_list') {
+    const sent = {}; for (const k of (await env.LIMITS.list({ prefix: 'out:' })).keys) sent[k.name.slice(4)] = (k.metadata || {}).at || 1;
+    return json({ mails: mails.map(m => ({ ...m, sent: sent[m.id] || 0, locked: !!m.notBefore && today() < m.notBefore })) }, 200, origin);
+  }
+  const m = mails.find(x => x.id === body.id);
+  if (!m || !/^[a-z0-9-]{1,40}$/.test(m.id)) return err('המייל לא נמצא.', 404, origin);
+  const test = body.test === true;
+  if (a === 'out_send') {
+    if (!/^https:\/\/script\.google\.com\//.test(String(env.MAIL_URL || '').trim())) return err('השליחה הישירה עוד לא הוגדרה בשרת.', 500, origin);
+    if (!test && m.notBefore && today() < m.notBefore) return err('המייל הזה נעול עד ' + m.notBefore.split('-').reverse().map(Number).join('.') + '.', 409, origin);
+    if (!test && await env.LIMITS.get('out:' + m.id)) return err('המייל הזה כבר נשלח, ולכן הוא לא נשלח שוב.', 409, origin);
+  }
+  const f = await gh(env, `outbox/${m.id}.json`, OUT_RAW);
+  if (!f.ok) return err('תוכן המייל לא נטען.', 502, origin);
+  if (a === 'out_get') return new Response(f.body, { headers: { ...cors(origin), 'Content-Type': 'application/json' } });
+  let to = m.to, subject = m.subject, id = 'out-' + m.id;   // מזהה קבוע: גם אם התשובה אבדה, לחיצה נוספת לא שולחת פעמיים
+  if (test) {
+    const ops = await ghOps(env); to = (((ops && ops.links) || []).find(l => l.from) || {}).from;
+    if (!to) return err('לא נמצאה הכתובת שלך.', 500, origin);
+    subject = 'ניסיון: ' + subject; id = 'test-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  const t = (await f.text()).trimEnd();
+  let d = null;
+  try {
+    const s = await fetch(String(env.MAIL_URL).trim(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: t.slice(0, -1) + ',' + JSON.stringify({ id, to, subject }).slice(1) });   // השדות האחרונים גוברים על אלה שבקובץ
+    d = JSON.parse(await s.text());
+  } catch {}
+  if (!d) return err('לא התקבלה תשובה מ־Gmail. ' + (test ? 'כדאי לבדוק אם המייל הגיע.' : 'כדאי לבדוק אם הגיע אליך עותק. אם לא, אפשר ללחוץ שוב.'), 502, origin);
+  if (!d.ok) return err('המייל לא נשלח: ' + String(d.error || '').slice(0, 200), 502, origin);
+  const at = Date.now();
+  if (!test) {
+    try { await env.LIMITS.put('out:' + m.id, String(at), { metadata: { at } }); } catch {}
+    try { await ghPut(env, `outbox/sent/${m.id}.json`, 'מייל נשלח: ' + m.id, b64(JSON.stringify({ id: m.id, at: new Date(at).toISOString() }))); } catch {}
+  }
+  return json({ ok: true, at }, 200, origin);
+}
 async function allItems(env){
   const out = []; let cursor;
   do { const l = await env.LIMITS.list({ prefix: 'fb:', cursor }); for (const k of l.keys) { const v = await env.LIMITS.get(k.name); if (v) { try { out.push(JSON.parse(v)); } catch {} } } cursor = l.list_complete ? null : l.cursor; } while (cursor);
@@ -188,7 +234,7 @@ async function feedback(body, env, origin, ip){
   const isAdmin = env.ADMIN_CODE && String(body.adminCode || '').trim() === String(env.ADMIN_CODE).trim();
 
   // הגנה מניחוש הקוד של נוי: אחרי 10 קודים שגויים מאותו חיבור, חסימה של שעה (גם לקוד נכון)
-  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer' || a === 'ops_doc' || a === 'ops_mail') {
+  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer' || a === 'ops_doc' || a === 'ops_mail' || String(a).startsWith('out_')) {
     const k = 'adm:' + ip, bad = parseInt(await env.LIMITS.get(k) || '0', 10);
     if (bad >= ADMIN_TRIES) return err('TRY_LATER: יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.', 429, origin);
     if (!isAdmin && body.adminCode) await env.LIMITS.put(k, String(bad + 1), { expirationTtl: 3600 });
@@ -233,7 +279,7 @@ async function feedback(body, env, origin, ip){
   if (a === 'fb_list') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
     const [items, ops] = await Promise.all([allItems(env), ghOps(env)]);
-    return json({ items, ops, canAnswer: !!env.GITHUB_TOKEN, canDoc: !!env.GITHUB_TOKEN }, 200, origin);
+    return json({ items, ops, canAnswer: !!env.GITHUB_TOKEN, canDoc: !!env.GITHUB_TOKEN, canOut: !!env.MAIL_URL }, 200, origin);
   }
   if (a === 'ops_doc') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
@@ -242,6 +288,10 @@ async function feedback(body, env, origin, ip){
     let mail = null, sent = null;
     if (env.MAIL_URL) { try { mail = await ghMail(env, name); sent = JSON.parse(await env.LIMITS.get('sent:' + name)); } catch {} }
     return json({ pdf, mail, sent }, 200, origin);
+  }
+  if (a === 'out_list' || a === 'out_get' || a === 'out_send') {
+    if (!isAdmin) return err('ADMIN_CODE', 401, origin);
+    return outbox(a, body, env, origin);
   }
   if (a === 'ops_mail') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);

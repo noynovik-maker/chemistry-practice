@@ -1229,7 +1229,8 @@ body.dy-on .ops-top{padding-top:6px}
 .ops-st{order:2;font-size:12.5px;font-weight:700;border-radius:20px;padding:1px 9px;background:rgba(255,255,255,.12)}.s-fixed .ops-st{background:#155e3b}.s-rejected .ops-st{background:#5b4a1c}.s-open .ops-st,.s-doing .ops-st{background:#0e5f78}.s-ask .ops-st{background:#8a3d12}
 .ops-it.s-ask>summary:not(:has(.ops-st))::after{content:'‹';color:var(--muted);transition:transform .15s}.ops-it[open]>summary::after{transform:rotate(-90deg)}
 .ops-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ops-f button{min-height:38px;border-radius:20px;border:1px solid var(--border);background:none;color:inherit;padding:4px 12px;font:600 13.5px Heebo,sans-serif;cursor:pointer}.ops-f button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#06202e}
-.ops-doc{padding-bottom:10px}.ops-mail{display:block;width:100%;height:420px;border:0;border-radius:8px;background:#fff;margin-top:4px}.ops-main{background:var(--accent);color:#06202e}.ops-b:disabled{opacity:.6}
+.ops-doc{padding-bottom:10px}.ops-file{display:block;background:none;border:0;color:var(--accent);font:600 14px Heebo,sans-serif;padding:8px 0;min-height:40px;cursor:pointer;text-align:start}.ops-out small{display:block;margin-top:6px}
+.ops-mail{display:block;width:100%;height:420px;border:0;border-radius:8px;background:#fff;margin-top:4px}.ops-main{background:var(--accent);color:#06202e}.ops-b:disabled{opacity:.6}
 #ops .ops-to>summary{list-style:none;display:block;text-align:center}.ops-to>summary::-webkit-details-marker{display:none}.ops-to>div{padding:10px 12px;margin-top:8px;border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}.ops-to small{display:block;margin-top:6px}
 .ops-pulse.bad b{color:#ffb39a}.ops-pulse.ok b{color:#7ee2a8}
 .ops-tiles{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13.5px}.ops-tiles div{display:flex;align-items:baseline;gap:7px;background:none!important}.ops-tiles b{font-size:24px;min-width:1.3em}
@@ -15006,7 +15007,7 @@ function dyStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<
 async function dyApi(payload){
   const send=()=>aiFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   let res; try{ res=await send(); }
-  catch(e){ if(!e.sent||!['fb_list','fb_mine','up_info','my_task','ops_doc'].includes(payload.action)) throw e; res=await send(); } // רק בקשות שקוראות נתונים נשלחות שוב
+  catch(e){ if(!e.sent||!['fb_list','fb_mine','up_info','my_task','ops_doc','out_list','out_get'].includes(payload.action)) throw e; res=await send(); } // רק בקשות שקוראות נתונים נשלחות שוב
   const d=await res.json().catch(()=>({error:{message:'תשובה לא תקינה מהשרת'}}));
   if(d&&d.error) throw new Error(d.error.message||'שגיאה');
   return d;
@@ -15483,7 +15484,7 @@ async function opsLoad(typed){
     if(typed) try{ localStorage.setItem('chem_admin_code',code); }catch(e){}
     await dyLoadLessons();
     if(!opsEl()) return;
-    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.items.unshift(...OPS_SENT.filter(s=>!OPS.items.some(i=>i.id===s.id))); OPS.can=!!d.canAnswer; OPS.doc=!!d.canDoc; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender();
+    OPS.items=Array.isArray(d.items)?d.items:[]; OPS.items.unshift(...OPS_SENT.filter(s=>!OPS.items.some(i=>i.id===s.id))); OPS.can=!!d.canAnswer; OPS.doc=!!d.canDoc; OPS.out=!!d.canOut; OPS.ops=d.ops||null; OPS.at=new Date(); opsRender(); if(OPS.out) outLoad();
   }catch(e){
     if(!opsEl()) return;
     if(/ADMIN_CODE/.test(e.message)){ try{ localStorage.removeItem('chem_admin_code'); }catch(x){} OPS.items=[]; return opsAsk('הקוד לא נכון. אם החלפת אותו בשרת, צריך להקליד כאן את החדש.'); }
@@ -15609,9 +15610,47 @@ async function opsDoc(i){
 }
 // שליחה ישירה: תצוגה של המייל, ניסיון לנוי, ואישור אחד לפני שהמייל יוצא לנמען
 const opsPdf=i=>{ const l=opsLinks()[i]; return OPS_PDF[l.doc+(l.at||'')]; };
+const opsFrame=m=>{ const I={}; (m.images||[]).forEach(x=>I[x.cid]=`data:${x.type};base64,${x.b64}`); return `<iframe class="ops-mail" title="תצוגה של המייל" sandbox="allow-same-origin" srcdoc="${dyEsc(m.html.replace(/cid:([\w-]+)/g,(a,c)=>I[c]||a)).replace(/"/g,'&quot;')}"></iframe>`; };
+// מיילים מוכנים לשליחה: שורה לכל אדם, תצוגה, ניסיון לנוי, ושליחה באישור. הנעילה לפי תאריך והסימון "נשלח" נבדקים גם בשרת
+let OUT=[]; const OUT_M={};
+async function outLoad(){
+  const box=()=>document.getElementById('opsOut'); if(!box()) return;
+  try{ const d=await dyApi({action:'out_list',adminCode:opsCode()}); OUT=(d.mails||[]).map(m=>({...m,sent:Math.max(m.sent||0,(OUT.find(o=>o.id===m.id)||{}).sent||0)})); outRender(); }
+  catch(e){ if(box()) box().innerHTML=`<section class="ops-card"><h3>מיילים מוכנים לשליחה</h3><div class="ops-bad" role="alert">הרשימה לא נטענה. ${dyEsc(e.message)}</div><button class="ops-b" onclick="outLoad()">לנסות שוב</button></section>`; }
+}
+const outDay=s=>String(s).split('-').reverse().slice(0,2).map(Number).join('.'), outAt=t=>new Date(t).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+const outSt=m=>m.sent?'✓ נשלח'+(m.sent>1?' '+outAt(m.sent):''):m.locked?'נעול עד '+outDay(m.notBefore):'מוכן';
+function outHead(){ const n=OUT.filter(m=>m.sent).length, h=document.getElementById('outN'); if(h) h.textContent=n?`נשלחו ${n} מתוך ${OUT.length}`:String(OUT.length); }
+function outRender(){
+  const b=document.getElementById('opsOut'); if(!b) return;
+  b.innerHTML=OUT.length?`<section class="ops-card"><h3>מיילים מוכנים לשליחה <span id="outN"></span></h3>${OUT.map((m,i)=>`<details class="ops-ch ops-out" ontoggle="if(this.open)outOpen(${i})"><summary><b>${dyEsc(m.name)}</b><span id="outS${i}">${outSt(m)}</span></summary><div class="ops-doc" id="outB${i}"></div></details>`).join('')}<small>כל מייל יוצא רק אחרי שתלחץ ותאשר.</small></section>`:''; outHead();
+}
+async function outOpen(i){
+  const m=OUT[i], el=()=>document.getElementById('outB'+i);
+  if(!OUT_M[m.id]){
+    el().innerHTML='<small>טוען את המייל…</small>';
+    try{ OUT_M[m.id]=await dyApi({action:'out_get',adminCode:opsCode(),id:m.id}); }
+    catch(e){ if(el()) el().innerHTML=`<div class="ops-bad" role="alert">המייל לא נטען. ${dyEsc(e.message)}</div><button class="ops-b" onclick="outOpen(${i})">לנסות שוב</button>`; return; }
+  }
+  if(!el()) return; const p=OUT_M[m.id];
+  el().innerHTML=`<small>אל</small><div><bdi dir="ltr">${dyEsc(m.to)}</bdi></div><small>נושא</small><div>${dyEsc(m.subject)}</div><small>קבצים מצורפים</small><div>${(p.files||[]).map((f,k)=>`<button class="ops-file" onclick="outFile(${i},${k})">⬇ ${dyEsc(f.name)}</button>`).join('')||'אין'}</div><small>המייל</small>${opsFrame(p)}<div id="outG${i}">${outGo(i)}</div>`;
+  opsMailFit(el());
+}
+function outFile(i,k){ const f=OUT_M[OUT[i].id].files[k], a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(f.b64),c=>c.charCodeAt(0))],{type:f.type})); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); }
+const outGo=i=>{ const m=OUT[i]; return `<button class="ops-b" onclick="outSend(${i},1,this)">שליחת ניסיון אליי</button>`+(m.sent?`<div class="ops-ok">המייל נשלח ל${dyEsc(m.name)}${m.sent>1?' ב־'+outAt(m.sent):''}.</div>`:m.locked?`<button class="ops-b" disabled>השליחה ל${dyEsc(m.name)} תיפתח ב־${outDay(m.notBefore)}</button>`:`<button class="ops-b ops-main" onclick="outAsk(${i})">שליחה ל${dyEsc(m.name)}</button>`); };
+function outAsk(i){ const m=OUT[i]; document.getElementById('outG'+i).innerHTML=`<div class="ops-back"><b>לשלוח עכשיו ל${dyEsc(m.name)}, <bdi dir="ltr">${dyEsc(m.to)}</bdi>?</b><br>אחרי השליחה אי אפשר לבטל.</div><button class="ops-b ops-main" onclick="outSend(${i},0,this)">כן, לשלוח</button><button class="ops-b" onclick="document.getElementById('outG${i}').innerHTML=outGo(${i})">ביטול</button>`; }
+async function outSend(i,test,b){
+  const m=OUT[i], go=()=>document.getElementById('outG'+i); let msg='';
+  go().querySelectorAll('button').forEach(x=>x.disabled=true); b.textContent='שולח…';
+  try{ const d=await dyApi({action:'out_send',adminCode:opsCode(),id:m.id,test:!!test}); if(test) msg='<div class="ops-ok" role="status">הניסיון נשלח אליך במייל.</div>'; else m.sent=d.at; }
+  catch(e){ msg=`<div class="ops-bad" role="alert">${dyEsc(e.message)}</div>`; if(/כבר נשלח/.test(e.message)) m.sent=m.sent||1; }
+  if(!go()||OUT[i].id!==m.id) return;
+  if(m.sent) OUT[i].sent=m.sent;
+  go().innerHTML=msg+outGo(i); document.getElementById('outS'+i).textContent=outSt(OUT[i]); outHead();
+}
 function opsMailBox(i){
-  const l=opsLinks()[i], t=l.to, p=opsPdf(i), m=p.mail, src=(m.images||[]).reduce((h,x)=>h.split('cid:'+x.cid).join(`data:${x.type};base64,${x.b64}`),m.html);
-  return `<details class="ops-to" ontoggle="if(this.open)opsMailFit(this)"><summary class="ops-b">✉ שליחה ל${dyEsc(t.name)}</summary><div><small>אל</small><div><bdi dir="ltr">${dyEsc(t.email)}</bdi></div><small>נושא</small><div>${dyEsc(m.subject)}</div><small>קובץ מצורף</small><div>${dyEsc(p.f.name)}</div><small>המייל</small><iframe class="ops-mail" title="תצוגה של המייל" sandbox="allow-same-origin" srcdoc="${dyEsc(src).replace(/"/g,'&quot;')}"></iframe>
+  const l=opsLinks()[i], t=l.to, p=opsPdf(i), m=p.mail, frame=opsFrame(m);
+  return `<details class="ops-to" ontoggle="if(this.open)opsMailFit(this)"><summary class="ops-b">✉ שליחה ל${dyEsc(t.name)}</summary><div><small>אל</small><div><bdi dir="ltr">${dyEsc(t.email)}</bdi></div><small>נושא</small><div>${dyEsc(m.subject)}</div><small>קובץ מצורף</small><div>${dyEsc(p.f.name)}</div><small>המייל</small>${frame}
     <div id="opsSent${i}">${opsSentHtml(l,p)}</div><div id="opsGo${i}">${opsGoHtml(i)}</div></div></details>`;
 }
 const opsSentHtml=(l,p)=>p.sent?`<div class="ops-ok">נשלח ל${dyEsc(l.to.name)} ב־${new Date(p.sent.at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}.</div>`:'';
@@ -15658,6 +15697,7 @@ function opsRender(){
   opsEl().innerHTML=
     (OPS.ops?'':'<div class="ops-card ops-bad">השרת לא החזיר את נתוני הכיסוי ואת מה שמחכה לך. צריך להדביק ב־Cloudflare את קוד השרת המעודכן. שאר הנתונים כאן מלאים.</div>')
     +(OPS.ops?sec('מחכה להחלטה שלך',`<div id="opsWait">${opsWaitHtml(d)}</div>`,d.wait.filter(w=>!opsAnswered(d,w)).length):'')
+    +'<div id="opsOut"></div>'
     +(o.weekly?sec('הסיכום השבועי',`<div>${dyEsc(o.weekly.short||'')}</div><details class="ops-ch"><summary><b>לסיכום המלא</b></summary>${(o.weekly.parts||[]).map(x=>`<div class="ops-le"><b>${dyEsc(x.h)}</b><div>${dyEsc(x.t)}</div></div>`).join('')}</details><small>אותו סיכום שנשלח אליך במייל.</small>`,day(o.weekly.sent)):'')
     +(Array.isArray(o.log)?sec('מה נעשה באפליקציה',`<div id="opsLog">${opsLogHtml()}</div>`):'')
     +sec('הבדיקה השעתית של דפנה ים',pulse)
