@@ -15526,6 +15526,8 @@ function opsRender(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()) dyStart(); });
+// קישור מהמייל לנוי: ‎?ops=1 פותח ישר את מסך התפעול. הקישור לא מכיל קוד, והמסך מבקש אותו כרגיל.
+document.addEventListener('DOMContentLoaded',()=>{ try{ const u=new URL(location.href); if(!u.searchParams.has('ops')) return; u.searchParams.delete('ops'); history.replaceState(null,'',u.pathname+u.search+u.hash); opsOpen(); }catch(e){} });
 
 
 // ════════════════════════════════════════════════
