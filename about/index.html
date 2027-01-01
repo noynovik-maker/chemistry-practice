@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>על הלומדה Chemistry Practice</title>
+<meta name="claude:search" content="עמוד הסבר על Chemistry Practice, לומדה אינטראקטיבית בעברית לכימיה 5 יחידות לימוד. העמוד מציג שאלה לדוגמה שאפשר לענות עליה, את המשוב, את הנושאים ואת הכלים, בעיצוב של שקיעה מעל מים.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="לומדה אינטראקטיבית בכימיה, 5 יח&quot;ל, לכיתות י' עד י&quot;ב. תרגול שמזהה את הטעות, מסביר אותה ומציע את הצעד הבא.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b4a78">
+<meta property="og:title" content="Chemistry Practice">
+<meta property="og:description" content="לומדה אינטראקטיבית בכימיה, 5 יח&quot;ל, לכיתות י' עד י&quot;ב">
+<link rel="icon" type="image/svg+xml" href="../icons/noviq-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#0b2a3c;--sea:#124058;--line:#2e6a8a;--ink:#f4f9fd;--soft:#c4d8e6;--sun:#ff9a4d;--sand:#ffe7d1;--night:#14293a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+bdi{unicode-bidi:isolate}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(42px,6.6vw,76px);line-height:1;font-weight:900;direction:ltr;text-align:right}
+h2{font-size:clamp(29px,3.6vw,44px);line-height:1.12;font-weight:900;text-wrap:balance;margin-bottom:14px}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+p{max-width:62ch;text-wrap:pretty}
+.lead{color:var(--soft)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:14px;font-weight:800;text-decoration:none;background:var(--sun);color:#2b1204}
+.btn.alt{background:#0b2a3ccc;color:var(--ink)}
+.btn:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.phone{width:min(100%,290px);border-radius:38px;padding:9px;background:#0a1620;box-shadow:0 0 0 2px #56788c,0 30px 50px #04121c99}
+.phone img{border-radius:30px;width:100%}
+
+/* פתיחה */
+.hero{position:relative;background:linear-gradient(180deg,#3b4a78 0%,#8a5f7d 34%,#e98a5b 62%,#ffc07a 72%);overflow:hidden;padding-bottom:0}
+.hero .hills{position:absolute;inset:auto 0 0;width:100%;height:46%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:min(620px,82vh)}
+.hero p{font-size:clamp(18px,1.9vw,22px);line-height:1.5;margin:20px 0 28px;max-width:30em}
+.hero .txt{padding-bottom:56px;text-shadow:0 1px 12px #1a2a4a66}
+.hero .btn{text-shadow:none}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-weight:600}
+.brand img{width:34px;height:34px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.pair{display:flex;justify-content:center;align-self:end;height:clamp(420px,46vw,560px)}
+.pair .phone{flex:none;width:clamp(210px,23vw,280px);align-self:start}
+.pair .phone:first-child{margin-top:64px;margin-inline-end:-46px;transform:rotate(3deg)}
+.pair .phone:last-child{transform:rotate(-3deg)}
+
+/* שאלה */
+.water{position:relative;background:linear-gradient(#0c3346,#0b2a3c);overflow:hidden}
+.water .in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,70px);align-items:start}
+.bub{position:absolute;inset:0;width:100%;height:100%}
+.bub g{animation:up 13s linear infinite}
+.bub g:nth-child(2){animation-duration:19s;animation-delay:-8s}
+@keyframes up{from{transform:translateY(60%)}to{transform:translateY(-110%)}}
+.ask{background:#16475f;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,30px)}
+.ask .q{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:16px}
+.ask button{font:inherit;color:inherit;cursor:pointer;min-height:50px;border-radius:13px}
+#opts{display:grid;gap:9px}
+#opts button{text-align:start;padding:9px 16px;background:#0f3549;border:2px solid #2e6a8a}
+#opts button[aria-pressed=true]{border-color:#3fe0ff;background:#11506a}
+#opts .ok{border-color:#2fd673!important;background:#125040!important}
+#opts .no{border-color:#ff7b6b!important;background:#5a2b36!important}
+#opts button:disabled{cursor:default}
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.conf button{border:0;background:var(--sun);color:#2b1204;font-weight:800}
+.conf button+button{background:#ffe0b8}
+.conf button:disabled{opacity:.42;cursor:default}
+#res{margin-top:16px}
+#res p+p{margin-top:10px}
+#res .trap{border:1px dashed #ffc857;border-radius:13px;padding:12px 14px;background:#3d3a2c}
+#res .kind{font-weight:800;color:#ffc857}
+#again{margin-top:14px;background:none;border:2px solid var(--line);padding:6px 20px;font-weight:600}
+.note{font-size:14.5px;color:var(--soft);margin-top:14px}
+
+/* משוב */
+.fb{overflow:hidden;background:var(--sand);color:var(--night)}
+.fb .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(26px,5vw,70px);align-items:center}
+.fb .phone{justify-self:center;width:min(100%,310px)}
+.grid4{display:grid;grid-template-columns:3.6em 1fr 1fr;gap:8px;margin:26px 0 24px;align-items:stretch}
+.grid4 b{align-self:center;text-align:center;font-size:16px}
+.grid4 div{border-radius:16px;padding:16px;color:#fff}
+.grid4 strong{display:block;font-size:clamp(18px,2vw,23px);line-height:1.2;font-weight:900}
+.grid4 span{font-size:15px;line-height:1.4;display:block;margin-top:5px}
+
+/* נושאים */
+.top{background:#fff;color:var(--night)}
+.chs{columns:3 300px;column-gap:44px;margin-top:34px}
+.chs article{break-inside:avoid;padding-bottom:30px;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:center}
+.chs ul{grid-column:2;list-style:none;padding:0;font-size:16px;line-height:1.45}
+.chs li{padding-block:4px}
+.chs small{display:block;font-size:13.5px;color:#a3441a}
+
+/* כלים */
+.tools{background:var(--sea)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin:30px 0 clamp(36px,5vw,60px)}
+.duo article{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:20px;align-items:center}
+.duo img{border-radius:50%;width:100%;box-shadow:0 0 0 4px var(--sun)}
+.duo h3{font-size:26px;font-weight:900;margin-bottom:6px}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.more>img{border-radius:22px;width:100%;max-width:400px;justify-self:center}
+.more dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+dt{font-size:20px;font-weight:800;margin-bottom:4px}
+dd{margin:0;color:var(--soft)}
+
+/* מצב */
+.state .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,70px)}
+.state p+p{margin-top:14px}
+.end{background:linear-gradient(180deg,#e07b50,#ffb26e);color:#2b1204;text-align:center;padding-block:clamp(40px,5vw,66px)}
+.end .btn{background:var(--deep);color:#fff;margin-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:20px max(5vw,18px);color:var(--soft);font-size:15px}
+footer span{display:flex;align-items:center;gap:10px}
+footer img{width:26px;height:26px}
+
+@media(max-width:820px){
+ .hero .in,.water .in,.fb .in,.more,.duo,.state .in{grid-template-columns:minmax(0,1fr)}
+ .hero .in{gap:26px;min-height:0}.hero .txt{padding-bottom:0}
+ .pair{height:340px}.pair .phone{width:200px}
+ .hero .hills{height:36%}
+}
+@media(max-width:480px){.more dl{grid-template-columns:minmax(0,1fr);gap:18px}.acts .btn{flex:1 1 100%}.duo article{grid-template-columns:104px minmax(0,1fr)}.grid4{grid-template-columns:2.9em 1fr 1fr;gap:6px}.grid4 div{padding:12px}}
+@media(prefers-reduced-motion:reduce){.bub g{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a8647a" d="M0 120C120 60 220 90 330 50S560 110 680 60s230-50 330 0 130 50 190 30v210H0z"/>
+    <path fill="#4d5c86" d="M0 170c140-60 250-10 380-50s240 50 380 20 240-60 440 10v150H0z"/>
+    <path fill="#27557a" d="M0 220c200-50 330 10 520-20s420-40 680 10v90H0z"/>
+    <path fill="#0c3346" d="M0 262c220-22 420 12 640-4s380-12 560 4v38H0z"/>
+  </svg>
+  <div class="in">
+    <div class="txt">
+      <div class="brand"><img src="../icons/noviq-icon.svg" alt="NovIQ.AI"><span>כימיה 5 יח"ל, כיתות י' עד י"ב</span></div>
+      <h1>Chemistry Practice</h1>
+      <p>לומדה אינטראקטיבית בעברית. היא לא רק אומרת לתלמיד שטעה: היא מזהה את הטעות, מסבירה אותה ומציעה את הצעד הבא.</p>
+      <div class="acts"><a class="btn" href="https://app.noviqedu.com/">כניסה ללומדה</a><a class="btn alt" href="#try">לנסות שאלה</a></div>
+    </div>
+    <div class="pair">
+      <div class="phone"><img src="img/ionic.webp" alt="מסך הלומדה: היווצרות קשר יוני בין נתרן לכלור בתלת־ממד" width="600" height="1200"></div>
+      <div class="phone"><img src="img/home.webp" alt="מסך הבית של הלומדה עם רשימת הפרקים" width="600" height="1200"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band water" id="try">
+  <svg class="bub" aria-hidden="true"><g fill="none" stroke="#5fb9d6" stroke-width="2" opacity=".3"><circle cx="6%" cy="88%" r="22"/><circle cx="30%" cy="70%" r="9"/><circle cx="38%" cy="96%" r="34"/><circle cx="93%" cy="80%" r="14"/><circle cx="17%" cy="60%" r="6"/></g><g fill="none" stroke="#5fb9d6" stroke-width="2" opacity=".22"><circle cx="12%" cy="90%" r="40"/><circle cx="24%" cy="76%" r="13"/><circle cx="97%" cy="95%" r="26"/><circle cx="34%" cy="62%" r="7"/></g></svg>
+  <div class="in">
+    <div>
+      <h2>שאלה אחת מתוך הלומדה</h2>
+      <p class="lead">בוחרים תשובה, ואז מסמנים אם בטוחים בה או מנחשים. כדאי לטעות בכוונה, כדי לראות מה התלמיד מקבל אחרי טעות.</p>
+    </div>
+    <div class="ask">
+      <p class="q" id="qt">בטמפרטורה של <bdi dir="ltr">100°C</bdi> מים רותחים. אילו חלקיקים נמצאים בבועות שבמים הרותחים?</p>
+      <div id="opts" role="group" aria-labelledby="qt">
+        <button type="button">מולקולות <bdi dir="ltr">H₂</bdi> ומולקולות <bdi dir="ltr">O₂</bdi></button>
+        <button type="button">מולקולות <bdi dir="ltr">H₂O</bdi></button>
+        <button type="button">אטומי <bdi dir="ltr">H</bdi> ואטומי <bdi dir="ltr">O</bdi></button>
+        <button type="button">יוני <bdi dir="ltr">H⁺</bdi> ויוני <bdi dir="ltr">OH⁻</bdi></button>
+      </div>
+      <div class="conf" id="conf"><button type="button" id="sure" disabled>בטוח</button><button type="button" id="guess" disabled>מנחש</button></div>
+      <div id="res" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band fb">
+  <div class="in">
+    <div>
+      <h2>המשוב מבדיל בין חוסר ידע לבין תפיסה שגויה</h2>
+      <p>תלמיד שטעה כי ניחש צריך עזרה אחרת מתלמיד שטעה והיה בטוח. לכן בסוף כל תרגול הלומדה מצליבה בין התשובות לבין מידת הביטחון.</p>
+      <div class="grid4">
+        <i></i><b>בטוח</b><b>מנחש</b>
+        <b>נכון</b><div style="background:#13705a"><strong>יודע</strong><span>אפשר להתקדם</span></div><div style="background:#8a5a00"><strong>ידע לא יציב</strong><span>כדאי לחזק</span></div>
+        <b>שגוי</b><div style="background:#b23434"><strong>תפיסה שגויה</strong><span>צריך לפרק את הטעות</span></div><div style="background:#3a5573"><strong>פער בידע</strong><span>צריך ללמוד שוב</span></div>
+      </div>
+      <p>התלמיד רואה גם אילו טעויות חזרו אצלו ומה ההסבר הנכון, ומקבל צעד הבא: תרגול ממוקד בטעות, פתרון חוזר של השאלות שטעה בהן או מעבר לנושא הבא.</p>
+    </div>
+    <div class="phone"><img src="img/feedback.webp" alt="מסך המשוב בסוף תרגול בנושא קשרי מימן" width="640" height="1280" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band top">
+  <div class="in">
+    <h2>34 נושאים בשמונה פרקים, יותר מ־2,000 שאלות</h2>
+    <p>התוכן בנוי לפי עדכון התכנים לתשפ"ז. הלומדה מכסה גם נושאים שירדו מהבגרות, והם מסומנים. בכל נושא יש שאלות ברמה קלה, בינונית וקשה.</p>
+    <div class="chs">
+    <article>
+      <img src="../icons/chapters/a.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>צעדים ראשונים בכימיה</h3>
+      <ul><li>מצבי צבירה ומעברים ביניהם</li><li>חומרים ותערובות</li><li>שפת הכימאים: אטומים, יסודות ותרכובות</li><li>תגובות כימיות: התרכבות, פירוק ובעירה</li><li>חוק שימור המסה ואיזון תגובות</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/b.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>מבנה האטום והמערכה המחזורית</h3>
+      <ul><li>חלקיקי האטום ואיזוטופים</li><li>רדיואקטיביות<small>לא בבגרות תשפ"ז</small></li><li>המערכה המחזורית והערכות אלקטרונים</li><li>יונים חד-אטומיים</li><li>רדיוס אטומי ויוני</li><li>אנרגיית יינון וזיקה אלקטרונית</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/c.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>מבנה וקישור</h3>
+      <ul><li>הקשר הקוולנטי ונוסחאות לואיס</li><li>קוטביות וחוזק הקשר הקוולנטי<small>חוזק ואורך קשר – לא בבגרות תשפ"ז</small></li><li>מבנה מולקולות וקוטביות</li><li>תרכובות פחמן, קבוצות פונקציונליות ואיזומרים</li><li>קשרים בין-מולקולריים: ון-דר-ולס</li><li>קשרי מימן</li><li>סריג אטומרי וסריג מתכתי</li><li>סריג יוני ותכונותיו</li><li>מסיסות ושיקוע</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/d.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>חישובים בכימיה</h3>
+      <ul><li>המול ומסה מולרית</li><li>חישובים בתגובות כימיות</li><li>גזים</li><li>תמיסות וריכוזים</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/e.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>חמצון-חיזור</h3>
+      <ul><li>דרגות חמצון</li><li>זיהוי מחמצן, מחזר ותהליכי חמצון-חיזור</li><li>איזון וחישוב מולי אלקטרונים</li><li>מתכות, יוני מתכות והשורה האלקטרוכימית<small>לא בבגרות תשפ"ז</small></li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/f.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>חומצות ובסיסים</h3>
+      <ul><li>חומצות ובסיסים: הגדרות ותגובות במים</li><li>סולם ה־<bdi dir="ltr">pH</bdi> ואינדיקטורים</li><li>תגובות סתירה</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/g.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>אנרגיה</h3>
+      <ul><li>אנתלפיה: תגובות אקסותרמיות ואנדותרמיות</li><li>חוק הס</li></ul>
+    </article>
+    <article>
+      <img src="../icons/chapters/h.webp" alt="" width="64" height="64" loading="lazy">
+      <h3>קצב תגובה</h3>
+      <ul><li>קצב תגובה והגורמים המשפיעים עליו</li></ul>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="band tools">
+  <div class="in">
+    <h2>שני עוזרים דיגיטליים, לשני סוגי למידה</h2>
+    <div class="duo">
+      <article><img src="img/atom.webp" alt="ד&quot;ר אטום" width="424" height="424" loading="lazy"><div><h3>ד"ר אטום עונה</h3><p class="lead">מורה דיגיטלי שמלווה את התרגול. הוא עונה על שאלות בכימיה, מציע עזרה כשהתלמיד נתקע ונותן הערכה לתשובות פתוחות.</p></div></article>
+      <article><img src="img/gali.webp" alt="גלי־בוט" width="368" height="368" loading="lazy"><div><h3>עם גלי־בוט התלמיד שואל</h3><p class="lead">כאן התלמיד הוא שכותב את השאלה, בליווי של חמישה שלבים, מבחירת מושג ועד שאלה ברורה ונכונה.</p></div></article>
+    </div>
+    <div class="more">
+      <img src="img/shape.webp" alt="מולקולת CH₄ בתלת־ממד, זווית 109.5°" width="560" height="577" loading="lazy">
+      <dl>
+        <div><dt>הדמיות בתלת־ממד</dt><dd>קשרים כימיים ומבנה מולקולות. מסובבים באצבע ורואים את הזוויות.</dd></div>
+        <div><dt>קריאת ציורים</dt><dd>מציירים בעיפרון על דף, מצלמים, וד"ר אטום מסביר מה נכון ומה לתקן.</dd></div>
+        <div><dt>מבחן דיאגנוסטי</dt><dd>בכל שאלה עונים ואז בוחרים למה. הנימוק מגלה מה עומד מאחורי התשובה.</dd></div>
+        <div><dt>הכנה לבגרות</dt><dd>מבחן שמורכב לפי מיקוד תשפ"ז, עם שעון, ותרגול בבחינות מהשנים הקודמות.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band state">
+  <div class="in">
+    <div>
+      <h2>הלומדה נמצאת בפיילוט עם מורים</h2>
+      <p class="lead">מורים לכימיה בודקים מדגם שאלות מכל נושא, את העוזרים הדיגיטליים ואת המשוב. הם כותבים הערות בתוך הלומדה, וכל הערה נבדקת ומטופלת.</p>
+      <p class="lead">לפני פתיחה לתלמידים ייבדקו הנחיות משרד החינוך לכלי בינה מלאכותית, אישור הורים ותנאי שמירת המידע.</p>
+    </div>
+    <div>
+      <h2>מה חשוב לדעת על הבינה המלאכותית</h2>
+      <p class="lead">העוזרים הדיגיטליים מבוססים על בינה מלאכותית, והם עלולים לטעות. הציון שהם נותנים לתשובה פתוחה הוא הערכה לצורך תרגול בלבד.</p>
+      <p class="lead">העוזרים נפתחים עם קוד כיתה וכינוי, בלי שם מלא. התרגול עצמו פתוח בלי קוד.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band end"><h2>הכי פשוט להיכנס ולנסות</h2><a class="btn" href="https://app.noviqedu.com/">כניסה ללומדה</a></section>
+</main>
+<footer><span><img src="../icons/noviq-icon.svg" alt="">פיתוח: נוי נוביק</span><span dir="ltr">Chemistry Practice</span></footer>
+
+<script>
+{
+  const $=id=>document.getElementById(id), L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+  const ok=1, opts=[...$('opts').children];
+  const why={0:'כדי לקבל '+L('H₂')+' ו־'+L('O₂')+' צריך לשבור קשרים קוולנטיים '+L('O–H')+', וזה לא קורה ברתיחה.',
+    2:'ברתיחה מולקולות המים אינן מתפרקות לאטומים.',
+    3:'הרתיחה מפרידה מולקולות שלמות, ואינה יוצרת גז של יונים.'};
+  const base='ברתיחה מתגברים על קשרי מימן ואינטראקציות ון־דר־ולס בין המולקולות. הקשרים הקוולנטיים חזקים בהרבה, ואינם נשברים.';
+  const kind={'11':'נכון ובטוח: יודע.','10':'נכון, אבל בניחוש: ידע לא יציב.','01':'שגוי ובטוח: תפיסה שגויה.','00':'שגוי ובניחוש: פער בידע.'};
+  let sel=-1;
+  const lock=b=>{$('sure').disabled=$('guess').disabled=b};
+  const reset=()=>{sel=-1;opts.forEach(o=>{o.disabled=false;o.className='';o.setAttribute('aria-pressed','false')});lock(true);$('conf').hidden=false;$('conf').style.display='';$('res').innerHTML=''};
+  const check=sure=>{
+    const good=sel===ok;
+    opts.forEach((o,i)=>{o.disabled=true;if(i===ok)o.className='ok';else if(i===sel)o.className='no'});
+    $('conf').style.display='none';
+    $('res').innerHTML='<p><b>'+(good?'נכון.':'לא נכון.')+'</b> '+(good?'':why[sel]+' ')+base+'</p>'
+      +(good?'':'<p class="trap"><b>מלכודת נפוצה:</b> בלבול בין קשר קוולנטי, שבתוך המולקולה, לבין קשר בין־מולקולרי.</p>')
+      +'<p class="kind">'+kind[(good?'1':'0')+(sure?'1':'0')]+'</p><button type="button" id="again">לנסות שוב</button>';
+    $('again').onclick=()=>{reset();opts[0].focus()};
+  };
+  opts.forEach((o,i)=>{o.setAttribute('aria-pressed','false');o.onclick=()=>{sel=i;opts.forEach((x,j)=>x.setAttribute('aria-pressed',j===i));lock(false)}});
+  $('sure').onclick=()=>check(true); $('guess').onclick=()=>check(false);
+}
+</script>
+</body>
+</html>
