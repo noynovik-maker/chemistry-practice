@@ -15596,7 +15596,7 @@ async function opsDoc(i){
   if(!el()) return;
   const p=OPS_PDF[k], t=l.to, ph=opsPhone(p.f);
   const send=(who,label)=>ph?`<button class="ops-b" onclick="opsShare(${i},${who})">${label}</button>`:`<a class="ops-b" href="${dyEsc(opsMailUrl(l,who))}" target="_blank" rel="noopener noreferrer" onclick="opsSave(${i})">${label}</a>`;
-  el().innerHTML=`${l.note?`<small>${dyEsc(l.note)}</small>`:''}<button class="ops-b" onclick="opsSave(${i})">⬇ הורדת הקובץ</button>${send(0,'✉ שליחה במייל')}
+  el().innerHTML=`${l.note?`<small>${dyEsc(l.note)}</small>`:''}<button class="ops-b" onclick="opsSave(${i})">⬇ הורדת הקובץ</button>${t&&t.email?'':send(0,'✉ שליחה במייל')}
     ${t&&t.email?`<details class="ops-to"><summary class="ops-b">✉ שליחה ל${dyEsc(t.name)}</summary><div><small>אל</small><div><bdi dir="ltr">${dyEsc(t.email)}</bdi></div><small>נושא</small><div>${dyEsc(t.subject||'')}</div><small>תוכן ההודעה</small><div>${dyEsc(t.body||'').replace(/\n/g,'<br>')}</div>
       <small>${ph?'הלחיצה מעתיקה את הכתובת ופותחת את חלון השיתוף עם הקובץ. בוחרים את המייל ומדביקים את הכתובת בשורה "אל". ההודעה נשלחת רק כשתלחץ שם על שליחה.':'הלחיצה מורידה את הקובץ ופותחת הודעה מוכנה ב־Gmail. גוררים אליה את הקובץ שירד. ההודעה נשלחת רק כשתלחץ שם על שליחה.'}</small>${send(1,ph?'העתקת הכתובת ופתיחת המייל':'הורדת הקובץ ופתיחת ההודעה')}</div></details>`:''}<div class="ops-bad" role="status"></div>`;
 }
