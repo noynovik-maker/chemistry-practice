@@ -3915,7 +3915,7 @@ async function sendAI(){
   systemPrompt += smMemoryBlock(aiContext==='gq'?gqBankId:(aiContext!=='hub'?aiContext:''));
   try{
     if(!(await ensureClassId())){removeTyping();addMsg('כדי לדבר עם ד"ר אטום צריך קוד כיתה מהמורה.','bot');aiLoading=false;document.getElementById('aiSend').disabled=false;return;}
-    const res=await fetch(aiEndpoint(),{
+    const res=await aiFetch({
       method:'POST',headers:aiHeaders(),
       body:JSON.stringify(aiBody({max_tokens:800,system:systemPrompt,messages:aiHistory},'chat'))
     });
@@ -5078,7 +5078,7 @@ ${wrong.length>0 ? `\nשאלות שנענו שגוי:\n${wrongSummary}` : '\nה�
 
   try {
     if(AI_PROXY_URL && !(aiClass().code&&aiClass().student)) throw {noCode:true};
-    const res = await fetch(aiEndpoint(),{
+    const res = await aiFetch({
       method:'POST', headers:aiHeaders(),
       body: JSON.stringify(aiBody({ max_tokens:400,
         system:'אתה מורה כימיה ישראלי חם ומעודד. כותב הערכות מעצבות קצרות בעברית לתלמידי כיתה י.',
@@ -5271,7 +5271,7 @@ async function galiCallAI(){
   if(!(await ensureClassId())){galiAddMsg('כדי לדבר עם גלי-בוט צריך קוד כיתה מהמורה.','bot');galiLoading=false;if(sendBtn)sendBtn.disabled=false;return;}
   galiShowTyping();
   try{
-    const res=await fetch(aiEndpoint(),{
+    const res=await aiFetch({
       method:'POST',headers:aiHeaders(),
       body:JSON.stringify(aiBody({
         max_tokens:600,
@@ -6065,7 +6065,7 @@ ${r.prev?`בפעם הקודמת: ${r.prev.pct}%${r.prev.rec?', ההמלצה הי
 משפט 3: למה הצעד הבא שנבחר הוא הנכון עכשיו. אל תמציא צעד אחר.
 אם יש פעם קודמת – התייחס להתקדמות במילים ספורות. אל תמציא נתונים ואל תוסיף תוכן כימי שלא סופק. טון חם וענייני, בלי מחמאות ריקות.`;
   try{
-    const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:350,system:sys,messages:[{role:'user',content:user}]},'feedback'))});
+    const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:350,system:sys,messages:[{role:'user',content:user}]},'feedback'))});
     const data=await res.json(); if(data.error){ aiCheckErr(data); throw 0; }
     const txt=aiText(data); if(txt){ t.textContent=txt.replace(/\*\*/g,''); }
   }catch(e){} finally{ t.classList.remove('fb-loading'); }
@@ -8191,8 +8191,25 @@ const EXAM_OPEN = [{"id":"בגרות קיץ תשע\"ז 2017, שאלון 37381|2"
 {const o=EXAM_OPEN.find(o=>o.id==='בגרות 2020 (מועד קורונה 2), שאלון 37381|9'); if(o) o.out='דרגת החמצון של Cl ב-CNCl לפי נוסחת מבנה – לא נלמד בתשפ"ז';}
 
 // ════ AI helper (shared) ════
-const AI_PROXY_URL = 'https://chem-proxy.noynovik.workers.dev'; // ← אחרי הקמת ה-Worker: 'https://chem-proxy.<שם>.workers.dev'
-function aiEndpoint(){ return AI_PROXY_URL || 'https://api.anthropic.com/v1/messages'; }
+// אותו שרת בשתי כתובות: הראשית על הדומיין של נוי, והישנה כגיבוי (רשתות של בתי ספר חוסמות את workers.dev).
+const AI_PROXY_URL = 'https://chem.noviqedu.com';
+const AI_PROXY_OLD = 'https://chem-proxy.noynovik.workers.dev';
+// לפני הפנייה הראשונה בודקים בבקשת GET ריקה אם הכתובת הראשית עונה (השרת מחזיר 405), ורק אז בוחרים כתובת.
+// הפנייה עצמה נשלחת פעם אחת בלבד, לכתובת אחת, כדי שהערה או העלאה של מורה לא יישמרו פעמיים.
+let aiBase=null;
+function aiPickBase(){
+  return aiBase||(aiBase=(async()=>{
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),5000);
+    try{ const r=await fetch(AI_PROXY_URL,{cache:'no-store',signal:c.signal}); return r.status===405?AI_PROXY_URL:AI_PROXY_OLD; }
+    catch(e){ return AI_PROXY_OLD; } finally{ clearTimeout(t); }
+  })());
+}
+async function aiFetch(init){
+  if(!AI_PROXY_URL) return fetch('https://api.anthropic.com/v1/messages',init);
+  const base=await aiPickBase();
+  try{ return await fetch(base,init); }
+  catch(e){ aiBase=null; throw e; } // הרשת התחלפה? בפנייה הבאה בוחרים כתובת מחדש
+}
 function aiHeaders(){
   if(AI_PROXY_URL) return {'Content-Type':'application/json'};
   const k=(window.CHEM_API_KEY||localStorage.getItem('chem_api_key')||'').trim();
@@ -8250,7 +8267,7 @@ function ensureClassId(note){
 }
 async function callClaude(system,messages,max_tokens,purpose){
   if(!(await ensureClassId())) throw new Error('נדרש קוד כיתה');
-  const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:max_tokens||1200,system,messages},purpose||'chat'))});
+  const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:max_tokens||1200,system,messages},purpose||'chat'))});
   const data=await res.json(); if(data.error){aiCheckErr(data);throw new Error(aiErrMsg(data));}
   return aiText(data);
 }
@@ -14895,7 +14912,7 @@ async function drawSend(){
   DW.busy=true; drawLeft();
   out.innerHTML=`<div class="dw-wait"><img class="atom-pic" src="${ATOM_PHOTO}" alt=""> ד"ר אטום מסתכל על הציור…</div>`;
   try{
-    const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:700,system:DRAW_SYSTEM,
+    const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:700,system:DRAW_SYSTEM,
       messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:DW.img.data}},{type:'text',text}]}]},'drawing'))});
     const data=await res.json(); if(data.error){ aiCheckErr(data); throw new Error(aiErrMsg(data)); }
     let txt=aiText(data).replace(/\*\*/g,'').trim(); if(!txt) throw new Error('לא התקבלה תשובה. נסה שוב.');
@@ -14961,7 +14978,7 @@ function dyStrip(h){ return String(h||'').replace(/<br\s*\/?>/g,'\n').replace(/<
 }catch(e){} })();
 
 async function dyApi(payload){
-  let res; try{ res=await fetch(aiEndpoint(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); }
+  let res; try{ res=await aiFetch({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); }
   catch(e){ throw new Error('אין תשובה מהשרת. ייתכן שהרשת חוסמת אותו (כך ברשתות של בתי ספר). נסה בנתונים סלולריים.'); }
   const d=await res.json().catch(()=>({error:{message:'תשובה לא תקינה מהשרת'}}));
   if(d&&d.error) throw new Error(d.error.message||'שגיאה');
@@ -15155,7 +15172,7 @@ async function dySend(){
   dyHistory.push({role:'user',content}); dyHistory.saved=false; if(first) dyRenderCtx(); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
   dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
   try{
-    const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
+    const res=await aiFetch({method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
     const d=await res.json(); if(d.error){ throw new Error(aiErrMsg(d)); }
     const txt=aiText(d).replace(/\*\*/g,''); dyHistory.push({role:'assistant',content:txt});
     w.classList.remove('dy-wait'); w.innerHTML=dyEsc(txt).replace(/\n/g,'<br>');
