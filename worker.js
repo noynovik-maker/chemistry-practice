@@ -197,6 +197,9 @@ export default {
 };
 
 async function handle(req, env) {
+    // noviqedu.com עצמו שמור לעמוד של נוי. עד שיהיה כזה, מי שנכנס אליו עובר ללומדה
+    const url = new URL(req.url);
+    if (url.hostname === 'noviqedu.com' || url.hostname === 'www.noviqedu.com') return Response.redirect('https://app.noviqedu.com/' + url.search, 302);
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     if (req.method !== 'POST') return err('Method not allowed', 405, origin);
