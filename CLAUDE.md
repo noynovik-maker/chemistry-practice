@@ -31,7 +31,7 @@
 
 מנוע השאלות: המאגרים ב־`GQ_BANKS` (28 מאגרים, 8 פרקים), ושם `gqStartQuiz`, `gqRender`, `gqCheck(conf)`, `gqNext`. ערבוב בשיטת Fisher–Yates (`shuffle`). סבב של 20 שאלות מאוזן לפי רמות נבחר ב־`drawBalanced`, גם במשחקים הנפרדים (`GAME_ROUND`). מבחנים דיאגנוסטיים: `DIAG`, `diagStart`, `diagItems`/`diagCur`. בגרות בהרכבה: `EXAM_OPEN`, `examCompose`, `EX`. מיקוד: `FOCUS`.
 משחקים נפרדים: `radio`, `mol`, `radius`, `ion`, `coval`, `polar`, `galiq` (גלי־בוט).
-הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש".
+הערכה מעצבת בסוף תרגול: `fbAnalyze`, `fbPlan`, `fbRender`, `fbAI`, נשמרת ב־localStorage במפתחות `fb_<bank>`; כפתורי "בטוח" ו"מנחש". אותו משוב פועל גם בשישה המשחקים הנפרדים (רדיואקטיביות, מולקולות, רדיוס, יינון, קוולנטי, קוטביות): `gmFeedback` מכניס את התשובות שלהם למנוע, `fbGame` אומר באיזה משחק, והמלכודות שלהם נמצאות ב־`game-traps.js` (נטען אחרי `questions-extra.js`; כל תג הוא מזהה שאלה, מספר תשובה ואות מלכודת). מי שמשנה את סדר התשובות בשאלה כזאת מעדכן גם שם, ומעלה את המספר ב־`game-traps.js?v=`.
 כיווניות: `fixPlain` מבודד נוסחאות ומספרים חתומים בתווי LRI/PDI. נוסחאות כימיות חייבות להישאר משמאל לימין.
 
 בינה מלאכותית: `aiFetch`, `aiHeaders`, `aiBody(o,purpose)`, `aiClass`, `callClaude(system,messages,max_tokens,purpose)`, `aiText`. הסוגים: שיחה (Haiku), `grade` ו־`review` (Sonnet), `feedback` (לא נספר במכסת התלמיד). `aiBody` מוסיף לכל הנחיית מערכת את הלקחים מהערות המורים (`dyLessonsBlock`), מתוך `dafna-knowledge.json`.
