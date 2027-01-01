@@ -5,7 +5,7 @@
 // ─ ניתוח ציור (purpose: 'drawing'): תמונה אחת בכל פנייה, מוקטנת בטלפון, לא נשמרת בשרת. מכסה נפרדת לתלמיד ביום.
 // ─ דפנה ים: REVIEWER_CODES (קודי סוקרים), ADMIN_CODE (קוד מורה לעמוד התיקונים),
 //   GITHUB_TOKEN (Secret, לא חובה) – כל תיקון נשמר גם כקובץ במאגר הפרטי FEEDBACK_REPO, ומשם הוא מתוקן אוטומטית
-const ALLOWED_ORIGINS = ['https://noynovik-maker.github.io'];
+const ALLOWED_ORIGINS = ['https://app.noviqedu.com', 'https://noynovik-maker.github.io'];   // הכתובת של הלומדה, והכתובת הישנה
 const MODEL_CHAT  = 'claude-haiku-5-5';    // ד"ר אטום וגלי-בוט – זול ומהיר
 const MODEL_GRADE = 'claude-sonnet-5-5';   // בדיקת שאלות פתוחות ודפנה ים – מדויק יותר
 const MAX_TOKENS = 1500;
@@ -235,6 +235,9 @@ export default {
 };
 
 async function handle(req, env) {
+    // noviqedu.com עצמו שמור לעמוד של נוי. עד שיהיה כזה, מי שנכנס אליו עובר ללומדה
+    const url = new URL(req.url);
+    if (url.hostname === 'noviqedu.com' || url.hostname === 'www.noviqedu.com') return Response.redirect('https://app.noviqedu.com/' + url.search, 302);
     const origin = req.headers.get('Origin') || '';
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(origin) });
     if (req.method !== 'POST') return err('Method not allowed', 405, origin);
