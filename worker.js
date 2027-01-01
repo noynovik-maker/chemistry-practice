@@ -43,7 +43,8 @@ async function bump(env, key, limit){
 }
 
 // ── GitHub (מאגר התיקונים הפרטי) ──
-function b64(s){ const u = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(bin); }
+function b64(s){ return b64bytes(new TextEncoder().encode(s)); }
+function b64bytes(u){ let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(bin); }
 function gh(env, path, init = {}){
   const repo = env.FEEDBACK_REPO || DEFAULT_FEEDBACK_REPO;
   return fetch(`https://api.github.com/repos/${repo}/contents/${path}`, { ...init, headers: { 'Authorization': 'Bearer ' + String(env.GITHUB_TOKEN).trim(), 'User-Agent': 'chem-proxy', 'Accept': 'application/vnd.github+json', ...(init.headers || {}) } });
@@ -74,6 +75,12 @@ async function ghStatus(env){
 async function ghOps(env){
   if (!env.GITHUB_TOKEN) return null;
   try { const r = await gh(env, 'ops.json', { headers: { 'Accept': 'application/vnd.github.raw+json' } }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+// דוחות PDF של נוי, מהתיקייה reports/ במאגר הפרטי. השם הוא אותיות באנגלית בלבד, ולכן אי אפשר להגיע דרכו לקובץ אחר
+async function ghDoc(env, name){
+  if (!env.GITHUB_TOKEN || !/^[a-z]{1,30}$/.test(name)) return null;
+  const r = await gh(env, `reports/${name}.pdf`, { headers: { 'Accept': 'application/vnd.github.raw+json' } });
+  return r.ok ? b64bytes(new Uint8Array(await r.arrayBuffer())) : null;
 }
 async function allItems(env){
   const out = []; let cursor;
@@ -153,7 +160,7 @@ async function feedback(body, env, origin, ip){
   const isAdmin = env.ADMIN_CODE && String(body.adminCode || '').trim() === String(env.ADMIN_CODE).trim();
 
   // הגנה מניחוש הקוד של נוי: אחרי 10 קודים שגויים מאותו חיבור, חסימה של שעה (גם לקוד נכון)
-  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer') {
+  if (a === 'fb_list' || a === 'fb_update' || a === 'ops_answer' || a === 'ops_doc') {
     const k = 'adm:' + ip, bad = parseInt(await env.LIMITS.get(k) || '0', 10);
     if (bad >= ADMIN_TRIES) return err('TRY_LATER: יותר מדי ניסיונות. אפשר לנסות שוב בעוד שעה.', 429, origin);
     if (!isAdmin && body.adminCode) await env.LIMITS.put(k, String(bad + 1), { expirationTtl: 3600 });
@@ -198,7 +205,12 @@ async function feedback(body, env, origin, ip){
   if (a === 'fb_list') {
     if (!isAdmin) return err('ADMIN_CODE', 401, origin);
     const [items, ops] = await Promise.all([allItems(env), ghOps(env)]);
-    return json({ items, ops, canAnswer: !!env.GITHUB_TOKEN }, 200, origin);
+    return json({ items, ops, canAnswer: !!env.GITHUB_TOKEN, canDoc: !!env.GITHUB_TOKEN }, 200, origin);
+  }
+  if (a === 'ops_doc') {
+    if (!isAdmin) return err('ADMIN_CODE', 401, origin);
+    const pdf = await ghDoc(env, String(body.doc || ''));
+    return pdf ? json({ pdf }, 200, origin) : err('הקובץ לא נמצא.', 404, origin);
   }
   // תשובה של נוי להחלטה שמחכה לו. admin:true נכתב רק כאן, אחרי בדיקת הקוד, ולפיו הסבב יודע שזו באמת החלטה של נוי
   if (a === 'ops_answer') {
