@@ -1152,10 +1152,23 @@ img.chapter-letter{object-fit:contain;filter:drop-shadow(0 5px 7px rgba(0,0,0,.4
 @media(max-height:500px) and (orientation:landscape){body:has(#exam-screen.active #pb-run[style*="block"]) .bottom-nav{display:none;} #exam-screen .back-nav{position:static;} #exam-screen .ex-timer{top:0;}}
 
 /* ── דפנה ים ── */
-#dy-fab{display:none;position:fixed;left:14px;bottom:150px;z-index:9000;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:30px;border:1px solid rgba(34,211,238,.5);background:linear-gradient(135deg,#0e7490,#1e3a8a);color:#fff;font:800 13px inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
-body.dy-on #dy-fab{display:flex}
-#dy-fab img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-#dy-panel{display:none;position:fixed;inset:auto 10px 10px 10px;max-width:460px;margin-right:auto;height:min(78vh,640px);z-index:9600;flex-direction:column;background:var(--panel,#12122a);border:1px solid rgba(34,211,238,.45);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.5);direction:rtl;color:var(--text,#fff);overflow:hidden}
+/* פס קבוע בראש כל מסך, רק למורה עם קוד. התוכן והחלונות זזים למטה בגובה הפס, ולכן הוא לא מסתיר דבר */
+body.dy-on{--dyh:calc(46px + env(safe-area-inset-top));padding-top:var(--dyh)}
+#dy-bar{display:none;position:fixed;top:0;left:0;right:0;height:var(--dyh);z-index:100000;box-sizing:border-box;align-items:center;gap:9px;padding:env(safe-area-inset-top) 12px 0;border:none;border-bottom:1px solid rgba(34,211,238,.5);background:linear-gradient(135deg,#0e7490,#1e3a8a);color:#fff;font-family:inherit;text-align:right;direction:rtl;box-shadow:0 3px 12px rgba(0,0,0,.35);cursor:pointer}
+body.dy-on #dy-bar{display:flex}
+#dy-bar img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.65);flex:none}
+.dy-bar-t{flex:1;min-width:0;line-height:1.25}.dy-bar-t b{display:block;font-size:13.5px}.dy-bar-t span{display:block;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dy-bar-go{flex:none;border-radius:18px;background:#fff;color:#0b4a63;font-weight:800;font-size:13px;padding:5px 12px}
+body:has(#dy-panel.open) #ckbGlobal{display:none} /* המקלדת הכימית נפתחה מאחורי החלון ולא היה אפשר להשתמש בה */
+body.dy-on .back-nav{top:calc(8px + var(--dyh))}
+body.dy-on .ex-timer{top:var(--dyh)}
+body.dy-on #exam-screen .ex-timer{top:calc(62px + var(--dyh))}
+body.dy-on #drawOv,body.dy-on #formula-modal,body.dy-on #classIdOv,body.dy-on #dy-admin{top:var(--dyh)!important}
+body.dy-on #drawOv .dw-box{max-height:calc(96vh - var(--dyh))}
+body.dy-on .formula-box{height:min(calc(96vh - var(--dyh) - 32px),900px)}
+@media(min-width:720px){body.dy-on #ai-panel{height:min(510px,calc(100vh - 150px))}}
+@media(max-height:500px) and (orientation:landscape){body.dy-on{--dyh:38px}#dy-bar img{width:28px;height:28px}.dy-bar-t b{display:none}body.dy-on #exam-screen .ex-timer{top:var(--dyh)}}
+#dy-panel{display:none;position:fixed;inset:auto 10px 10px 10px;max-width:460px;margin-right:auto;height:min(78vh,640px);max-height:calc(100% - var(--dyh,0px) - 18px);z-index:100001;flex-direction:column;background:var(--panel,#12122a);border:1px solid rgba(34,211,238,.45);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.5);direction:rtl;color:var(--text,#fff);overflow:hidden}
 #dy-panel.open{display:flex}
 .dy-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#0e7490,#1e3a8a)}
 .dy-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
@@ -1168,7 +1181,7 @@ body.dy-on #dy-fab{display:flex}
 .dy-wait{opacity:.6}
 .dy-consent{display:flex;flex-direction:column;gap:6px}.dy-consent label{display:flex;gap:6px;align-items:flex-start;font-size:.86rem}
 .dy-consent button,.dy-acts button{border-radius:10px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.14);color:inherit;padding:7px 10px;font-family:inherit;font-weight:700;cursor:pointer}
-.dy-ctx{padding:6px 10px;font-size:.8rem;border-top:1px solid rgba(255,255,255,.08)}.dy-ctx-q{opacity:.75;margin-top:2px}.dy-ctx-none{opacity:.65}
+.dy-ctx{padding:6px 10px;font-size:.8rem;border-top:1px solid rgba(255,255,255,.08)}.dy-ctx-q{opacity:.75;margin-top:2px}.dy-ctx button{margin-top:5px;border-radius:10px;border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.14);color:inherit;padding:7px 10px;font-family:inherit;font-weight:700;cursor:pointer}
 .dy-types{display:flex;gap:5px;overflow-x:auto;padding:4px 10px}
 .dy-chip{flex:none;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:none;color:inherit;padding:4px 9px;font-size:.76rem;font-family:inherit;cursor:pointer}
 .dy-chip.on{background:#0891b2;border-color:#22d3ee}
@@ -1190,7 +1203,6 @@ body.dy-on #dy-fab{display:flex}
 .dya-item.s-fixed{border-color:rgba(34,197,94,.5)}.dya-item.s-rejected{border-color:rgba(250,204,21,.6)}
 .dya-meta{font-size:.76rem;opacity:.75;margin-bottom:4px}.dya-d{margin:4px 0}.dya-p{font-size:.82rem;opacity:.9}.dya-fix{color:#86efac;margin:4px 0}
 .dya-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.dya-row select,.dya-row input{border-radius:8px;border:1px solid var(--border,#444);background:var(--bg,#0f0f1e);color:inherit;padding:6px;font-family:inherit}.dya-row input{flex:1;min-width:180px}
-@media(max-width:719px){#dy-fab{bottom:auto;top:120px}}
 
 /* ── קשרים בתלת־ממד ── */
 #b3d-screen{display:none}#b3d-screen.active{display:block}
@@ -14947,27 +14959,84 @@ function dyDecisionsBlock(){
   return t?'\n\nמה כבר נבדק והוכרע בעקבות הערות קודמות:\n'+t:'';
 }
 
-// הקשר: השאלה שעל המסך עכשיו
+// איפה המורה נמצא עכשיו. label – לפס שבראש המסך, where – למה שנשמר עם ההערה, el – מה שמוצג מלפנים.
+// מסך או חלון חדש באפליקציה צריך להיכנס לכאן (ולכלל ה־CSS של הפס, אם הוא חלון שמכסה את כל המסך).
+function dyAct(id){ const e=document.getElementById(id); return !!e&&e.classList.contains('active'); }
+const DY_GAMES={radio:['radio',()=>rQs[rCur],()=>rCur],mol:['mol',()=>mQueue[mIdx],()=>mIdx],radius:['rad',()=>radQs[radCur],()=>radCur],ion:['ion',()=>ionQs[ionCur],()=>ionCur],coval:['coval',()=>covalQs[covalCur],()=>covalCur],polar:['polar',()=>polarQs[polarCur],()=>polarCur]};
+function dyBasePlace(){
+  const P=(label,where,el,q)=>({label,where:where||label,el:document.getElementById(el),q:!!q});
+  const lab=(t,x)=>x.startsWith(' – שאלה')?x.slice(3)+' · '+t:t+x; // מספר השאלה קודם, שלא ייחתך בטלפון
+  const part=(p,n)=>dyAct(p+'-quiz')?' – שאלה '+(n+1):dyAct(p+'-result')?' – תוצאות':' – מסך פתיחה';
+  for(const g in DY_GAMES) if(dyAct(g+'-screen')){ const [p,,n]=DY_GAMES[g], t=part(p,n()), q=dyAct(p+'-quiz'); return P(lab(smTitle(g),t),`משחק: ${smTitle(g)} (${g})${q?'':t}`,g+'-screen',q); }
+  if(dyAct('gq-screen')&&gqBank){ const t=part('gq',gqCur), q=dyAct('gq-quiz'); return P(lab(gqBank.title,t),`תרגול: ${gqBank.title} (${gqBankId})${q?'':t}`,'gq-screen',q); }
+  if(dyAct('diag-screen')){ const t=part('diag',diagCur), q=dyAct('diag-quiz'); return P(lab('מבחן דיאגנוסטי',t),`מבחן דיאגנוסטי, פרק ${diagCh}${q?'':t}`,'diag-screen',q); }
+  if(dyAct('b3d-screen')){ const n=(B3_SCENES[B3.scene]||{}).name||''; return P('תלת־ממד: '+n,`קשרים בתלת־ממד: ${n} (${B3.scene}${B3.opt?', '+B3.opt:''})`,'b3d-screen'); }
+  if(dyAct('galiq-screen')) return P('גלי-בוט'+(galiTopic?' – '+galiTopic:''),'גלי-בוט'+(galiTopic?`, נושא: ${galiTopic}`+(galiStage?`, שלב ${galiStage}`:''):' – בחירת נושא'),'galiq-screen');
+  if(dyAct('exam-screen')){
+    if(PB.view==='run') return P(`${pbQTitle(PB.e,PB.s.cur)} · בגרות ${pbName(PB.e)}`,'בגרויות עבר','exam-screen',true);
+    if(PB.view) return P('בגרויות עבר'+(PB.e?' – '+pbName(PB.e):''),'בגרויות עבר – '+({list:'רשימת הבחינות',start:'פתיחת בחינה',report:'תוצאות'}[PB.view]||PB.view)+(PB.e?' '+pbName(PB.e):''),'exam-screen');
+    const on=id=>pbEl(id).style.display!=='none';
+    if(on('exam-run')) return P(`שאלה ${EX.cur+1} · בגרות בהרכבה`,'בגרות בהרכבה','exam-screen',true);
+    return P('בגרות בהרכבה'+(on('exam-report')?' – תוצאות':on('exam-grading')?' – בדיקה':''),'בגרות בהרכבה'+(on('exam-report')?' – תוצאות':on('exam-grading')?' – בדיקת המבחן':' – מסך פתיחה'),'exam-screen'); }
+  if(dyAct('chapter-screen')){ const c=CHAPTERS.find(c=>c.id===currentChapter)||{}; return P('פרק: '+(c.title||''),`מסך פרק: ${c.title||''} (${currentChapter})`,'chapter-screen'); }
+  if(dyAct('focus-screen')) return P('מיקוד תשפ"ז','','focus-screen');
+  if(dyAct('resources-screen')) return P('משאבים וכלים','','resources-screen');
+  if(dyAct('personal-screen')) return P('אזור אישי','','personal-screen');
+  return P('דף הבית','','hub-screen');
+}
+function dyPlace(){
+  const b=dyBasePlace(), $=id=>document.getElementById(id), from=` (מתוך: ${b.where})`;
+  const over=(t,el)=>({label:t,where:t+from,el,q:false});
+  if($('classIdOv')) return over('חלון קוד כיתה',$('classIdOv'));
+  if($('dy-admin')) return over('עמוד המורה',null);
+  const dw=$('drawOv'); if(dw){ const t=dyStrip((dw.querySelector('.dw-head span')||{}).innerHTML)||'ניתוח ציור'; return {...over(t,dw),q:drawIsOpen()}; }
+  if($('formula-modal')&&$('formula-modal').classList.contains('open')) return over('דף נוסחאות',$('formula-modal'));
+  if($('ai-panel').classList.contains('open')) return {label:'ד"ר אטום · '+b.label,where:b.q?b.where:'ד"ר אטום'+from,el:$('ai-panel'),q:b.q,atom:true};
+  return b;
+}
+function dyKey(p){ return p.where+'|'+p.label; }
+// הטקסט שהמורה רואה כרגע במסך (רק מה שבתוך גבולות החלון)
+function dySeen(el,max=700){
+  if(!el) return '';
+  const nav=document.querySelector('.bottom-nav'), bot=Math.min(innerHeight,nav&&nav.getClientRects().length?nav.getBoundingClientRect().top:innerHeight);
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), r=document.createRange(); let out='', n;
+  while(out.length<max&&(n=w.nextNode())){ const t=n.nodeValue.replace(/\s+/g,' ').trim(); if(!t||n.parentNode.closest('script,style,.back-nav')) continue;
+    r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(!b.width||b.bottom<46||b.top>bot) continue; out+=(out?' ':'')+t; }
+  return out.slice(0,max);
+}
+const dyTalk=h=>(h||[]).slice(-4).map(m=>(m.role==='user'?'משתמש: ':'עוזר: ')+String(typeof m.content==='string'?m.content:'').slice(0,800)).join('\n');
+
+// הקשר: השאלה שעל המסך עכשיו, ואם אין שאלה – המסך או החלון שהמורה נמצא בו
 function dyContext(){
+  const p=dyPlace(); let c=null;
+  if(p.q) c=dyQuestion();
+  if(!c) c={kind:'screen', where:p.where, id:'', src:'', text:dySeen(p.el), fig:'', options:'', correct:'', explain:''};
+  if(p.atom&&aiHistory.length) c.talk=dyTalk(aiHistory);
+  else if(dyAct('galiq-screen')&&p.el===document.getElementById('galiq-screen')&&galiHistory.length) c.talk=dyTalk(galiHistory);
+  return c;
+}
+function dyQuestion(){
   const L=['א','ב','ג','ד','ה','ו'];
   const fmt=(q,where)=>{ if(!q) return null; const src=q._src||q;
     const opts=(q.options||[]).map((o,i)=>`${L[i]}. ${dyStrip(o)}`).join('\n');
     const cor=(Array.isArray(q.correct)?q.correct:[q.correct]).map(i=>L[i]).join(', ');
     return {where, id:src.id??'', src:src.src||'', text:dyStrip(q.text), fig:dyStrip(q.fig||''), options:opts, correct:cor, explain:dyStrip(q.explain||'')}; };
-  const act=id=>{const e=document.getElementById(id); return e&&e.classList.contains('active');};
+  const act=dyAct;
   try{
     const dw=drawDyContext(); if(dw) return dw;
     if(act('gq-screen') && document.getElementById('gq-quiz').classList.contains('active') && gqQs[gqCur]) return fmt(gqQs[gqCur], `תרגול: ${gqBank.title} (${gqBankId})`);
     if(act('diag-screen') && diagItems[diagCur]) return fmt(diagItems[diagCur], `מבחן דיאגנוסטי, פרק ${diagCh}`);
+    for(const g in DY_GAMES) if(act(g+'-screen')){ const q=DY_GAMES[g][1](), where=`משחק: ${smTitle(g)} (${g})`; if(!q) return null;
+      return g!=='mol'?fmt(q,where):{where, id:q.f||'', src:'', text:`${q.f||''} ${dyStrip(q.q||q.n||'')}\nמה מבנה המולקולה, והאם היא קוטבית?`, fig:'', options:'', correct:`${q.s}, ${q.p?'קוטבי':'לא קוטבי'}`, explain:dyStrip(q.r||'')}; }
     const pb=pbDyContext(); if(pb) return pb;
     const er=document.getElementById('exam-run');
     if(er && er.style.display!=='none' && EX.items[EX.cur]){ const it=EX.items[EX.cur];
-      if(it.kind==='mc') return fmt(it.q, 'בגרות בהרכבה – שאלה סגורה');
+      if(it.kind==='mc') return fmt(it.q, `בגרות בהרכבה – שאלה סגורה (${it.bank})`);
       return {where:'בגרות בהרכבה – שאלה פתוחה', id:it.o.id, src:it.o.src, text:dyStrip(it.o.ctx)+'\n'+it.subs.map(s=>s.ref+': '+dyStrip(s.text)).join('\n'), fig:'', options:'', correct:'', explain:it.subs.map(s=>s.answer?s.ref+': '+dyStrip(s.answer):'').filter(Boolean).join('\n')}; }
   }catch(e){}
   return null;
 }
-function dyCtxText(c){ if(!c) return ''; return `[המקום באפליקציה: ${c.where}${c.id!==''?' | מזהה '+c.id:''}${c.src?' | מקור: '+c.src:''}]\nנוסח: ${c.text}${c.fig?'\nאיור/טבלה: '+c.fig:''}${c.options?'\nאפשרויות:\n'+c.options:''}${c.correct?'\nהתשובה המסומנת כנכונה: '+c.correct:''}${c.explain?'\nהסבר שמוצג לתלמיד: '+c.explain:''}`; }
+function dyCtxText(c){ if(!c) return ''; return `[המקום באפליקציה: ${c.where}${c.id!==''?' | מזהה '+c.id:''}${c.src?' | מקור: '+c.src:''}]${c.text?`\n${c.kind==='screen'?'מה שמוצג על המסך':'נוסח'}: ${c.text}`:''}${c.fig?'\nאיור/טבלה: '+c.fig:''}${c.options?'\nאפשרויות:\n'+c.options:''}${c.correct?'\nהתשובה המסומנת כנכונה: '+c.correct:''}${c.explain?'\nהסבר שמוצג לתלמיד: '+c.explain:''}${c.talk?'\nסוף השיחה עם העוזר שעל המסך:\n'+c.talk:''}`; }
 
 function dyWho(){ return (dyRev().name||'דפנה').replace(/\s+/g,' ').slice(0,40); }
 const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותית שנבנתה באפליקציה "תירגול אינטרקטיבי בכימיה" (כימיה 5 יח"ל, כיתות י'–י"ב, לפי עדכון התכנים של המפמ"ר לתשפ"ז). פיתח אותך נוי נוביק, כדי לסייע למורים לכימיה שסוקרים את האפליקציה בתיקונים שלהם.
@@ -14980,12 +15049,14 @@ const DY_SYSTEM=()=>`את "דפנה ים" – סוכנת בינה מלאכותי
 4. לסיים בבקשה ללחוץ "שמור כתיקון" אם התיקון מקובל.
 לעולם אל תאמרי שהאפליקציה כבר שונתה: אחרי "שמור כתיקון" התיקון נכנס תוך שעה לכל היותר ונוי מקבל דיווח. אל תמציאי מקורות, שנים או מספרי שאלות. קצר וענייני: עד 180 מילים, בלי כוכביות.
 אם ההקשר הוא "ניתוח ציור": המורה בודק או בודקת את התשובה של ד"ר אטום לציור של תלמיד (התמונה עצמה לא נשמרת). בדקי אם הניתוח נכון כימית ופדגוגית, והציעי ניסוח מתוקן ולקח כללי להנחיות ניתוח הציורים.
+אם ההקשר הוא מסך או כלי ולא שאלה (ד"ר אטום, גלי-בוט, תלת־ממד, מיקוד, משאבים ועוד): עזרי לנסח במדויק מה לא תקין או מה כדאי לשפר ואיפה במסך, והציעי שינוי. אל תמציאי פרטים על המסך שלא הופיעו בהקשר.
 מדיניות התוכן: רק בסיס הידע (70%) של תשפ"ז; נושאים שנמחקו בתשפ"ז מסומנים "לא בבגרות תשפ"ז" או מוצאים; שאלות קצרות; במבנה וקישור בלי תיאור מיקרוסקופי כתוב; אין לתת מסות מולריות – התלמידים מחשבים מהטבלה המחזורית.`+(DY_UP.on?'\nאם רוצים להעביר לך דף עבודה, מבחן או תשובות: הפני לכפתור "📎 העלאת עבודה" שבתחתית החלון. קובץ שהועלה לא נראה לך בשיחה הזאת, והוא נבדק אחר כך: אל תגידי שקראת אותו.':'')+dyDecisionsBlock(); // הלקחים עצמם נוספים ב-aiBody
 
 function dyEnsureUI(){
-  if(document.getElementById('dy-fab')) return;
-  const fab=document.createElement('button'); fab.id='dy-fab'; fab.title='דפנה ים';
-  fab.innerHTML=`<img src="${DY_PHOTO||DY_AVATAR}" alt=""><span>דפנה ים</span>`; fab.onclick=dyOpen; document.body.appendChild(fab);
+  if(document.getElementById('dy-bar')) return;
+  const bar=document.createElement('button'); bar.id='dy-bar'; bar.type='button';
+  bar.innerHTML=`<img src="${DY_PHOTO||DY_AVATAR}" alt=""><span class="dy-bar-t"><b>דפנה ים איתך</b><span id="dyBarAt"></span></span><span class="dy-bar-go">💬 להעיר</span>`;
+  bar.onclick=()=>document.getElementById('dy-panel').classList.contains('open')?dyClose():dyOpen(); document.body.appendChild(bar);
   const p=document.createElement('div'); p.id='dy-panel';
   p.innerHTML=`<div class="dy-head"><img src="${DY_PHOTO||DY_AVATAR}" alt=""><div><div class="dy-name">דפנה ים</div><div class="dy-sub">סוכנת התיקונים האישית שלך</div></div><button class="dy-x" onclick="dyClose()">✕</button></div>
    <div class="dy-msgs" id="dyMsgs"></div>
@@ -15000,16 +15071,28 @@ function dyEnsureUI(){
 }
 function dySetType(el,t){ dyType=t; document.querySelectorAll('#dyTypes .dy-chip').forEach(b=>b.classList.toggle('on',b===el)); }
 function dyMsg(html,who){ const m=document.getElementById('dyMsgs'); const d=document.createElement('div'); d.className='dy-msg '+who; d.innerHTML=html; m.appendChild(d); m.scrollTop=m.scrollHeight; return d; }
+let dyCtxNow=null, dyAt='';
 function dyRenderCtx(){
-  const c=dyContext(), el=document.getElementById('dyCtx');
-  if(!c){ el.innerHTML='<span class="dy-ctx-none">אין שאלה פתוחה כרגע – אפשר לתאר את הבעיה במילים.</span>'; return; }
-  el.innerHTML=`<label><input type="checkbox" id="dyCtxChk" ${dyCtxOn?'checked':''} onchange="dyCtxOn=this.checked"> לצרף את השאלה שעל המסך</label><div class="dy-ctx-q">${dyEsc(c.where)} · ${dyEsc(c.text.slice(0,90))}${c.text.length>90?'…':''}</div>`;
+  const el=document.getElementById('dyCtx'), key=dyKey(dyPlace()), short=t=>dyEsc(t.slice(0,90))+(t.length>90?'…':'');
+  if(dyHistory.length){ const h=dyHistory.ctx; // ההערה שייכת למקום שבו התחילה, גם אם עברו מסך
+    el.innerHTML=`<div>ההערה הזאת על: ${dyEsc(h?h.where:'')}</div>${h&&h.text?`<div class="dy-ctx-q">${short(h.text)}</div>`:''}${dyHistory.key!==key?'<button onclick="dyNew()">להתחיל הערה על המסך הנוכחי</button>':''}`; return; }
+  const c=dyCtxNow=dyContext();
+  el.innerHTML=`<label><input type="checkbox" id="dyCtxChk" ${dyCtxOn?'checked':''} onchange="dyCtxOn=this.checked"> ${c.kind==='screen'?'לצרף את מה שרואים על המסך':'לצרף את השאלה שעל המסך'}</label><div class="dy-ctx-q">${dyEsc(c.where)}${c.text?' · '+short(c.text):''}</div>`;
 }
+// הפס עוקב אחרי המורה: כל מעבר מסך, שאלה או חלון מתעדכן בו
+function dyFollow(){
+  const at=document.getElementById('dyBarAt'); if(!at||document.hidden) return;
+  let p; try{ p=dyPlace(); }catch(e){ return; }
+  const k=dyKey(p); if(k===dyAt) return; dyAt=k; at.textContent=p.label;
+  if(document.getElementById('dy-panel').classList.contains('open')) dyRenderCtx();
+}
+function dyStart(){ dyEnsureUI(); document.body.classList.add('dy-on'); dyFollow(); if(!dyStart.t) dyStart.t=setInterval(dyFollow,400); }
 function dyGreeting(){
-  const n=dyRev().name||'דפנה';
+  const n=dyRev().name||'דפנה', dafna=/^דפנה/.test(n.trim());
   let seen=false; try{ seen=localStorage.getItem('dy_seen')==='1'; localStorage.setItem('dy_seen','1'); }catch(e){}
   if(seen){ dyMsg(`שלום ${dyEsc(n)}, טוב לראות אותך שוב. מה מצאת הפעם?`,'bot'); return; }
-  dyMsg(`שלום ${dyEsc(n)} 🌊<br>אני <b>דפנה ים</b> – סוכנת בינה מלאכותית שנוי פיתח במיוחד בשבילך, כדי לסייע באופן אישי בתיקונים החשובים שלך לאפליקציה.<br><br>הלומדה נבנתה בעזרת בינה מלאכותית, ובינה טועה לפעמים – ממציאה, מנסחת לא מדויק או חורגת מתוכנית תשפ"ז. העין המקצועית שלך היא מה שהופך אותה לכלי שאפשר לסמוך עליו מול תלמידים, ואני כאן כדי שכל תיקון שלך ייקלט במלואו ולא ילך לאיבוד.<br><br><b>איך עובדים:</b> פותחים את השאלה הבעייתית, לוחצים עליי, מסמנים את סוג הבעיה וכותבים מה מצאת. אני אבדוק, אציע נוסח מתוקן ולקח כללי, ואחרי "שמור כתיקון" התיקון נכנס לאפליקציה תוך שעה לכל היותר, ונוי מקבל דיווח מה שונה. ב"התיקונים שלי" אפשר לראות מה כבר תוקן. כל לקח כללי נכנס גם להנחיות של כל עוזרי הבינה באפליקציה – כך שהם לומדים מהתיקונים שלך.<br><br>ובהמשך, אם תסכימי, נוי היה רוצה שדפנה ים תהיה אחראית גם על הפיתוח הפדגוגי השוטף של הלומדה – בעקבות הקשיים של התלמידים שישתמשו בה.`,'bot');
+  dyMsg(`שלום ${dyEsc(n)} 🌊<br>אני <b>דפנה ים</b> – סוכנת בינה מלאכותית שנוי פיתח ${dafna?'במיוחד בשבילך, ':''}כדי לסייע באופן אישי בתיקונים החשובים שלך לאפליקציה.<br><br>הלומדה נבנתה בעזרת בינה מלאכותית, ובינה טועה לפעמים – ממציאה, מנסחת לא מדויק או חורגת מתוכנית תשפ"ז. העין המקצועית שלך היא מה שהופך אותה לכלי שאפשר לסמוך עליו מול תלמידים, ואני כאן כדי שכל תיקון שלך ייקלט במלואו ולא ילך לאיבוד.<br><br><b>איך עובדים:</b> אני נמצאת בפס שבראש כל מסך: בתרגול, בכלים, בבגרויות, במיקוד ובמשאבים. רואים משהו לתקן? לוחצים עליי, מסמנים את סוג הבעיה וכותבים מה מצאת. אני אבדוק, אציע נוסח מתוקן ולקח כללי, ואחרי "שמור כתיקון" התיקון נכנס לאפליקציה תוך שעה לכל היותר, ונוי מקבל דיווח מה שונה. ב"התיקונים שלי" אפשר לראות מה כבר תוקן. כל לקח כללי נכנס גם להנחיות של כל עוזרי הבינה באפליקציה – כך שהם לומדים מהתיקונים שלך.${dafna?'<br><br>ובהמשך, אם תסכימי, נוי היה רוצה שדפנה ים תהיה אחראית גם על הפיתוח הפדגוגי השוטף של הלומדה – בעקבות הקשיים של התלמידים שישתמשו בה.':''}`,'bot');
+  if(!dafna) return; // בקשת האישור לשם ולתמונה מיועדת רק לדפנה עצמה, לא לשאר המורים
   const c=dyMsg(`<div class="dy-consent"><div>שתי שאלות קטנות, רק אם מתאים לך:</div>
     <label><input type="checkbox" id="dyC1"> אני מאשרת שימוש בשמי ובתמונה שלי לסוכנת "דפנה ים"</label>
     <label><input type="checkbox" id="dyC2"> אני מעוניינת שדפנה ים תוביל את הפיתוח הפדגוגי השוטף של הלומדה</label>
@@ -15021,16 +15104,20 @@ async function dyConsent(){
     dyMsg('תודה, '+dyEsc(dyRev().name||'דפנה')+'. העברתי לנוי.','bot'); }
   catch(e){ dyMsg('⚠️ לא הצלחתי לשלוח: '+dyEsc(e.message),'bot'); }
 }
-function dyOpen(){ dyEnsureUI(); document.getElementById('dy-panel').classList.add('open'); dyRenderCtx(); if(!document.getElementById('dyMsgs').children.length) dyGreeting(); dyUpProbe(); }
-function dyClose(){ const p=document.getElementById('dy-panel'); if(p) p.classList.remove('open'); }
+function dyOpen(){ dyEnsureUI(); document.getElementById('dy-panel').classList.add('open');
+  if(dyHistory.saved&&!DY_UP.busy&&dyHistory.key!==dyKey(dyPlace())) dyNew(); else dyRenderCtx(); // הערה שנשמרה לא נדבקת למסך הבא
+  if(!document.getElementById('dyMsgs').children.length) dyGreeting(); dyUpProbe(); }
+function dyClose(){ const p=document.getElementById('dy-panel'); if(p) p.classList.remove('open'); const kb=document.getElementById('ckbGlobal'); if(kb) kb.classList.remove('show'); }
 function dyNew(){ dyHistory=[]; document.getElementById('dyMsgs').innerHTML=''; document.getElementById('dySave').disabled=true; dyRenderCtx(); dyMsg('תיקון חדש – מה מצאת?','bot'); }
 async function dySend(){
   const inp=document.getElementById('dyInput'); const t=inp.value.trim(); if(!t||dyBusy) return;
-  const c=dyCtxOn?dyContext():null;
+  const c=dyHistory.length?null:dyContext();
+  if(c&&c.kind==='screen'&&dyCtxNow&&dyCtxNow.where===c.where) c.text=dyCtxNow.text; // מה שנראה לפני שהמקלדת נפתחה
+  if(c&&!dyCtxOn) Object.assign(c,{kind:'screen',id:'',src:'',text:'',fig:'',options:'',correct:'',explain:'',talk:''}); // בלי צירוף נשמר רק המקום
   const first=!dyHistory.length;
   const content=(first&&c?dyCtxText(c)+'\n\n':'')+(first?`סוג: ${dyType}\n`:'')+'המורה: '+t;
-  if(first) dyHistory.ctx=c;
-  dyHistory.push({role:'user',content}); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
+  if(first){ dyHistory.ctx=c; dyHistory.key=dyKey(dyPlace()); }
+  dyHistory.push({role:'user',content}); dyHistory.saved=false; if(first) dyRenderCtx(); dyMsg(dyEsc(t).replace(/\n/g,'<br>'),'me'); inp.value='';
   dyBusy=true; const w=dyMsg('…','bot dy-wait'); document.getElementById('dySend').disabled=true;
   try{
     const res=await fetch(aiEndpoint(),{method:'POST',headers:aiHeaders(),body:JSON.stringify(aiBody({max_tokens:900,system:DY_SYSTEM(),messages:dyHistory.map(m=>({role:m.role,content:m.content}))},'review'))});
@@ -15038,7 +15125,7 @@ async function dySend(){
     const txt=aiText(d).replace(/\*\*/g,''); dyHistory.push({role:'assistant',content:txt});
     w.classList.remove('dy-wait'); w.innerHTML=dyEsc(txt).replace(/\n/g,'<br>');
     document.getElementById('dySave').disabled=false;
-  }catch(e){ w.classList.remove('dy-wait'); w.innerHTML='⚠️ '+dyEsc(e.message||'שגיאה'); dyHistory.pop(); }
+  }catch(e){ w.classList.remove('dy-wait'); w.innerHTML='⚠️ '+dyEsc(e.message||'שגיאה'); dyHistory.pop(); if(!dyHistory.length) dyRenderCtx(); }
   dyBusy=false; document.getElementById('dySend').disabled=false;
 }
 async function dySave(){
@@ -15047,7 +15134,7 @@ async function dySave(){
   const lesson=(last&&(last.content.match(/לקח כללי:\s*(.+)/)||[])[1]||'').trim();
   const item={type:dyType, ctx:dyHistory.ctx||null, chat:dyHistory.map(m=>({r:m.role,t:m.content.slice(0,4000)})), proposal:last?last.content:'', lesson};
   const b=document.getElementById('dySave'); b.disabled=true; b.textContent='שומרת…';
-  try{ await dyApi({action:'fb_add',reviewerCode:dyRev().code,reviewerName:dyRev().name,item}); dyMsg('✓ נשמר. התיקון ייכנס לאפליקציה תוך שעה לכל היותר, ונוי יקבל דיווח מה שונה. אפשר לעקוב ב"התיקונים שלי". תודה, '+dyEsc(dyRev().name||'דפנה')+'!','bot'); b.textContent='💾 שמור כתיקון'; }
+  try{ await dyApi({action:'fb_add',reviewerCode:dyRev().code,reviewerName:dyRev().name,item}); dyHistory.saved=true; dyMsg('✓ נשמר. התיקון ייכנס לאפליקציה תוך שעה לכל היותר, ונוי יקבל דיווח מה שונה. אפשר לעקוב ב"התיקונים שלי". תודה, '+dyEsc(dyRev().name||'דפנה')+'!','bot'); b.textContent='💾 שמור כתיקון'; }
   catch(e){ dyMsg('⚠️ השמירה נכשלה: '+dyEsc(e.message)+'. אפשר לנסות שוב.','bot'); b.disabled=false; b.textContent='💾 שמור כתיקון'; }
 }
 
@@ -15149,7 +15236,7 @@ function dyLogin(){
   const code=(prompt('הקוד האישי שקיבלת:')||'').trim(); if(!code) return;
   const name='דפנה';
   try{ localStorage.setItem('chem_reviewer_code',code.trim().toUpperCase()); localStorage.setItem('chem_reviewer_name',name.trim()); }catch(e){}
-  dyEnsureUI(); document.body.classList.add('dy-on'); dyOpen();
+  dyStart(); dyOpen();
 }
 
 // ── עמוד המורה: תיקוני דפנה ים ──
@@ -15184,7 +15271,7 @@ function dyAdminCopy(){
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert('הועתק ('+open.length+' תיקונים)'),()=>prompt('העתק:',txt));
 }
 
-document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()){ dyEnsureUI(); document.body.classList.add('dy-on'); } });
+document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()) dyStart(); });
 
 
 // ════════════════════════════════════════════════
