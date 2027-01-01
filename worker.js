@@ -126,6 +126,24 @@ async function upload(a, body, env, origin, rcode){
   return json({ ok: true, id }, 200, origin);
 }
 
+// ── מה כל מורה בודק: דפנה ים מכוונת את המורה לפי השם שבקישור ──
+// מחזיר רק את השיבוץ של מי ששאל. לא מחזיר הצעות (plan), החלטות פתוחות או שמות של מורים אחרים
+const nameKey = v => [...new Set(String(v || '').normalize('NFKD').replace(/[\u0591-\u05C7'"`´׳״’‘“”.]/g, '').replace(/[-־–_]/g, ' ').toLowerCase().replace(/וו+/g, 'ו').replace(/יי+/g, 'י').split(/\s+/).filter(Boolean))];
+function myTask(ops, who){
+  const split = v => (Array.isArray(v) ? v : String(v || '').split(',')).map(s => String(s).trim()).filter(Boolean);
+  const topics = Object.entries(ops.topics || {}), tools = ops.tools || [];
+  const all = new Map();   // כל השמות המוכרים, גם מההצעה, כדי לדעת מתי שם פרטי מתאים ליותר ממורה אחד
+  for (const n of [...topics.flatMap(([, t]) => [...split(t.by), ...split(t.plan)]), ...tools.flatMap(t => split(t.by))]) all.set([...nameKey(n)].sort().join(' '), nameKey(n));
+  const me = nameKey(who), has = (a, b) => b.every(x => a.includes(x));
+  if (!me.length) return { found: false, many: false };
+  const exact = [...me].sort().join(' ');
+  // שם מלא זהה, ואם אין: שם חלקי (רק פרטי, או עם שם משפחה שלא רשום אצלנו) שמתאים למורה אחד בלבד
+  const hit = all.has(exact) ? [exact] : [...all].filter(([, k]) => has(me, k) || has(k, me)).map(([k]) => k);
+  if (hit.length !== 1) return { found: false, many: hit.length > 1 };
+  const mine = v => split(v).some(n => [...nameKey(n)].sort().join(' ') === hit[0]);
+  return { found: true, topics: topics.filter(([, t]) => mine(t.by)).map(([id]) => id), tools: tools.filter(t => mine(t.by)).map(t => String(t.name)) };
+}
+
 async function feedback(body, env, origin, ip){
   const a = body.action;
   if (!env.LIMITS) return err('חסר KV בשם LIMITS', 500, origin);
@@ -164,6 +182,11 @@ async function feedback(body, env, origin, ip){
   if (a === 'up_info' || a === 'up_start' || a === 'up_part' || a === 'up_done') {
     if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
     return upload(a, body, env, origin, rcode);
+  }
+  if (a === 'my_task') {
+    if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
+    const ops = await ghOps(env);
+    return json(ops ? myTask(ops, String(body.reviewerName || '').slice(0, 60)) : { off: true }, 200, origin);
   }
   if (a === 'fb_mine') {
     if (!reviewers.includes(rcode)) return err('REVIEWER_CODE', 401, origin);
