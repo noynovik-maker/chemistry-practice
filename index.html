@@ -15363,7 +15363,7 @@ function opsClose(){ const o=document.getElementById('ops'); if(o) o.remove(); d
 function opsExit(){ try{ localStorage.removeItem('chem_admin_code'); }catch(e){} opsClose(); }
 function opsAsk(msg){
   document.getElementById('opsRe').style.visibility='hidden';
-  opsEl().innerHTML=`<form class="ops-card ops-login" onsubmit="event.preventDefault();opsLoad(document.getElementById('opsCode').value.trim())"><label for="opsCode">הקוד שלך</label><input id="opsCode" type="password" autocomplete="current-password" dir="ltr">${msg?`<div class="ops-bad" role="alert">${dyEsc(msg)}</div>`:''}<button>כניסה</button><small>המסך הזה לנוי בלבד. הקוד נשמר בטלפון הזה עד שלוחצים "יציאה".</small></form>`;
+  opsEl().innerHTML=`<form class="ops-card ops-login" onsubmit="event.preventDefault();opsLoad(document.getElementById('opsCode').value.trim())"><label for="opsCode">הקוד שלך</label><input id="opsCode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr">${msg?`<div class="ops-bad" role="alert">${dyEsc(msg)}</div>`:''}<button>כניסה</button><small>המסך הזה לנוי בלבד. הקוד נשמר בטלפון הזה עד שלוחצים "יציאה".</small></form>`;
 }
 async function opsLoad(typed){
   const code=typed||opsCode(); if(!code) return opsAsk('');
