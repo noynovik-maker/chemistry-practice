@@ -15426,13 +15426,8 @@ function dyAdminCopy(){
 
 // ── נוי נוביק – תפעול: מסך למנהל בלבד. כל הנתונים מגיעים מהשרת אחרי קוד המנהל (fb_list).
 // במאגר הציבורי אין כאן שמות, הערות או נתוני כיסוי: הם ב־ops.json במאגר הפרטי. אין כאן נתוני תלמידים.
-<<<<<<< HEAD
-const OPS_TS={done:'נגמר',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
-const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',wait:'מחכה לאישור שלך',fixed:'תוקן',rejected:'לא שונה'};
-=======
 const OPS_TS={done:'נבדק מדגמית',work:'יש הערות',by:'אצל מורה',none:'בלי בודק'};
-const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',fixed:'תוקן',rejected:'לא שונה'};
->>>>>>> origin/main
+const OPS_ST={open:'בתור לבדיקה',doing:'בטיפול',ask:'מחכה לתשובת המורה',wait:'מחכה לאישור שלך',fixed:'תוקן',rejected:'לא שונה'};
 let OPS={items:[],ops:null,filter:'all',more:false};
 const OPS_DEC='החלטה של נוי', OPS_SENT=[]; // תשובות שנשלחו עכשיו: רשימת השרת מתעדכנת רק אחרי כדקה
 function opsEl(){ return document.getElementById('opsBody'); }
@@ -15590,13 +15585,9 @@ function opsRender(){
     +`<button class="ops-b ops-x" onclick="opsExport()">⬇ הורדת הכול כטבלת אקסל</button><small class="ops-xn">הקובץ מכיל שמות של מורים.</small><div class="ops-foot"><small>עודכן ${OPS.at.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}${o.updated?` · הכיסוי וההחלטות נכונים ל־${day(o.updated)}`:''}</small><button onclick="opsExit()">יציאה</button></div>`;
 }
 
-<<<<<<< HEAD
 document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()){ dyStart(); if(!dyRev().name) dyAskName(); } });
-=======
-document.addEventListener('DOMContentLoaded',()=>{ dyLoadLessons(); if(dyIsReviewer()) dyStart(); });
 // קישור מהמייל לנוי: ‎?ops=1 פותח ישר את מסך התפעול. הקישור לא מכיל קוד, והמסך מבקש אותו כרגיל.
 document.addEventListener('DOMContentLoaded',()=>{ try{ const u=new URL(location.href); if(!u.searchParams.has('ops')) return; u.searchParams.delete('ops'); history.replaceState(null,'',u.pathname+u.search+u.hash); opsOpen(); }catch(e){} });
->>>>>>> origin/main
 
 
 // ════════════════════════════════════════════════
